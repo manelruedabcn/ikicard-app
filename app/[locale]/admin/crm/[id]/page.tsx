@@ -5,8 +5,8 @@ import { notFound, redirect } from 'next/navigation'
 import { isCurrentUserAdmin } from '@/lib/admin'
 import { CRM_LANGUAGES, getCrmContact } from '@/lib/crm'
 import { addCrmNote, addCrmTag, removeCrmTag, updateCrmContact } from '../actions'
-import { todosLosCorreos, porDestinatario, tasaApertura, ESTADO_CORREO, etiquetaCorreo } from '@/lib/email-eventos'
-import { LeyendaCorreos } from '../../CorreosChips'
+import { todosLosCorreos, porDestinatario, tasaApertura, etiquetaCorreo } from '@/lib/email-eventos'
+import { LeyendaCorreos, ESTADO_CORREO } from '../../CorreosChips'
 
 const hora = (d: string | null) => d ? new Date(d).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }) : '—'
 

@@ -1,8 +1,16 @@
-import { ESTADO_CORREO, etiquetaCorreo, type CorreoResumen } from '@/lib/email-eventos'
+import { etiquetaCorreo, type CorreoResumen, type EstadoCorreo } from '@/lib/email-eventos'
 
 // Fila de correos de una persona: una pastilla por correo, con su color según
 // lo que pasó (abierto, clic, entregado sin abrir…). Al pasar el ratón, el
 // detalle. Se usa en el CRM y en el panel del programa.
+
+export const ESTADO_CORREO: Record<EstadoCorreo, { label: string; dot: string; chip: string }> = {
+  clic: { label: 'Clic', dot: 'bg-[#94563B]', chip: 'bg-[#c2866b]/20 text-[#94563B]' },
+  abierto: { label: 'Abierto', dot: 'bg-[#7a8b6f]', chip: 'bg-[#7a8b6f]/15 text-[#4f5d47]' },
+  entregado: { label: 'Entregado, sin abrir', dot: 'bg-[#272727]/25', chip: 'bg-[#272727]/[0.07] text-[#272727]/60' },
+  enviado: { label: 'Enviado', dot: 'bg-[#272727]/15', chip: 'bg-[#272727]/[0.05] text-[#272727]/50' },
+  problema: { label: 'Rebotado o marcado como spam', dot: 'bg-red-700', chip: 'bg-red-50 text-red-700' },
+}
 
 const hora = (d: string | null) => d
   ? new Date(d).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' })
