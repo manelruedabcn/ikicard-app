@@ -95,19 +95,33 @@ export type ProgramaCampo =
   | 'activo' | 'consciente' | 'excepcion' | 'conducta' | 'paso_real'
   | 'excusa' | 'ruido' | 'gesto' | 'accion' | 'revision'
 
+// Versión de diciembre de 2026: un solo hilo (la frase madre) y un solo
+// hábito al final (el gesto de cada noche). Lo que pasa al curso ya no se pide.
 export const PROGRAMA_LIBRETA: Record<ProgramaSemanal, ProgramaCampo[]> = {
   semana1: ['ancla', 'ejercicio1'],
   jueves1: ['notado'],
-  semana2: ['temo', 'frase_madre', 'voz', 'edad'],
+  semana2: ['frase_madre', 'voz', 'edad'],
   jueves2: ['protegia', 'cierre_voz'],
-  semana3: ['activo', 'consciente'],
-  jueves3: ['excepcion', 'conducta', 'paso_real'],
-  semana4: ['excusa', 'ruido', 'gesto'],
-  jueves4: ['accion', 'revision'],
+  semana3: ['conducta'],
+  jueves3: ['paso_real', 'excepcion'],
+  semana4: ['ruido', 'gesto'],
+  jueves4: [],
   cierre: [],
 }
 
-export const PROGRAMA_CAMPOS: ProgramaCampo[] = Object.values(PROGRAMA_LIBRETA).flat()
+// Campos de la versión anterior. Ya no se piden, pero si alguien los escribió
+// siguen apareciendo en «Tu libreta», en su semana.
+export const PROGRAMA_LIBRETA_ANTERIOR: Partial<Record<ProgramaSemanal, ProgramaCampo[]>> = {
+  semana2: ['temo'],
+  semana3: ['activo', 'consciente'],
+  semana4: ['excusa'],
+  jueves4: ['accion', 'revision'],
+}
+
+export const PROGRAMA_CAMPOS: ProgramaCampo[] = [
+  ...Object.values(PROGRAMA_LIBRETA).flat(),
+  ...Object.values(PROGRAMA_LIBRETA_ANTERIOR).flat(),
+]
 export const PROGRAMA_TEXTO_MAX = 2000
 
 // Quien ya recibió la semana 1 conserva su calendario anterior. Las nuevas

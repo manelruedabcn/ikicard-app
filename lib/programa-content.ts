@@ -252,9 +252,9 @@ const ES: ProgramaTexts = {
   semanas: {
     antes: 'Antes de empezar · El test de ikigai: una foto de hoy de lo que haces y desde dónde lo haces.',
     lista: [
-      'Semana 1 · Lo que ya hay: el ejercicio que te propone tu test, una frase para todo el mes y veinte segundos de atención, tres veces al día.',
+      'Semana 1 · Lo que ya hay: el ejercicio que te propone tu test y una frase para todo el mes.',
       'Semana 2 · Lo que hay debajo: la frase que te frena, de quién es esa voz y qué protegía.',
-      'Semana 3 · Hacer distinto: el hilo que atraviesa tu vida, cinco minutos de presencia al día y un paso pequeño en otra dirección.',
+      'Semana 3 · Hacer distinto: un paso pequeño en dirección contraria a esa frase, y lo que pasa cuando lo das.',
       'Semana 4 · Volver a ti: repites el test, relees tu libreta y te llevas un gesto para cada noche.',
     ],
   },
@@ -337,8 +337,10 @@ const ES: ProgramaTexts = {
     subject: c.tieneTest ? 'Empiezas hoy: un mes conociendo tu ikigai' : 'Tu mes empieza con el test',
     blocks: [
       { kind: 'p', text: c.tieneTest ? `Te has apuntado a «Un mes conociendo tu ikigai». Tu fecha de inicio es el ${start}.` : 'Te has apuntado a «Un mes conociendo tu ikigai». Tus cuatro semanas empiezan cuando termines el test. Hasta entonces, el calendario espera.' },
-      { kind: 'p', text: 'Durante cuatro semanas te llegará un correo al empezar cada semana, con lo que toca, y otro más corto a mitad de semana. Diez correos en total, contando esta bienvenida y el cierre. El de la primera semana llega al terminar el test. Los ejercicios salen de «El Ikigai que no te contaron» y «No todo lo que te frena es tuyo». No hace falta que los tengas.' },
+      { kind: 'p', text: 'Durante cuatro semanas te llegará un correo al empezar cada semana, con una sola cosa que hacer, y otro más corto a mitad de semana. Diez correos en total, contando esta bienvenida y el cierre. El de la primera semana llega al terminar el test. Los ejercicios salen de «El Ikigai que no te contaron» y «No todo lo que te frena es tuyo». No hace falta que los tengas.' },
+      { kind: 'p', text: 'Este mes no vas a buscar tu ikigai. Vas a practicarlo. Eso es para mí un ikigaier: alguien que no solo conoce el ikigai, sino que lo vive como proceso, moviendo a la vez lo que hace y desde dónde lo hace.' },
       { kind: 'p', text: 'Son cuatro semanas, en este orden: lo que ya hay, lo que hay debajo, hacer distinto y volver a ti.' },
+      { kind: 'p', text: 'Dentro de cuatro semanas tendrás en tu libreta cosas que hoy no están: una frase de lo que esperas, la frase que más te frena y de quién es esa voz, un paso pequeño en otra dirección y una línea que empieza «Cuando el ruido baja, yo soy…».' },
       { kind: 'p', text: 'Si durante tu mes hay encuentros en grupo, online, te aviso la víspera. Son opcionales.' },
       ...encuentrosBlock(ES, c),
       { kind: 'p', text: 'Si una semana no puedes, no pasa nada. La semana siguiente llega el correo siguiente.' },
@@ -353,20 +355,14 @@ const ES: ProgramaTexts = {
       subject: c.exercise ? `Semana 1: ${c.exercise.title.toLowerCase()}` : 'Semana 1: lo que ya hay',
       blocks: [
         ...(c.tieneTest ? [
-          { kind: 'p', text: 'Primera semana: lo que ya hay. Empezamos por lo que salió en tu test.' },
+          { kind: 'p', text: 'Primera semana: lo que ya hay. Empezamos por lo que salió en tu test, una foto tuya de hoy.' },
           { kind: 'p', text: 'La devolución te propuso un ejercicio. Esta semana es para hacerlo de verdad, no para leerlo.' },
         ] as ProgramaBlock[] : sinTestBlocks(ES, c, ES.sinTest.semana1)),
         { kind: 'p', text: 'Antes de empezar, en la primera página de tu libreta escribe la fecha de hoy y una sola frase: lo que esperas de este mes. No lo que crees que deberías esperar. Lo que realmente esperas, aunque suene pequeño. La releerás el último día.' },
+        { kind: 'p', text: 'A los cuarenta y pocos yo tenía un trabajo que me gustaba, familia, casa y proyectos en marcha. Si entonces hubiera rellenado el diagrama de los cuatro círculos, me habría salido bastante bien. Y aun así vivía rozando las cosas sin aterrizar en ellas. Me faltaba aprender a estar en lo que ya había, no hacer más. Por eso tu test mira las dos mitades: lo que haces y desde dónde lo haces.' },
         ...(c.exercise ? [exerciseBlock(ES, c.exercise)] : []),
-        { kind: 'p', text: 'Y una práctica para todo el mes, de veinte segundos. Tres veces al día (antes de una reunión, después de comer, antes de dormir), haz el VOLver:' },
-        ej(ES, 'El método VOLver', 5, [
-          'V. Ver quién está: ¿cómo me siento ahora mismo?',
-          'O. Observar lo que haces: ¿qué estoy haciendo en este momento?',
-          'L. Localizar el lugar: ¿qué veo, oigo, siento físicamente ahora?',
-          'No escribas nada. Solo hazlo. Con el tiempo se vuelve tan automático que lo usarás sin pensarlo, justo cuando más lo necesitas.',
-        ], false, `${ES.allMonth} · Capítulo 5`),
-        cita(ES, 'El vacío no está en tu vida. Está entre tú y tu vida. Es distancia, no ausencia. Y la distancia no se llena: se recorre.', 'Capítulo 1', true),
-        { kind: 'p', text: 'A mitad de semana, un correo corto. Dentro de siete días, la segunda semana.', muted: true },
+        cita(ES, 'Un ikigaier no elige entre las dos. Aprende a moverse en las dos.', 'Capítulo 1'),
+        { kind: 'p', text: 'A mitad de semana, un correo corto. Y la semana que viene miramos qué hay debajo.', muted: true },
         { kind: 'sign', text: 'Manel' },
       ],
     }),
@@ -375,7 +371,8 @@ const ES: ProgramaTexts = {
       blocks: [
         { kind: 'p', text: 'A mitad de la primera semana. Si todavía no has empezado el ejercicio, hoy vale igual.' },
         { kind: 'p', text: 'Una pregunta para esta noche, en tu libreta: ¿qué has notado estos días que no esperabas?' },
-        { kind: 'p', text: 'Y si te has acordado del VOLver aunque sea una vez, ya está funcionando.' },
+        { kind: 'p', text: 'Y si has vuelto al ejercicio aunque sea un minuto, ya está funcionando.' },
+        { kind: 'p', text: 'Dentro de unos días, la segunda semana: lo que hay debajo.', muted: true },
         { kind: 'sign', text: 'Manel' },
         ...checkinBlock(c, '¿Has hecho el ejercicio de esta semana?', 'Un clic basta. No cambia lo que recibes: solo me dice cómo va.', { si: 'Sí', medias: 'A medias', no: 'Esta semana no' }),
       ],
@@ -383,19 +380,19 @@ const ES: ProgramaTexts = {
     semana2: c => ({
       subject: 'Semana 2: lo que hay debajo',
       blocks: [
-        { kind: 'p', text: 'Segunda semana: lo que hay debajo. Hasta ahora has mirado lo que haces. Esta semana miramos lo que te frena cuando quieres hacerlo. No para arreglarlo. Para verlo.' },
-        umbral(ES, 'Abre tu libreta y termina esta frase, sin pensarla demasiado: «Lo que más temo encontrar aquí es…».'),
+        { kind: 'p', text: 'Segunda semana: lo que hay debajo. Hasta ahora has mirado lo que haces. Esta semana miramos lo que te frena cuando quieres hacerlo. No para arreglarlo. Para verlo. Al final de la semana sabrás qué frase decide por ti cuando abandonas algo.' },
+        { kind: 'p', text: 'La mía va de galletas. Tres, cuatro días perfecto. Y entonces llega una preocupación, cualquiera, del trabajo o de casa, y ahí está mi debilidad, esperando en el mismo sitio. La frase que cierra el asunto siempre es la misma: «otra vez estoy aquí, de verdad no tengo arreglo».' },
         ej(ES, 'La autopsia amable', 2, [
-          'Anota tus tres últimos intentos de cambio, los que sean: ejercicio, un proyecto, un hábito, dejar algo. Para cada uno: ¿qué fue la chispa? ¿Cuánto duró el subidón? ¿Dónde apareció la fricción?',
+          'Anota tus dos últimos intentos de cambio, los que sean: ejercicio, un proyecto, un hábito, dejar algo. Para cada uno: ¿qué fue la chispa? ¿Cuánto duró el subidón? ¿Dónde apareció la fricción?',
           'Ahora la pregunta importante: ¿qué sentencia te dijiste al abandonar cada uno? Escríbela literal, con las palabras exactas que usaste contra ti.',
-          'Mira las tres sentencias juntas. ¿Se parecen? ¿Cuál es la frase madre, la que se repite debajo de todas?',
+          'Mira las dos sentencias juntas. ¿Se parecen? ¿Cuál es la frase madre, la que se repite debajo de las dos?',
         ], true),
         ej(ES, 'Encontrar la voz', 7, [
           'Si esa frase madre tuviera una voz, ¿de quién sería? No busques culpar; busca solo reconocer. A veces es una persona concreta. A veces es «el ambiente» de una época de tu vida.',
-          'Escribe cuántos años tenías, más o menos, cuando esa frase empezó a sonar dentro de ti. Ese número es importante: es la edad de quien sigue tomando, en parte, tus decisiones de hoy.',
+          'Escribe cuántos años tenías, más o menos, cuando esa frase empezó a sonar dentro de ti. Para mí ese número es importante: es la edad de quien sigue tomando, en parte, tus decisiones de hoy.',
         ], true),
         { kind: 'p', text: 'Guarda esa página. A mitad de semana te escribo con lo que se hace con ella.' },
-        { kind: 'p', text: 'Esta semana mira hacia dentro. Si en algún momento remueve más de lo que te apetece, para. No hace falta llegar al fondo en siete días.', muted: true },
+        { kind: 'p', text: 'No soy terapeuta: esto es lo que a mí me ha servido con mi frase. Si en algún momento remueve más de lo que te apetece, para, y si pesa, háblalo con alguien de confianza o con un profesional. No hace falta llegar al fondo en siete días.', muted: true },
         cita(ES, 'Ese “yo soy así” que repites no es una descripción. Es una instalación.', 'Prólogo', true),
         ...encuentrosBlock(ES, c),
         { kind: 'sign', text: 'Manel' },
@@ -404,7 +401,7 @@ const ES: ProgramaTexts = {
     jueves2: c => ({
       subject: 'A mitad de semana: de quién es esa voz',
       blocks: [
-        { kind: 'p', text: 'Vuelve a tu frase madre y a la edad que le pusiste. Imagina a alguien de esa edad exacta, delante de ti, contándote por qué cree eso. ¿Le dirías «qué tontería»? Probablemente no. Le dirías algo parecido a: tiene sentido que pensaras eso, con lo que viviste.' },
+        { kind: 'p', text: 'Vuelve a tu frase madre y a la edad que le pusiste. Imagina a alguien de esa edad, delante de ti, contándote por qué cree eso. ¿Le dirías «qué tontería»? Probablemente no. Le dirías algo parecido a: tiene sentido que pensaras eso, con lo que viviste.' },
         { kind: 'p', text: 'Desde ese tono, no desde el reproche, tres preguntas:' },
         ej(ES, 'Las tres preguntas', 10, [
           '¿De quién es esta voz? Descríbela: edad, situación, si puedes hasta el lugar donde estabas.',
@@ -413,37 +410,33 @@ const ES: ProgramaTexts = {
           'Si la respuesta a la tercera es no, escribe una frase de cierre dirigida a esa voz más joven, algo como: «Gracias por protegerme entonces. Ya no hace falta que sigas haciéndolo así». No tiene que sonar perfecta. Tiene que ser sincera.',
         ], true),
         cita(ES, 'No le grites al niño que te protegió. Dale las gracias, y dile que ya puede descansar.', 'Capítulo 10', true),
+        { kind: 'p', text: 'La semana que viene, con esa frase delante, das un paso pequeño en dirección contraria.', muted: true },
         { kind: 'sign', text: 'Manel' },
         ...checkinBlock(c, '¿Has hecho el ejercicio de esta semana?', 'Un clic basta. No cambia lo que recibes: solo me dice cómo va.', { si: 'Sí', medias: 'A medias', no: 'Esta semana no' }),
       ],
     }),
-    semana3: c => ({
+    semana3: () => ({
       subject: 'Semana 3: hacer distinto',
       blocks: [
-        { kind: 'p', text: 'Tercera semana: hacer distinto. Con lo que viste la semana pasada, vuelves a lo que haces y a cómo lo vives. Las dos cosas a la vez.' },
-        umbral(ES, 'Lee en voz alta la frase de cierre que escribiste la semana pasada. Si no llegaste a escribirla, lee la página de la semana pasada que más te removió.'),
-        { kind: 'p', text: 'Para una tarde de esta semana, lo que haces:' },
-        exerciseBlock(ES, c.semana3.activo),
-        { kind: 'p', text: 'Y para cada día, cómo lo vives:' },
-        exerciseBlock(ES, c.semana3.consciente),
-        cita(ES, 'Un ikigaier no elige entre las dos versiones: las necesita juntas.', 'Capítulo 4'),
-        { kind: 'p', text: c.pasoConCuenta
-          ? 'Si te apetece una mirada más esta semana: PASO es un test breve sobre cómo te mueves en el mundo. Crea tu cuenta para que el resultado quede guardado junto a tu recorrido.'
-          : 'Si te apetece una mirada más esta semana: PASO es un test breve y gratuito sobre cómo te mueves en el mundo.', muted: true },
-        { kind: 'cta', href: c.links.paso, label: 'HACER PASO' },
+        { kind: 'p', text: 'Tercera semana: hacer distinto. Ya sabes qué frase decide por ti y de quién era la voz. Esta semana le llevas la contraria, en pequeño.' },
+        umbral(ES, 'Lee en voz alta la frase de cierre que escribiste la semana pasada. Si no llegaste a escribirla, lee tu frase madre.'),
+        ej(ES, 'La conducta mínima', 11, [
+          'Identifica la conducta que tu frase madre te pide siempre: quedarte, callarte, posponer, lo que sea en tu caso.',
+          'Ahora diseña la conducta mínima opuesta: la acción real más pequeña que puedas hacer esta semana en la dirección contraria. No la ideal ni la definitiva. La mínima que de verdad vayas a hacer.',
+          'Hazla, aunque te sientas inseguro. Esta es la parte del hacer de un ikigaier: moverse sin tener todas las respuestas.',
+        ], true),
+        cita(ES, 'La conducta no es la consecuencia del cambio. Es su punto de entrada.', 'Capítulo 11', true),
+        { kind: 'p', text: 'A mitad de semana te pregunto cómo fue.', muted: true },
         { kind: 'sign', text: 'Manel' },
       ],
     }),
     jueves3: c => ({
-      subject: 'A mitad de semana: un paso en otra dirección',
+      subject: 'A mitad de semana: lo que pasó de verdad',
       blocks: [
-        { kind: 'p', text: 'Vuelve a tu frase madre. Léela despacio y hazle tres preguntas: ¿siempre?, ¿según quién?, ¿cuándo fue la última vez que no se cumplió? Escribe esa excepción. Aunque sea pequeña, existe.' },
-        ej(ES, 'La conducta mínima', 11, [
-          'Identifica la conducta que tu frase madre te pide siempre: quedarte, callarte, posponer, lo que sea en tu caso.',
-          'Ahora diseña la conducta mínima opuesta: la acción real más pequeña que puedas hacer esta semana en la dirección contraria. No la ideal ni la definitiva. La mínima que de verdad vayas a hacer.',
-          'Hazla, sintiéndote inseguro si hace falta. Y después anota qué pasó realmente, no lo que temías que pasara.',
-        ], true),
-        cita(ES, 'La conducta no es la consecuencia del cambio. Es su punto de entrada.', 'Capítulo 11', true),
+        { kind: 'p', text: '¿Diste tu paso? Si sí, apunta qué pasó de verdad, no lo que temías que pasara. Si todavía no, hoy vale igual: elige uno más pequeño aún.' },
+        { kind: 'p', text: 'Después vuelve a tu frase madre. Léela despacio y hazle tres preguntas: ¿siempre?, ¿según quién?, ¿cuándo fue la última vez que no se cumplió?' },
+        { kind: 'p', text: 'Escribe esa excepción. Aunque sea pequeña, existe. Y si esta semana diste tu paso, ya tienes una.' },
+        { kind: 'p', text: 'La semana que viene, la última, vuelves al principio de tu libreta.', muted: true },
         { kind: 'sign', text: 'Manel' },
         ...checkinBlock(c, '¿Has hecho el ejercicio de esta semana?', 'Un clic basta. No cambia lo que recibes: solo me dice cómo va.', { si: 'Sí', medias: 'A medias', no: 'Esta semana no' }),
       ],
@@ -451,35 +444,28 @@ const ES: ProgramaTexts = {
     semana4: c => ({
       subject: 'Semana 4: volver a ti',
       blocks: [
-        { kind: 'p', text: 'Última semana: volver a ti. Toca volver al principio, con lo que has visto por el camino.' },
-        umbral(ES, 'Escribe una excusa que hayas usado toda la vida. Táchala, sin borrarla: que se siga leyendo.'),
+        { kind: 'p', text: 'Última semana: volver a ti. Toca volver al principio, con lo que has visto por el camino. Si la semana pasada fue la parte del hacer, esta es la del ser.' },
         { kind: 'p', text: 'Primero, repite el test. Al terminar verás tus respuestas de hace un mes al lado de las de hoy. No esperes un cambio grande: un mes es poco. Mira qué se ha movido y qué no.' },
         { kind: 'cta', href: c.links.repetir, label: 'REPETIR EL TEST' },
         { kind: 'p', text: 'Después, una tarde tranquila, relee tu libreta entera desde la primera página, seguida y sin corregir. Y escribe esto:' },
         ej(ES, 'Los momentos sin ruido', 3, [
           'Haz una lista de tus momentos sin ruido: esas ocasiones, recientes o antiguas, en que estuviste bien «sin motivo». Sé concreto: dónde, con quién, haciendo qué.',
-          'Míralos juntos y busca qué tienen en común. No en lo que había, sino en lo que no había: ¿qué prisa, qué papel, qué exigencia, qué comparación no estaba sonando?',
+          'Míralos juntos y busca qué tienen en común. No en lo que había, sino en lo que no había: ¿qué prisa, qué papel, qué exigencia no estaba sonando?',
           'Termina con esta frase, a mano: «Cuando el ruido baja, yo soy…», y complétala con lo primero que venga.',
         ], true),
-        { kind: 'p', text: 'Y un gesto para quedarte con eso. Emiko es maestra; al terminar su jornada apaga las luces del aula y dice en voz baja «arigatou». Nadie la escucha. Elige tu gesto, pequeño y siempre igual, y esta semana hazlo cada noche mientras relees tu frase «Cuando el ruido baja, yo soy…».' },
+        { kind: 'p', text: 'Y un gesto para quedarte con eso. Emiko es maestra; al terminar su jornada apaga las luces del aula y dice en voz baja «arigatou». Nadie la escucha. Elige tu gesto, pequeño y siempre igual, y hazlo cada noche mientras relees tu frase «Cuando el ruido baja, yo soy…».' },
         cita(ES, 'No te falta nada. Te sobra lo que no eres.', 'Capítulo 3', true),
         ...encuentrosBlock(ES, c),
+        { kind: 'p', text: 'A mitad de semana, una última cosa para llevarte.', muted: true },
         { kind: 'sign', text: 'Manel' },
       ],
     }),
     jueves4: c => ({
       subject: 'A mitad de semana: lo que te llevas',
       blocks: [
-        { kind: 'p', text: 'Queda poco. Dos cosas para llevarte cuando esto termine.' },
-        ej(ES, 'Tu acción mínima diaria', 6, [
-          'Elige una sola acción pequeña que puedas repetir cada día. Algo real para tu vida actual, no para tu vida ideal.',
-          'Decide a qué hora del día la harás y registra cada vez que la cumples. Si un día fallas, al siguiente vuelves. Sin drama.',
-        ]),
-        ej(ES, 'Revisión mensual', 6, [
-          '¿Qué me ha aportado equilibrio este mes?',
-          '¿Qué me ha costado más de lo que valía?',
-          '¿Qué quiero ajustar el mes que viene?',
-        ]),
+        { kind: 'p', text: 'Queda poco. Una sola cosa para llevarte cuando esto termine: tu gesto de cada noche.' },
+        { kind: 'p', text: 'Si alguna noche se te ha olvidado, ya sabes: al día siguiente vuelves.' },
+        { kind: 'p', text: 'Para que se quede, pégalo a algo que ya haces siempre: apagar la luz, lavarte los dientes, cerrar el portátil. Un gesto que depende de acordarse se pierde. Uno pegado a algo de siempre, se queda.' },
         { kind: 'p', text: 'Si quieres, responde a este correo con tu frase «Cuando el ruido baja, yo soy…». La leo yo.' },
         { kind: 'sign', text: 'Manel' },
         ...checkinBlock(c, '¿Has hecho el ejercicio de esta semana?', 'Un clic basta. No cambia lo que recibes: solo me dice cómo va.', { si: 'Sí', medias: 'A medias', no: 'Esta semana no' }),
@@ -489,16 +475,21 @@ const ES: ProgramaTexts = {
       subject: 'Después de este mes',
       blocks: [
         { kind: 'p', text: 'Has terminado «Un mes conociendo tu ikigai». Si has hecho aunque sea una parte, has hecho algo que poca gente hace: mirarte con calma.' },
-        { kind: 'p', text: 'Mira lo que tienes ahora en tu libreta: una frase de hace un mes, una frase madre y de quién era esa voz, una frase de cierre, el hilo que atraviesa tu vida, unos días de presencia, un paso pequeño en otra dirección y una línea que empieza «Cuando el ruido baja, yo soy…». Hace un mes no estaba nada de eso.' },
-        { kind: 'p', text: 'Para los días que vienen tienes dos cosas: tu gesto de cada noche y tu acción mínima. Y relee la libreta dentro de un mes. Te dirá más que este correo.' },
+        { kind: 'p', text: 'Mira lo que tienes ahora en tu libreta: una frase de hace un mes, una frase madre y de quién era esa voz, una frase de cierre, un paso pequeño en otra dirección y una línea que empieza «Cuando el ruido baja, yo soy…». Hace un mes no estaba nada de eso.' },
+        { kind: 'p', text: 'Mirar lo que haces y desde dónde lo haces, cuatro semanas seguidas, es lo que hace un ikigaier.' },
+        { kind: 'p', text: 'Para los días que vienen tienes tu gesto de cada noche. Y relee la libreta dentro de un mes. Te dirá más que este correo.' },
         ...(c.links.curso ? [
           { kind: 'p', text: 'Si quieres seguir conmigo: el curso online recorre lo que hay debajo (el miedo, las máscaras, la forma en que te hablas por dentro) en los tres actos del libro.' },
           ...cursoBlock(c, 'VER EL CURSO'),
         ] as ProgramaBlock[] : []),
         { kind: 'p', text: 'Si prefieres seguir por tu cuenta, todo esto está con más calma en los libros.', muted: true },
         { kind: 'cta', href: c.links.libros, label: 'LOS LIBROS' },
-        { kind: 'p', text: 'Y si prefieres vivirlo en persona, junto a otras personas que se hacen tus mismas preguntas, está el taller presencial «Yo soy IKIGAIER»: cuatro horas para escucharte.', muted: true },
+        { kind: 'p', text: 'Y si prefieres vivirlo en persona, junto a otras personas que se hacen tus mismas preguntas, está el taller presencial «Yo soy ikigaier»: cuatro horas para escucharte.', muted: true },
         { kind: 'cta', href: c.links.taller, label: 'VER EL TALLER' },
+        { kind: 'p', text: c.pasoConCuenta
+          ? 'Y si te apetece otra mirada, PASO es un test breve sobre cómo te mueves en el mundo. El resultado queda guardado en tu cuenta.'
+          : 'Y si te apetece otra mirada, PASO es un test breve y gratuito sobre cómo te mueves en el mundo.', muted: true },
+        { kind: 'cta', href: c.links.paso, label: 'HACER PASO' },
         { kind: 'p', text: 'Y si quieres llevar esto a decisiones concretas, puedes responder a este correo.', muted: true },
         cita(ES, 'Sigue caminando. Pero hazlo sin alejarte de ti.', 'Epílogo'),
         { kind: 'sign', text: 'Manel' },
@@ -596,9 +587,9 @@ const CA: ProgramaTexts = {
   semanas: {
     antes: 'Abans de començar · El test d’ikigai: una foto d’avui del que fas i des d’on ho fas.',
     lista: [
-      'Setmana 1 · El que ja hi ha: l’exercici que et proposa el teu test, una frase per a tot el mes i vint segons d’atenció, tres vegades al dia.',
+      'Setmana 1 · El que ja hi ha: l’exercici que et proposa el teu test i una frase per a tot el mes.',
       'Setmana 2 · El que hi ha a sota: la frase que et frena, de qui és aquesta veu i què protegia.',
-      'Setmana 3 · Fer diferent: el fil que travessa la teva vida, cinc minuts de presència al dia i un pas petit en una altra direcció.',
+      'Setmana 3 · Fer diferent: un pas petit en direcció contrària a aquesta frase, i el que passa quan el fas.',
       'Setmana 4 · Tornar a tu: repeteixes el test, rellegeixes la llibreta i t’emportes un gest per a cada nit.',
     ],
   },
@@ -681,8 +672,10 @@ const CA: ProgramaTexts = {
     subject: c.tieneTest ? 'Comences avui: un mes coneixent el teu ikigai' : 'El teu mes comença amb el test',
     blocks: [
       { kind: 'p', text: c.tieneTest ? `T’has apuntat a «Un mes coneixent el teu ikigai». La teva data d’inici és el ${start}.` : 'T’has apuntat a «Un mes coneixent el teu ikigai». Les quatre setmanes comencen quan acabis el test. Fins llavors, el calendari espera.' },
-      { kind: 'p', text: 'Durant quatre setmanes et arribarà un correu en començar cada setmana, amb el que toca, i un altre de més curt a mitja setmana. Deu correus en total, comptant aquesta benvinguda i el tancament. El de la primera setmana arriba en acabar el test. Els exercicis surten de «El Ikigai que no te contaron» i «No todo lo que te frena es tuyo». No cal que els tinguis.' },
+      { kind: 'p', text: 'Durant quatre setmanes et arribarà un correu en començar cada setmana, amb una sola cosa per fer, i un altre de més curt a mitja setmana. Deu correus en total, comptant aquesta benvinguda i el tancament. El de la primera setmana arriba en acabar el test. Els exercicis surten de «El Ikigai que no te contaron» i «No todo lo que te frena es tuyo». No cal que els tinguis.' },
+      { kind: 'p', text: 'Aquest mes no buscaràs el teu ikigai. El practicaràs. Això és per a mi un ikigaier: algú que no només coneix l’ikigai, sinó que el viu com un procés, movent alhora el que fa i des d’on ho fa.' },
       { kind: 'p', text: 'Són quatre setmanes, en aquest ordre: el que ja hi ha, el que hi ha a sota, fer diferent i tornar a tu.' },
+      { kind: 'p', text: 'D’aquí a quatre setmanes tindràs a la llibreta coses que avui no hi són: una frase del que esperes, la frase que més et frena i de qui és aquesta veu, un pas petit en una altra direcció i una línia que comença «Quan el soroll baixa, jo soc…».' },
       { kind: 'p', text: 'Si durant el teu mes hi ha trobades en grup, en línia, t’aviso la vigília. Són opcionals.' },
       ...encuentrosBlock(CA, c),
       { kind: 'p', text: 'Si una setmana no pots, no passa res. La setmana següent arriba el correu següent.' },
@@ -697,20 +690,14 @@ const CA: ProgramaTexts = {
       subject: c.exercise ? `Setmana 1: ${c.exercise.title.toLowerCase()}` : 'Setmana 1: el que ja hi ha',
       blocks: [
         ...(c.tieneTest ? [
-          { kind: 'p', text: 'Primera setmana: el que ja hi ha. Comencem pel que va sortir al teu test.' },
+          { kind: 'p', text: 'Primera setmana: el que ja hi ha. Comencem pel que va sortir al teu test, una foto teva d’avui.' },
           { kind: 'p', text: 'El retorn et va proposar un exercici. Aquesta setmana és per fer-lo de veritat, no per llegir-lo.' },
         ] as ProgramaBlock[] : sinTestBlocks(CA, c, CA.sinTest.semana1)),
         { kind: 'p', text: 'Abans de començar, a la primera pàgina de la llibreta escriu la data d’avui i una sola frase: el que esperes d’aquest mes. No el que creus que hauries d’esperar. El que realment esperes, encara que soni petit. La rellegiràs l’últim dia.' },
+        { kind: 'p', text: 'Amb quaranta i pocs anys jo tenia una feina que m’agradava, família, casa i projectes en marxa. Si aleshores hagués omplert el diagrama dels quatre cercles, m’hauria sortit força bé. I tot i així vivia fregant les coses sense aterrar-hi. Em faltava aprendre a estar en el que ja hi havia, no fer-ne més. Per això el teu test mira les dues meitats: el que fas i des d’on ho fas.' },
         ...(c.exercise ? [exerciseBlock(CA, c.exercise)] : []),
-        { kind: 'p', text: 'I una pràctica per a tot el mes, de vint segons. Tres vegades al dia (abans d’una reunió, després de dinar, abans de dormir), fes el VOLver:' },
-        ej(CA, 'El mètode VOLver', 5, [
-          'V. Veure qui hi ha: com em sento ara mateix?',
-          'O. Observar el que fas: què estic fent en aquest moment?',
-          'L. Localitzar el lloc: què veig, sento, noto físicament ara?',
-          'No escriguis res. Només fes-ho. Amb el temps es torna tan automàtic que el faràs servir sense pensar-hi, just quan més el necessites.',
-        ], false, `${CA.allMonth} · Capítol 5`),
-        cita(CA, 'El buit no és a la teva vida. És entre tu i la teva vida. És distància, no absència. I la distància no s’omple: es recorre.', 'Capítol 1', true),
-        { kind: 'p', text: 'A mitja setmana, un correu curt. D’aquí a set dies, la segona setmana.', muted: true },
+        cita(CA, 'Un ikigaier no tria entre totes dues. Aprèn a moure’s en totes dues.', 'Capítol 1'),
+        { kind: 'p', text: 'A mitja setmana, un correu curt. I la setmana que ve mirem què hi ha a sota.', muted: true },
         { kind: 'sign', text: 'Manel' },
       ],
     }),
@@ -719,7 +706,8 @@ const CA: ProgramaTexts = {
       blocks: [
         { kind: 'p', text: 'A mitja primera setmana. Si encara no has començat l’exercici, avui també val.' },
         { kind: 'p', text: 'Una pregunta per a aquesta nit, a la llibreta: què has notat aquests dies que no esperaves?' },
-        { kind: 'p', text: 'I si t’has recordat del VOLver encara que sigui un cop, ja està funcionant.' },
+        { kind: 'p', text: 'I si has tornat a l’exercici encara que sigui un minut, ja està funcionant.' },
+        { kind: 'p', text: 'D’aquí a uns dies, la segona setmana: el que hi ha a sota.', muted: true },
         { kind: 'sign', text: 'Manel' },
         ...checkinBlock(c, 'Has fet l’exercici d’aquesta setmana?', 'Amb un clic n’hi ha prou. No canvia el que reps: només em diu com va.', { si: 'Sí', medias: 'A mitges', no: 'Aquesta setmana no' }),
       ],
@@ -727,19 +715,19 @@ const CA: ProgramaTexts = {
     semana2: c => ({
       subject: 'Setmana 2: el que hi ha a sota',
       blocks: [
-        { kind: 'p', text: 'Segona setmana: el que hi ha a sota. Fins ara has mirat el que fas. Aquesta setmana mirem el que et frena quan ho vols fer. No per arreglar-ho. Per veure-ho.' },
-        umbral(CA, 'Obre la llibreta i acaba aquesta frase, sense pensar-hi gaire: «El que més temo trobar aquí és…».'),
+        { kind: 'p', text: 'Segona setmana: el que hi ha a sota. Fins ara has mirat el que fas. Aquesta setmana mirem el que et frena quan ho vols fer. No per arreglar-ho. Per veure-ho. Al final de la setmana sabràs quina frase decideix per tu quan abandones alguna cosa.' },
+        { kind: 'p', text: 'La meva va de galetes. Tres, quatre dies perfecte. I aleshores arriba una preocupació, qualsevol, de la feina o de casa, i allà hi ha la meva debilitat, esperant al mateix lloc. La frase que tanca l’assumpte sempre és la mateixa: «una altra vegada soc aquí, de veritat no tinc remei».' },
         ej(CA, 'L’autòpsia amable', 2, [
-          'Anota els teus tres últims intents de canvi, els que siguin: exercici, un projecte, un hàbit, deixar alguna cosa. Per a cadascun: quina va ser l’espurna? Quant va durar l’eufòria? On va aparèixer la fricció?',
+          'Anota els teus dos últims intents de canvi, els que siguin: exercici, un projecte, un hàbit, deixar alguna cosa. Per a cadascun: quina va ser l’espurna? Quant va durar l’eufòria? On va aparèixer la fricció?',
           'Ara la pregunta important: quina sentència et vas dir en abandonar-los? Escriu-la literal, amb les paraules exactes que vas fer servir contra tu.',
-          'Mira les tres sentències juntes. S’assemblen? Quina és la frase mare, la que es repeteix a sota de totes?',
+          'Mira les dues sentències juntes. S’assemblen? Quina és la frase mare, la que es repeteix a sota de totes dues?',
         ], true),
         ej(CA, 'Trobar la veu', 7, [
           'Si aquesta frase mare tingués una veu, de qui seria? No busquis culpables; busca només reconèixer. De vegades és una persona concreta. De vegades és «l’ambient» d’una època de la teva vida.',
-          'Escriu quants anys tenies, més o menys, quan aquesta frase va començar a sonar dins teu. Aquest número és important: és l’edat de qui continua prenent, en part, les teves decisions d’avui.',
+          'Escriu quants anys tenies, més o menys, quan aquesta frase va començar a sonar dins teu. Per a mi aquest número és important: és l’edat de qui continua prenent, en part, les teves decisions d’avui.',
         ], true),
         { kind: 'p', text: 'Guarda aquesta pàgina. A mitja setmana t’escric amb el que es fa amb ella.' },
-        { kind: 'p', text: 'Aquesta setmana mira cap a dins. Si en algun moment remou més del que et ve de gust, para. No cal arribar al fons en set dies.', muted: true },
+        { kind: 'p', text: 'No soc terapeuta: això és el que a mi m’ha servit amb la meva frase. Si en algun moment remou més del que et ve de gust, para, i si pesa, parla’n amb algú de confiança o amb un professional. No cal arribar al fons en set dies.', muted: true },
         cita(CA, 'Aquest “jo soc així” que repeteixes no és una descripció. És una instal·lació.', 'Pròleg', true),
         ...encuentrosBlock(CA, c),
         { kind: 'sign', text: 'Manel' },
@@ -748,7 +736,7 @@ const CA: ProgramaTexts = {
     jueves2: c => ({
       subject: 'A mitja setmana: de qui és aquesta veu',
       blocks: [
-        { kind: 'p', text: 'Torna a la teva frase mare i a l’edat que li vas posar. Imagina algú d’aquesta edat exacta, davant teu, explicant-te per què creu això. Li diries «quina ximpleria»? Probablement no. Li diries alguna cosa semblant a: té sentit que pensessis això, amb el que vas viure.' },
+        { kind: 'p', text: 'Torna a la teva frase mare i a l’edat que li vas posar. Imagina algú d’aquesta edat, davant teu, explicant-te per què creu això. Li diries «quina ximpleria»? Probablement no. Li diries alguna cosa semblant a: té sentit que pensessis això, amb el que vas viure.' },
         { kind: 'p', text: 'Des d’aquest to, no des del retret, tres preguntes:' },
         ej(CA, 'Les tres preguntes', 10, [
           'De qui és aquesta veu? Descriu-la: edat, situació, si pots fins i tot el lloc on eres.',
@@ -757,37 +745,33 @@ const CA: ProgramaTexts = {
           'Si la resposta a la tercera és no, escriu una frase de tancament adreçada a aquesta veu més jove, com ara: «Gràcies per protegir-me aleshores. Ja no cal que continuïs fent-ho així». No ha de sonar perfecta. Ha de ser sincera.',
         ], true),
         cita(CA, 'No cridis al nen que et va protegir. Dona-li les gràcies, i digues-li que ja pot descansar.', 'Capítol 10', true),
+        { kind: 'p', text: 'La setmana que ve, amb aquesta frase al davant, faràs un pas petit en direcció contrària.', muted: true },
         { kind: 'sign', text: 'Manel' },
         ...checkinBlock(c, 'Has fet l’exercici d’aquesta setmana?', 'Amb un clic n’hi ha prou. No canvia el que reps: només em diu com va.', { si: 'Sí', medias: 'A mitges', no: 'Aquesta setmana no' }),
       ],
     }),
-    semana3: c => ({
+    semana3: () => ({
       subject: 'Setmana 3: fer diferent',
       blocks: [
-        { kind: 'p', text: 'Tercera setmana: fer diferent. Amb el que vas veure la setmana passada, tornes al que fas i a com ho vius. Totes dues coses alhora.' },
-        umbral(CA, 'Llegeix en veu alta la frase de tancament que vas escriure la setmana passada. Si no la vas arribar a escriure, llegeix la pàgina de la setmana passada que més et va remoure.'),
-        { kind: 'p', text: 'Per a una tarda d’aquesta setmana, el que fas:' },
-        exerciseBlock(CA, c.semana3.activo),
-        { kind: 'p', text: 'I per a cada dia, com ho vius:' },
-        exerciseBlock(CA, c.semana3.consciente),
-        cita(CA, 'Un ikigaier no tria entre les dues versions: les necessita juntes.', 'Capítol 4'),
-        { kind: 'p', text: c.pasoConCuenta
-          ? 'Si et ve de gust una mirada més aquesta setmana: PASO és un test breu sobre com et mous pel món. Crea el teu compte perquè el resultat quedi guardat al costat del teu recorregut.'
-          : 'Si et ve de gust una mirada més aquesta setmana: PASO és un test breu i gratuït sobre com et mous pel món.', muted: true },
-        { kind: 'cta', href: c.links.paso, label: 'FER PASO' },
+        { kind: 'p', text: 'Tercera setmana: fer diferent. Ja saps quina frase decideix per tu i de qui era la veu. Aquesta setmana li portes la contrària, en petit.' },
+        umbral(CA, 'Llegeix en veu alta la frase de tancament que vas escriure la setmana passada. Si no la vas arribar a escriure, llegeix la teva frase mare.'),
+        ej(CA, 'La conducta mínima', 11, [
+          'Identifica la conducta que la teva frase mare et demana sempre: quedar-te, callar, ajornar, el que sigui en el teu cas.',
+          'Ara dissenya la conducta mínima oposada: l’acció real més petita que puguis fer aquesta setmana en la direcció contrària. No la ideal ni la definitiva. La mínima que de veritat faràs.',
+          'Fes-la, encara que et sentis insegur. Aquesta és la part del fer d’un ikigaier: moure’s sense tenir totes les respostes.',
+        ], true),
+        cita(CA, 'La conducta no és la conseqüència del canvi. És el seu punt d’entrada.', 'Capítol 11', true),
+        { kind: 'p', text: 'A mitja setmana et pregunto com va anar.', muted: true },
         { kind: 'sign', text: 'Manel' },
       ],
     }),
     jueves3: c => ({
-      subject: 'A mitja setmana: un pas en una altra direcció',
+      subject: 'A mitja setmana: el que va passar de veritat',
       blocks: [
-        { kind: 'p', text: 'Torna a la teva frase mare. Llegeix-la a poc a poc i fes-li tres preguntes: sempre?, segons qui?, quan va ser l’última vegada que no es va complir? Escriu aquesta excepció. Encara que sigui petita, existeix.' },
-        ej(CA, 'La conducta mínima', 11, [
-          'Identifica la conducta que la teva frase mare et demana sempre: quedar-te, callar, ajornar, el que sigui en el teu cas.',
-          'Ara dissenya la conducta mínima oposada: l’acció real més petita que puguis fer aquesta setmana en la direcció contrària. No la ideal ni la definitiva. La mínima que de veritat faràs.',
-          'Fes-la, sentint-te insegur si cal. I després anota què va passar realment, no el que temies que passés.',
-        ], true),
-        cita(CA, 'La conducta no és la conseqüència del canvi. És el seu punt d’entrada.', 'Capítol 11', true),
+        { kind: 'p', text: 'Vas fer el teu pas? Si és que sí, anota què va passar de veritat, no el que temies que passés. Si encara no, avui també val: tria’n un de més petit encara.' },
+        { kind: 'p', text: 'Després torna a la teva frase mare. Llegeix-la a poc a poc i fes-li tres preguntes: sempre?, segons qui?, quan va ser l’última vegada que no es va complir?' },
+        { kind: 'p', text: 'Escriu aquesta excepció. Encara que sigui petita, existeix. I si aquesta setmana has fet el teu pas, ja en tens una.' },
+        { kind: 'p', text: 'La setmana que ve, l’última, tornes al principi de la llibreta.', muted: true },
         { kind: 'sign', text: 'Manel' },
         ...checkinBlock(c, 'Has fet l’exercici d’aquesta setmana?', 'Amb un clic n’hi ha prou. No canvia el que reps: només em diu com va.', { si: 'Sí', medias: 'A mitges', no: 'Aquesta setmana no' }),
       ],
@@ -795,35 +779,28 @@ const CA: ProgramaTexts = {
     semana4: c => ({
       subject: 'Setmana 4: tornar a tu',
       blocks: [
-        { kind: 'p', text: 'Última setmana: tornar a tu. Toca tornar al principi, amb el que has vist pel camí.' },
-        umbral(CA, 'Escriu una excusa que hagis fet servir tota la vida. Ratlla-la, sense esborrar-la: que es continuï llegint.'),
+        { kind: 'p', text: 'Última setmana: tornar a tu. Toca tornar al principi, amb el que has vist pel camí. Si la setmana passada va ser la part del fer, aquesta és la del ser.' },
         { kind: 'p', text: 'Primer, repeteix el test. En acabar veuràs les teves respostes de fa un mes al costat de les d’avui. No esperis un gran canvi: un mes és poc. Mira què s’ha mogut i què no.' },
         { kind: 'cta', href: c.links.repetir, label: 'REPETIR EL TEST' },
         { kind: 'p', text: 'Després, una tarda tranquil·la, rellegeix la llibreta sencera des de la primera pàgina, seguida i sense corregir. I escriu això:' },
         ej(CA, 'Els moments sense soroll', 3, [
           'Fes una llista dels teus moments sense soroll: aquelles ocasions, recents o antigues, en què vas estar bé «sense motiu». Sigues concret: on, amb qui, fent què.',
-          'Mira’ls junts i busca què tenen en comú. No en el que hi havia, sinó en el que no hi havia: quina pressa, quin paper, quina exigència, quina comparació no sonava?',
+          'Mira’ls junts i busca què tenen en comú. No en el que hi havia, sinó en el que no hi havia: quina pressa, quin paper, quina exigència no sonava?',
           'Acaba amb aquesta frase, a mà: «Quan el soroll baixa, jo soc…», i completa-la amb el primer que et vingui.',
         ], true),
-        { kind: 'p', text: 'I un gest per quedar-te amb això. L’Emiko és mestra; en acabar la jornada apaga els llums de l’aula i diu en veu baixa «arigatou». Ningú no la sent. Tria el teu gest, petit i sempre igual, i aquesta setmana fes-lo cada nit mentre rellegeixes la teva frase «Quan el soroll baixa, jo soc…».' },
+        { kind: 'p', text: 'I un gest per quedar-te amb això. L’Emiko és mestra; en acabar la jornada apaga els llums de l’aula i diu en veu baixa «arigatou». Ningú no la sent. Tria el teu gest, petit i sempre igual, i fes-lo cada nit mentre rellegeixes la teva frase «Quan el soroll baixa, jo soc…».' },
         cita(CA, 'No et falta res. Et sobra el que no ets.', 'Capítol 3', true),
         ...encuentrosBlock(CA, c),
+        { kind: 'p', text: 'A mitja setmana, una última cosa per endur-te.', muted: true },
         { kind: 'sign', text: 'Manel' },
       ],
     }),
     jueves4: c => ({
       subject: 'A mitja setmana: el que t’emportes',
       blocks: [
-        { kind: 'p', text: 'Queda poc. Dues coses per endur-te quan això acabi.' },
-        ej(CA, 'La teva acció mínima diària', 6, [
-          'Tria una sola acció petita que puguis repetir cada dia. Alguna cosa real per a la teva vida actual, no per a la teva vida ideal.',
-          'Decideix a quina hora del dia la faràs i registra cada vegada que la compleixes. Si un dia falles, l’endemà tornes. Sense drama.',
-        ]),
-        ej(CA, 'Revisió mensual', 6, [
-          'Què m’ha aportat equilibri aquest mes?',
-          'Què m’ha costat més del que valia?',
-          'Què vull ajustar el mes que ve?',
-        ]),
+        { kind: 'p', text: 'Queda poc. Una sola cosa per endur-te quan això acabi: el teu gest de cada nit.' },
+        { kind: 'p', text: 'Si alguna nit se t’ha oblidat, ja ho saps: l’endemà tornes.' },
+        { kind: 'p', text: 'Perquè es quedi, enganxa’l a alguna cosa que ja fas sempre: apagar el llum, rentar-te les dents, tancar l’ordinador. Un gest que depèn de recordar-se’n es perd. Un d’enganxat a alguna cosa de sempre, es queda.' },
         { kind: 'p', text: 'Si vols, respon aquest correu amb la teva frase «Quan el soroll baixa, jo soc…». La llegeixo jo.' },
         { kind: 'sign', text: 'Manel' },
         ...checkinBlock(c, 'Has fet l’exercici d’aquesta setmana?', 'Amb un clic n’hi ha prou. No canvia el que reps: només em diu com va.', { si: 'Sí', medias: 'A mitges', no: 'Aquesta setmana no' }),
@@ -833,16 +810,21 @@ const CA: ProgramaTexts = {
       subject: 'Després d’aquest mes',
       blocks: [
         { kind: 'p', text: 'Has acabat «Un mes coneixent el teu ikigai». Si n’has fet encara que sigui una part, has fet una cosa que poca gent fa: mirar-te amb calma.' },
-        { kind: 'p', text: 'Mira el que tens ara a la llibreta: una frase de fa un mes, una frase mare i de qui era aquella veu, una frase de tancament, el fil que travessa la teva vida, uns dies de presència, un pas petit en una altra direcció i una línia que comença «Quan el soroll baixa, jo soc…». Fa un mes no hi havia res d’això.' },
-        { kind: 'p', text: 'Per als dies que vénen tens dues coses: el teu gest de cada nit i la teva acció mínima. I rellegeix la llibreta d’aquí a un mes. Et dirà més que aquest correu.' },
+        { kind: 'p', text: 'Mira el que tens ara a la llibreta: una frase de fa un mes, una frase mare i de qui era aquella veu, una frase de tancament, un pas petit en una altra direcció i una línia que comença «Quan el soroll baixa, jo soc…». Fa un mes no hi havia res d’això.' },
+        { kind: 'p', text: 'Mirar el que fas i des d’on ho fas, quatre setmanes seguides, és el que fa un ikigaier.' },
+        { kind: 'p', text: 'Per als dies que vénen tens el teu gest de cada nit. I rellegeix la llibreta d’aquí a un mes. Et dirà més que aquest correu.' },
         ...(c.links.curso ? [
           { kind: 'p', text: 'Si vols continuar amb mi: el curs en línia recorre el que hi ha a sota (la por, les màscares, la manera com et parles per dins) en els tres actes del llibre.' },
           ...cursoBlock(c, 'VEURE EL CURS'),
         ] as ProgramaBlock[] : []),
         { kind: 'p', text: 'Si prefereixes continuar pel teu compte, tot això hi és amb més calma als llibres.', muted: true },
         { kind: 'cta', href: c.links.libros, label: 'ELS LLIBRES' },
-        { kind: 'p', text: 'I si prefereixes viure-ho en persona, amb altres persones que es fan les teves mateixes preguntes, hi ha el taller presencial «Jo soc IKIGAIER»: quatre hores per escoltar-te.', muted: true },
+        { kind: 'p', text: 'I si prefereixes viure-ho en persona, amb altres persones que es fan les teves mateixes preguntes, hi ha el taller presencial «Jo soc ikigaier»: quatre hores per escoltar-te.', muted: true },
         { kind: 'cta', href: c.links.taller, label: 'VEURE EL TALLER' },
+        { kind: 'p', text: c.pasoConCuenta
+          ? 'I si et ve de gust una altra mirada, PASO és un test breu sobre com et mous pel món. El resultat queda guardat al teu compte.'
+          : 'I si et ve de gust una altra mirada, PASO és un test breu i gratuït sobre com et mous pel món.', muted: true },
+        { kind: 'cta', href: c.links.paso, label: 'FER PASO' },
         { kind: 'p', text: 'I si vols portar tot això a decisions concretes, pots respondre aquest correu.', muted: true },
         cita(CA, 'Continua caminant. Però fes-ho sense allunyar-te de tu.', 'Epíleg'),
         { kind: 'sign', text: 'Manel' },
@@ -940,9 +922,9 @@ const EN: ProgramaTexts = {
   semanas: {
     antes: 'Before you start · The ikigai test: a snapshot of what you do and where you do it from.',
     lista: [
-      'Week 1 · What is already there: the exercise your test suggests, one sentence for the whole month and twenty seconds of attention, three times a day.',
+      'Week 1 · What is already there: the exercise your test suggests and one sentence for the whole month.',
       'Week 2 · What lies underneath: the sentence that holds you back, whose voice it is and what it was protecting.',
-      'Week 3 · Doing it differently: the thread that runs through your life, five minutes of presence a day and a small step in another direction.',
+      'Week 3 · Doing it differently: a small step against that sentence, and what happens when you take it.',
       'Week 4 · Coming back to yourself: you retake the test, reread your notebook and take a gesture with you for every night.',
     ],
   },
@@ -1025,8 +1007,10 @@ const EN: ProgramaTexts = {
     subject: c.tieneTest ? 'You start today: a month getting to know your ikigai' : 'Your month starts with the test',
     blocks: [
       { kind: 'p', text: c.tieneTest ? `You have signed up for “A month getting to know your ikigai”. Your start date is ${start}.` : 'You have signed up for “A month getting to know your ikigai”. Your four weeks begin when you finish the test. Until then, the calendar waits.' },
-      { kind: 'p', text: 'For four weeks you will get an email at the start of each week with that week’s work, and a shorter one midweek. Ten emails in total, including this welcome and the closing email. The first week’s email follows the test. The exercises come from “El Ikigai que no te contaron” and “No todo lo que te frena es tuyo” (books in Spanish). You don’t need to have them.' },
+      { kind: 'p', text: 'For four weeks you will get an email at the start of each week, with one thing to do, and a shorter one midweek. Ten emails in total, including this welcome and the closing email. The first week’s email follows the test. The exercises come from “El Ikigai que no te contaron” and “No todo lo que te frena es tuyo” (books in Spanish). You don’t need to have them.' },
+      { kind: 'p', text: 'This month you won’t be searching for your ikigai. You will be practising it. To me that is what an ikigaier is: someone who doesn’t just know about ikigai but lives it as a process, moving what they do and where they do it from at the same time.' },
       { kind: 'p', text: 'There are four weeks, in this order: what is already there, what lies underneath, doing it differently and coming back to yourself.' },
+      { kind: 'p', text: 'In four weeks your notebook will hold things that aren’t there today: a sentence about what you expect, the sentence that holds you back most and whose voice it is, a small step in another direction and a line that begins “When the noise goes down, I am…”.' },
       { kind: 'p', text: 'If there are group meetings during your month, online, I’ll let you know the day before. They are optional.' },
       ...encuentrosBlock(EN, c),
       { kind: 'p', text: 'If you can’t do a week, that’s fine. The next email arrives the following week.' },
@@ -1041,20 +1025,14 @@ const EN: ProgramaTexts = {
       subject: c.exercise ? `Week 1: ${c.exercise.title.toLowerCase()}` : 'Week 1: what is already there',
       blocks: [
         ...(c.tieneTest ? [
-          { kind: 'p', text: 'First week: what is already there. We start with what came up in your test.' },
+          { kind: 'p', text: 'First week: what is already there. We start with what came up in your test, a snapshot of you today.' },
           { kind: 'p', text: 'Your reading suggested an exercise. This week is for actually doing it, not just reading it.' },
         ] as ProgramaBlock[] : sinTestBlocks(EN, c, EN.sinTest.semana1)),
         { kind: 'p', text: 'Before you start, on the first page of your notebook write today’s date and one sentence: what you expect from this month. Not what you think you should expect. What you really expect, even if it sounds small. You will reread it on the last day.' },
+        { kind: 'p', text: 'In my early forties I had a job I liked, a family, a home and projects under way. Had I filled in the four-circle diagram back then, it would have come out rather well. And still I was skimming over things without ever landing in them. What I lacked was learning to be in what was already there, not doing more. That is why your test looks at both halves: what you do and where you do it from.' },
         ...(c.exercise ? [exerciseBlock(EN, c.exercise)] : []),
-        { kind: 'p', text: 'And one practice for the whole month, twenty seconds long. Three times a day (before a meeting, after lunch, before sleeping), do the VOLver:' },
-        ej(EN, 'The VOLver method', 5, [
-          'V. See who is here: how do I feel right now?',
-          'O. Observe what you are doing: what am I doing at this moment?',
-          'L. Locate the place: what do I see, hear, feel physically now?',
-          'Don’t write anything. Just do it. Over time it becomes so automatic that you will use it without thinking, just when you need it most.',
-        ], false, `${EN.allMonth} · Chapter 5`),
-        cita(EN, 'The emptiness isn’t in your life. It is between you and your life. It is distance, not absence. And distance isn’t filled: it is travelled.', 'Chapter 1', true),
-        { kind: 'p', text: 'Midweek, a short email. In seven days, week two.', muted: true },
+        cita(EN, 'An ikigaier doesn’t choose between the two. They learn to move in both.', 'Chapter 1'),
+        { kind: 'p', text: 'Midweek, a short email. And next week we look at what lies underneath.', muted: true },
         { kind: 'sign', text: 'Manel' },
       ],
     }),
@@ -1063,7 +1041,8 @@ const EN: ProgramaTexts = {
       blocks: [
         { kind: 'p', text: 'Halfway through the first week. If you haven’t started the exercise yet, today works just as well.' },
         { kind: 'p', text: 'One question for tonight, in your notebook: what have you noticed these days that you didn’t expect?' },
-        { kind: 'p', text: 'And if you have remembered the VOLver even once, it is already working.' },
+        { kind: 'p', text: 'And if you have gone back to the exercise even for a minute, it is already working.' },
+        { kind: 'p', text: 'In a few days, week two: what lies underneath.', muted: true },
         { kind: 'sign', text: 'Manel' },
         ...checkinBlock(c, 'Have you done this week’s exercise?', 'One click is enough. It doesn’t change what you receive: it just tells me how it’s going.', { si: 'Yes', medias: 'Partly', no: 'Not this week' }),
       ],
@@ -1071,19 +1050,19 @@ const EN: ProgramaTexts = {
     semana2: c => ({
       subject: 'Week 2: what lies underneath',
       blocks: [
-        { kind: 'p', text: 'Second week: what lies underneath. So far you have looked at what you do. This week we look at what holds you back when you want to do it. Not to fix it. To see it.' },
-        umbral(EN, 'Open your notebook and finish this sentence, without thinking too much: “What I most fear finding here is…”.'),
+        { kind: 'p', text: 'Second week: what lies underneath. So far you have looked at what you do. This week we look at what holds you back when you want to do it. Not to fix it. To see it. By the end of the week you will know which sentence decides for you when you give something up.' },
+        { kind: 'p', text: 'Mine is about biscuits. Three, four days, perfect. Then some worry turns up, any worry, from work or from home, and there is my weak spot, waiting in the same place. The sentence that closes the matter is always the same: “here I am again, I really am hopeless”.' },
         ej(EN, 'The kind autopsy', 2, [
-          'Write down your last three attempts to change, whatever they were: exercise, a project, a habit, giving something up. For each one: what was the spark? How long did the high last? Where did the friction appear?',
+          'Write down your last two attempts to change, whatever they were: exercise, a project, a habit, giving something up. For each one: what was the spark? How long did the high last? Where did the friction appear?',
           'Now the important question: what sentence did you tell yourself when you gave each one up? Write it word for word, with the exact words you used against yourself.',
-          'Look at the three sentences together. Are they alike? Which is the mother sentence, the one repeating underneath them all?',
+          'Look at the two sentences together. Are they alike? Which is the mother sentence, the one repeating underneath both?',
         ], true),
         ej(EN, 'Finding the voice', 7, [
           'If that mother sentence had a voice, whose would it be? Don’t look for someone to blame; just look to recognise. Sometimes it is a specific person. Sometimes it is “the atmosphere” of a time in your life.',
-          'Write down roughly how old you were when that sentence started sounding inside you. That number matters: it is the age of whoever is still making, in part, your decisions today.',
+          'Write down roughly how old you were when that sentence started sounding inside you. To me that number matters: it is the age of whoever is still making, in part, your decisions today.',
         ], true),
         { kind: 'p', text: 'Keep that page. Midweek I’ll write with what to do with it.' },
-        { kind: 'p', text: 'This week looks inward. If at any point it stirs up more than you feel like, stop. There is no need to reach the bottom in seven days.', muted: true },
+        { kind: 'p', text: 'I am not a therapist: this is what has helped me with my own sentence. If at any point it stirs up more than you feel like, stop, and if it weighs on you, talk it over with someone you trust or with a professional. There is no need to reach the bottom in seven days.', muted: true },
         cita(EN, 'That ‘I’m just like this’ you keep repeating isn’t a description. It’s an installation.', 'Prologue', true),
         ...encuentrosBlock(EN, c),
         { kind: 'sign', text: 'Manel' },
@@ -1092,7 +1071,7 @@ const EN: ProgramaTexts = {
     jueves2: c => ({
       subject: 'Midweek: whose voice is it',
       blocks: [
-        { kind: 'p', text: 'Go back to your mother sentence and the age you gave it. Picture someone of exactly that age in front of you, telling you why they believe it. Would you say “how silly”? Probably not. You would say something like: it makes sense that you thought that, given what you lived through.' },
+        { kind: 'p', text: 'Go back to your mother sentence and the age you gave it. Picture someone of that age in front of you, telling you why they believe it. Would you say “how silly”? Probably not. You would say something like: it makes sense that you thought that, given what you lived through.' },
         { kind: 'p', text: 'From that tone, not from reproach, three questions:' },
         ej(EN, 'The three questions', 10, [
           'Whose voice is this? Describe it: age, situation, even the place where you were, if you can.',
@@ -1101,37 +1080,33 @@ const EN: ProgramaTexts = {
           'If the answer to the third is no, write a closing sentence addressed to that younger voice, something like: “Thank you for protecting me back then. You don’t need to keep doing it this way.” It doesn’t have to sound perfect. It has to be sincere.',
         ], true),
         cita(EN, 'Don’t shout at the child who protected you. Thank them, and tell them they can rest now.', 'Chapter 10', true),
+        { kind: 'p', text: 'Next week, with that sentence in front of you, you take a small step in the opposite direction.', muted: true },
         { kind: 'sign', text: 'Manel' },
         ...checkinBlock(c, 'Have you done this week’s exercise?', 'One click is enough. It doesn’t change what you receive: it just tells me how it’s going.', { si: 'Yes', medias: 'Partly', no: 'Not this week' }),
       ],
     }),
-    semana3: c => ({
+    semana3: () => ({
       subject: 'Week 3: doing it differently',
       blocks: [
-        { kind: 'p', text: 'Third week: doing it differently. With what you saw last week, you go back to what you do and how you live it. Both at once.' },
-        umbral(EN, 'Read aloud the closing sentence you wrote last week. If you didn’t get to write it, read the page from last week that stirred you most.'),
-        { kind: 'p', text: 'For one afternoon this week, what you do:' },
-        exerciseBlock(EN, c.semana3.activo),
-        { kind: 'p', text: 'And for every day, how you live it:' },
-        exerciseBlock(EN, c.semana3.consciente),
-        cita(EN, 'An ikigaier doesn’t choose between the two versions: they need them together.', 'Chapter 4'),
-        { kind: 'p', text: c.pasoConCuenta
-          ? 'If you’d like one more look this week: PASO is a short test about how you move through the world. Create your account so the result is saved alongside your journey.'
-          : 'If you’d like one more look this week: PASO is a short, free test about how you move through the world.', muted: true },
-        { kind: 'cta', href: c.links.paso, label: 'TAKE PASO' },
+        { kind: 'p', text: 'Third week: doing it differently. You know which sentence decides for you and whose voice it was. This week you go against it, in a small way.' },
+        umbral(EN, 'Read aloud the closing sentence you wrote last week. If you didn’t get to write it, read your mother sentence.'),
+        ej(EN, 'The minimal behaviour', 11, [
+          'Identify the behaviour your mother sentence always asks of you: staying put, keeping quiet, putting things off, whatever it is in your case.',
+          'Now design the opposite minimal behaviour: the smallest real action you can take this week in the other direction. Not the ideal one, not the definitive one. The minimal one you will actually do.',
+          'Do it, even if you feel unsure. This is the doing side of an ikigaier: moving without having all the answers.',
+        ], true),
+        cita(EN, 'Behaviour isn’t the consequence of change. It is its point of entry.', 'Chapter 11', true),
+        { kind: 'p', text: 'Midweek I’ll ask you how it went.', muted: true },
         { kind: 'sign', text: 'Manel' },
       ],
     }),
     jueves3: c => ({
-      subject: 'Midweek: one step in another direction',
+      subject: 'Midweek: what really happened',
       blocks: [
-        { kind: 'p', text: 'Go back to your mother sentence. Read it slowly and ask it three questions: always? According to whom? When was the last time it didn’t come true? Write down that exception. However small, it exists.' },
-        ej(EN, 'The minimal behaviour', 11, [
-          'Identify the behaviour your mother sentence always asks of you: staying put, keeping quiet, putting things off, whatever it is in your case.',
-          'Now design the opposite minimal behaviour: the smallest real action you can take this week in the other direction. Not the ideal one, not the definitive one. The minimal one you will actually do.',
-          'Do it, feeling unsure if you have to. Then write down what really happened, not what you feared would happen.',
-        ], true),
-        cita(EN, 'Behaviour isn’t the consequence of change. It is its point of entry.', 'Chapter 11', true),
+        { kind: 'p', text: 'Did you take your step? If you did, write down what really happened, not what you feared would happen. If not yet, today works just as well: choose an even smaller one.' },
+        { kind: 'p', text: 'Then go back to your mother sentence. Read it slowly and ask it three questions: always? According to whom? When was the last time it didn’t come true?' },
+        { kind: 'p', text: 'Write down that exception. However small, it exists. And if you took your step this week, you already have one.' },
+        { kind: 'p', text: 'Next week, the last one, you go back to the beginning of your notebook.', muted: true },
         { kind: 'sign', text: 'Manel' },
         ...checkinBlock(c, 'Have you done this week’s exercise?', 'One click is enough. It doesn’t change what you receive: it just tells me how it’s going.', { si: 'Yes', medias: 'Partly', no: 'Not this week' }),
       ],
@@ -1139,35 +1114,28 @@ const EN: ProgramaTexts = {
     semana4: c => ({
       subject: 'Week 4: coming back to yourself',
       blocks: [
-        { kind: 'p', text: 'Last week: coming back to yourself. Time to go back to the beginning, with what you have seen along the way.' },
-        umbral(EN, 'Write down an excuse you have used all your life. Cross it out, without erasing it: it should still be readable.'),
+        { kind: 'p', text: 'Last week: coming back to yourself. Time to go back to the beginning, with what you have seen along the way. If last week was the doing side, this one is the being side.' },
         { kind: 'p', text: 'First, retake the test. When you finish you will see your answers from a month ago next to today’s. Don’t expect a big change: a month is not long. Look at what has moved and what hasn’t.' },
         { kind: 'cta', href: c.links.repetir, label: 'RETAKE THE TEST' },
         { kind: 'p', text: 'Then, one quiet afternoon, reread your whole notebook from the first page, in one go and without correcting anything. And write this:' },
         ej(EN, 'The moments without noise', 3, [
           'Make a list of your moments without noise: those times, recent or long ago, when you were fine “for no reason”. Be specific: where, with whom, doing what.',
-          'Look at them together and find what they have in common. Not in what was there, but in what wasn’t: what hurry, what role, what demand, what comparison wasn’t sounding?',
+          'Look at them together and find what they have in common. Not in what was there, but in what wasn’t: what hurry, what role, what demand wasn’t sounding?',
           'Finish with this sentence, by hand: “When the noise goes down, I am…”, and complete it with the first thing that comes.',
         ], true),
-        { kind: 'p', text: 'And a gesture to hold on to it. Emiko is a teacher; at the end of her day she switches off the classroom lights and says “arigatou” under her breath. Nobody hears her. Choose your gesture, small and always the same, and this week do it every night while you reread your sentence “When the noise goes down, I am…”.' },
+        { kind: 'p', text: 'And a gesture to hold on to it. Emiko is a teacher; at the end of her day she switches off the classroom lights and says “arigatou” under her breath. Nobody hears her. Choose your gesture, small and always the same, and do it every night while you reread your sentence “When the noise goes down, I am…”.' },
         cita(EN, 'You aren’t missing anything. You have too much of what you are not.', 'Chapter 3', true),
         ...encuentrosBlock(EN, c),
+        { kind: 'p', text: 'Midweek, one last thing to take with you.', muted: true },
         { kind: 'sign', text: 'Manel' },
       ],
     }),
     jueves4: c => ({
       subject: 'Midweek: what you take with you',
       blocks: [
-        { kind: 'p', text: 'Not long left. Two things to take with you when this ends.' },
-        ej(EN, 'Your minimum daily action', 6, [
-          'Choose one small action you can repeat every day. Something real for your current life, not for your ideal life.',
-          'Decide what time of day you will do it and note each time you do. If you miss a day, you come back the next. No drama.',
-        ]),
-        ej(EN, 'Monthly review', 6, [
-          'What has brought me balance this month?',
-          'What has cost me more than it was worth?',
-          'What do I want to adjust next month?',
-        ]),
+        { kind: 'p', text: 'Not long left. One thing to take with you when this ends: your gesture every night.' },
+        { kind: 'p', text: 'If you have forgotten it some night, you know the rule: you come back the next day.' },
+        { kind: 'p', text: 'To make it stay, attach it to something you always do: switching off the light, brushing your teeth, closing the laptop. A gesture that depends on remembering gets lost. One attached to something you always do, stays.' },
         { kind: 'p', text: 'If you like, reply to this email with your sentence “When the noise goes down, I am…”. I read them myself.' },
         { kind: 'sign', text: 'Manel' },
         ...checkinBlock(c, 'Have you done this week’s exercise?', 'One click is enough. It doesn’t change what you receive: it just tells me how it’s going.', { si: 'Yes', medias: 'Partly', no: 'Not this week' }),
@@ -1177,16 +1145,21 @@ const EN: ProgramaTexts = {
       subject: 'After this month',
       blocks: [
         { kind: 'p', text: 'You have finished “A month getting to know your ikigai”. If you have done even part of it, you have done something few people do: look at yourself calmly.' },
-        { kind: 'p', text: 'Look at what is in your notebook now: a sentence from a month ago, a mother sentence and whose voice it was, a closing sentence, the thread that runs through your life, a few days of presence, a small step in another direction and a line that begins “When the noise goes down, I am…”. A month ago none of that was there.' },
-        { kind: 'p', text: 'For the days ahead you have two things: your gesture every night and your minimum action. And reread the notebook in a month. It will tell you more than this email.' },
+        { kind: 'p', text: 'Look at what is in your notebook now: a sentence from a month ago, a mother sentence and whose voice it was, a closing sentence, a small step in another direction and a line that begins “When the noise goes down, I am…”. A month ago none of that was there.' },
+        { kind: 'p', text: 'Looking at what you do and where you do it from, four weeks in a row, is what an ikigaier does.' },
+        { kind: 'p', text: 'For the days ahead you have your gesture every night. And reread the notebook in a month. It will tell you more than this email.' },
         ...(c.links.curso ? [
           { kind: 'p', text: 'If you want to continue with me: the online course goes through what lies underneath (fear, masks, the way you talk to yourself inside) across the three acts of the book.' },
           ...cursoBlock(c, 'SEE THE COURSE'),
         ] as ProgramaBlock[] : []),
         { kind: 'p', text: 'If you would rather continue on your own, all of this is in the books, with more time.', muted: true },
         { kind: 'cta', href: c.links.libros, label: 'THE BOOKS' },
-        { kind: 'p', text: 'And if you would rather live it in person, with other people asking themselves the same questions, there is the in-person workshop “I am IKIGAIER”: four hours to listen to yourself.', muted: true },
+        { kind: 'p', text: 'And if you would rather live it in person, with other people asking themselves the same questions, there is the in-person workshop “I am ikigaier”: four hours to listen to yourself.', muted: true },
         { kind: 'cta', href: c.links.taller, label: 'SEE THE WORKSHOP' },
+        { kind: 'p', text: c.pasoConCuenta
+          ? 'And if you’d like one more look, PASO is a short test about how you move through the world. The result is saved in your account.'
+          : 'And if you’d like one more look, PASO is a short, free test about how you move through the world.', muted: true },
+        { kind: 'cta', href: c.links.paso, label: 'TAKE PASO' },
         { kind: 'p', text: 'And if you want to take this into concrete decisions, you can reply to this email.', muted: true },
         cita(EN, 'Keep walking. But do it without moving away from yourself.', 'Epilogue'),
         { kind: 'sign', text: 'Manel' },

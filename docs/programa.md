@@ -66,7 +66,9 @@ conversión del embudo: quien llega al final ha trabajado un mes y conoce a Mane
   semana se intentan al confirmar/terminar el test. Los restantes salen
   **a partir de las 8:00 de Madrid**, en la siguiente ejecución disponible
   de GitHub Actions (cada hora). No se promete una hora exacta de entrega.
-- **Servicio de envío:** Resend, remitente `IKIGAIER <hola@ikigaier.com>`.
+- **Servicio de envío:** Resend. Los correos del programa salen como
+  `Manel Rueda <manel@ikigaier.com>` (variable `PROGRAMA_FROM` para cambiarlo);
+  el resto de correos de la app, como `IKIGAIER <hola@ikigaier.com>`.
   Es distinto del SMTP de Brevo configurado en Gmail para el correo manual.
 
 Cuatro semanas con nombre humano. Por debajo siguen las cuatro fases del
@@ -79,18 +81,36 @@ frena es tuyo».
 
 | Día | Correo | Contenido | Fuente |
 |---|---|---|---|
-| 0 (al terminar el test) | Semana 1 · Lo que ya hay | Ejercicio de su test + frase ancla del primer día + el método VOLver (20 s, tres veces al día, todo el mes) | Su devolución · IKIGAI cap. 5 · cita NOTODO cap. 1 |
-| 3 (mitad de semana) | Jueves 1 | ¿Qué has notado que no esperabas? + «¿lo has hecho?» | — |
-| 7 | Semana 2 · Lo que hay debajo | Umbral «Lo que más temo encontrar aquí es…» · La autopsia amable (frase madre) · Encontrar la voz (de quién, qué edad) | NOTODO caps. 2 y 7 |
-| 10 | Jueves 2 | Las tres preguntas (de quién es la voz, qué protegía, si protege hoy algo en peligro) + frase de cierre | NOTODO cap. 10 |
-| 14 | Semana 3 · Hacer distinto | Umbral: leer en voz alta la frase de cierre · Activo: Tu ikigai en el tiempo (o Lo que dejaste atrás) · Consciente: Encuentra tu cotidiano (o Los siete pilares) · PASO opcional | IKIGAI caps. 4, 9, 10 |
-| 17 | Jueves 3 | Preguntas a la frase madre (¿siempre?, ¿según quién?, la excepción) + La conducta mínima | NOTODO cap. 11 |
-| 21 | Semana 4 · Volver a ti | Umbral: una excusa tachada sin borrar · repetir el test y comparar · releer la libreta · Los momentos sin ruido («Cuando el ruido baja, yo soy…») · un gesto cada noche | NOTODO cap. 3 · IKIGAI cap. 4 (Emiko) |
-| 24 | Jueves 4 | Tu acción mínima diaria + Revisión mensual + invitación a responder con su frase | IKIGAI cap. 6 |
-| 28 | Cierre | Lo que tiene ahora en la libreta · lo que se lleva (gesto y acción mínima) · curso (solo si `PROGRAMA_CURSO_URL`), libros, taller, responder | Epílogo |
+**Versión de diciembre de 2026** (revisada con Manel el 04-12-2026). Criterios:
+el mes es para **conocerte**; probar es del curso (Plan de 30 días) y mantener,
+del Viaje. Por eso salen del mes el VOLver, «Tu ikigai en el tiempo», «Encuentra
+tu cotidiano», la acción mínima diaria y la revisión mensual, que están en el
+curso. Un solo hilo (la frase madre), un ejercicio por semana que el jueves
+refuerza, y un solo hábito al final (el gesto de cada noche). Marco ikigaier:
+practicar el ikigai, no buscarlo. Cada semana anuncia la siguiente. Dos
+historias de Manel sacadas de sus libros (los cuarenta y pocos, de «La
+bisagra»; las galletas, de NOTODO).
 
-La semana 3 nunca repite el ejercicio de la semana 1 (`ejerciciosSemana3` en
-`lib/programa-server.ts`).
+| Día | Correo | Contenido | Fuente |
+|---|---|---|---|
+| 0 (al terminar el test) | Semana 1 · Lo que ya hay | Ejercicio de su test + frase ancla del primer día + historia de los cuarenta y pocos (las dos mitades) | Su devolución · IKIGAI «La bisagra» · cita IKIGAI cap. 1 |
+| 3 (mitad de semana) | Jueves 1 | ¿Qué has notado que no esperabas? + «¿lo has hecho?» | — |
+| 7 | Semana 2 · Lo que hay debajo | Historia de las galletas · La autopsia amable con dos intentos (frase madre) · Encontrar la voz (de quién, qué edad) · aviso «no soy terapeuta» | NOTODO caps. 2 y 7 |
+| 10 | Jueves 2 | Las tres preguntas (de quién es la voz, qué protegía, si protege hoy algo en peligro) + frase de cierre | NOTODO cap. 10 |
+| 14 | Semana 3 · Hacer distinto | Umbral: leer en voz alta la frase de cierre · La conducta mínima (un paso contra la frase madre) | NOTODO cap. 11 |
+| 17 | Jueves 3 | Qué pasó de verdad · preguntas a la frase madre (¿siempre?, ¿según quién?, la excepción) | NOTODO cap. 11 |
+| 21 | Semana 4 · Volver a ti | Repetir el test y comparar · releer la libreta · Los momentos sin ruido («Cuando el ruido baja, yo soy…») · un gesto cada noche | NOTODO cap. 3 · IKIGAI cap. 4 (Emiko) |
+| 24 | Jueves 4 | El gesto de cada noche, pegado a algo de siempre + invitación a responder con su frase | — |
+| 28 | Cierre | Lo que tiene ahora en la libreta · el gesto · curso (solo si `PROGRAMA_CURSO_URL`), libros, taller, PASO, responder | Epílogo |
+
+`ejerciciosSemana3` en `lib/programa-server.ts` sigue calculándose, pero la
+semana 3 ya no lo usa. Los campos de la libreta de la versión anterior
+(`PROGRAMA_LIBRETA_ANTERIOR`) ya no se piden, pero se siguen mostrando a quien
+los escribió.
+
+**Pendiente de Manel:** una historia suya para la semana 3 (su hijo en La Voz
+Kids), su propia frase «Cuando el ruido baja, yo soy…» para la semana 4, y qué
+ofrece el cierre a quien responde «para llevarlo a decisiones concretas».
 
 - **«¿Has hecho el ejercicio de esta semana?»** (correos del jueves): un clic
   con «Sí · A medias · Esta semana no». **No bloquea nada**: el correo de la semana siguiente
@@ -111,7 +131,7 @@ La semana 3 nunca repite el ejercicio de la semana 1 (`ejerciciosSemana3` en
 - **Semana 4:** el enlace `…/inventario?prog=<token>` guarda el nuevo intento
   como final y muestra «Hace un mes y hoy»: solo las respuestas que han
   cambiado, una al lado de la otra, sin interpretar.
-- **Semana 3, PASO:** por defecto, el enlace lleva directo a `/paso`, sin
+- **PASO (en el cierre):** por defecto, el enlace lleva directo a `/paso`, sin
   registro (y se invita a crear cuenta). Con `PROGRAMA_PASO_CON_CUENTA=1`, lleva
   a registrarse/entrar y vuelve a `/paso`; con sesión, el resultado queda
   guardado (y IKIBOARD lo lee). Activarlo **solo** cuando el correo de
