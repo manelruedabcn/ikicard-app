@@ -26,6 +26,9 @@ const POR_EJECUCION = 50
 // Día del programa en que llega: el 3 ya trae «A mitad de semana» con sus
 // propios botones, así que este va al día siguiente.
 export const SEGUIMIENTO_PROGRAMA_DIA = 4
+// Nada retroactivo dentro del programa: solo quien se apunta desde el día en
+// que se puso en marcha (Manel decidió no enviarlo a las inscripciones previas).
+export const SEGUIMIENTO_PROGRAMA_DESDE = '2026-12-04T00:00:00Z'
 
 function lang(locale: string | null): 'es' | 'ca' | 'en' {
   return locale === 'en' ? 'en' : locale === 'ca' ? 'ca' : 'es'
@@ -112,7 +115,7 @@ export async function seguimientosPrograma(now: Date = new Date()): Promise<Pend
     .not('first_attempt_id', 'is', null)
     .lte('start_date', addDays(hoy, -SEGUIMIENTO_PROGRAMA_DIA))
     .gte('start_date', addDays(hoy, -SEGUIMIENTO_VENTANA_DIAS))
-    .gte('created_at', SEGUIMIENTO_DESDE)
+    .gte('created_at', SEGUIMIENTO_PROGRAMA_DESDE)
   if (error) throw new Error(error.message)
   if (!inscripciones?.length) return []
 
@@ -159,7 +162,7 @@ export async function enviarSeguimientos(now: Date = new Date()): Promise<{ sent
     if (error || !fila) continue // otra ejecución ya lo tomó
     const links = Object.fromEntries(SEGUIMIENTO_RESPUESTAS.map(r => [r, seguimientoUrl(fila.id, r, p.locale)])) as Record<SeguimientoRespuesta, string>
     try {
-      await sendSeguimientoEmail(p.email, p.locale, links, unsubUrl(`inv:${p.leadId}`, p.locale), `inv-seguimiento-${fila.id}`)
+      await sendSeguimientoEmail(p.email, p.locale, links, unsubUrl(`inv:${p.leadId}`, p.locale), `inv-seguimiento-${fila.id}`, false, [{ name: 'tipo', value: 'seguimiento' }, { name: 'ref', value: fila.id }])
       sent++
     } catch (err) {
       console.error('[inventario seguimiento] email error:', err)
@@ -180,7 +183,7 @@ export async function enviarSeguimientos(now: Date = new Date()): Promise<{ sent
     if (error || !fila) continue
     const links = Object.fromEntries(SEGUIMIENTO_RESPUESTAS.map(r => [r, seguimientoUrl(fila.id, r, p.locale)])) as Record<SeguimientoRespuesta, string>
     try {
-      await sendSeguimientoEmail(p.email, p.locale, links, unsubUrl(`prog:${p.inscripcionId}`, p.locale), `inv-seguimiento-${fila.id}`, true)
+      await sendSeguimientoEmail(p.email, p.locale, links, unsubUrl(`prog:${p.inscripcionId}`, p.locale), `inv-seguimiento-${fila.id}`, true, [{ name: 'tipo', value: 'seguimiento' }, { name: 'ref', value: fila.id }, { name: 'inscripcion', value: p.inscripcionId }])
       sent++
     } catch (err) {
       console.error('[inventario seguimiento programa] email error:', err)

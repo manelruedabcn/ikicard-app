@@ -135,3 +135,11 @@ Ejecutar `migrations/inventario-seguimiento.sql` en el SQL editor de Supabase
 Ejecutar `migrations/inventario-seguimiento-programa.sql` **antes** de desplegar
 el código. Añade `inscripcion_id` a `inventario_seguimientos` (un seguimiento
 por inscripción) y permite filas sin `lead_id`.
+
+## Eventos de correo (04-12-2026)
+
+Ejecutar `migrations/email-eventos.sql` **antes** de desplegar. Crea
+`email_eventos` (RLS, sin políticas) y la vista `email_resumen`. Después, en
+Resend: crear el webhook a `https://app.ikigaier.com/api/resend/webhook` con
+todos los eventos de correo, copiar su «signing secret» a la variable
+`RESEND_WEBHOOK_SECRET` de Vercel, y activar Open/Click tracking en el dominio.

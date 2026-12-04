@@ -119,7 +119,7 @@ lengua. Regla del proyecto: la lengua se llama **castellano**, nunca «español�
   responder no ve el botón al mes, sino que en la semana 4 repetirá el test.
   Uno por inscripción (`inventario_seguimientos.inscripcion_id`, migración
   `inventario-seguimiento-programa.sql`); no se repite si ya lo recibió como
-  contacto del Inventario. Ventana: días 4 a 7, inscripciones desde el 19-11.
+  contacto del Inventario. Ventana: días 4 a 7, solo inscripciones desde el 04-12-2026 (no retroactivo).
 - **La respuesta** (`/api/inventario/seguimiento`): el GET no guarda nada
   (los gestores de correo abren enlaces solos); el navegador confirma con un
   POST. «Sí» y «A medias» ven el botón al programa con ese mismo test; «No»
