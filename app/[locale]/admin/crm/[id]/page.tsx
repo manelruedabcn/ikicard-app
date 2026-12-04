@@ -5,7 +5,7 @@ import { notFound, redirect } from 'next/navigation'
 import { isCurrentUserAdmin } from '@/lib/admin'
 import { CRM_LANGUAGES, getCrmContact } from '@/lib/crm'
 import { addCrmNote, addCrmTag, removeCrmTag, updateCrmContact } from '../actions'
-import { todosLosCorreos, porDestinatario, tasaApertura, etiquetaCorreo } from '@/lib/email-eventos'
+import { todosLosCorreos, porDestinatario, tasaApertura, normalizarCorreo, etiquetaCorreo } from '@/lib/email-eventos'
 import { LeyendaCorreos, ESTADO_CORREO } from '../../CorreosChips'
 
 const hora = (d: string | null) => d ? new Date(d).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }) : '—'
@@ -16,7 +16,7 @@ export default async function ContactPage({ params: { locale, id } }: { params: 
   if (!result) notFound()
   const { contact, notes, allTags } = result
   const assigned = new Set(contact.tags.map(t => t.id))
-  const correos = contact.email ? (porDestinatario(await todosLosCorreos()).get(contact.email.toLowerCase()) || []).slice().reverse() : []
+  const correos = contact.email ? (porDestinatario(await todosLosCorreos()).get(normalizarCorreo(contact.email)) || []).slice().reverse() : []
   const tasa = tasaApertura(correos)
 
   return (
