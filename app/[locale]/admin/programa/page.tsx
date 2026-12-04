@@ -5,6 +5,8 @@ import { redirect } from 'next/navigation'
 import { isCurrentUserAdmin } from '@/lib/admin'
 import { getProgramaResumen, type ProgramaEncuentro } from '@/lib/programa-admin'
 import { crearEncuentro, borrarEncuentro } from './actions'
+import { todosLosCorreos, porInscripcion, tasaApertura } from '@/lib/email-eventos'
+import { CorreosChips, LeyendaCorreos } from '../CorreosChips'
 
 // Panel del programa «Un mes conociendo tu ikigai»: el embudo (Inventario →
 // programa → repetición), quién va por qué semana y qué ha respondido cada
@@ -21,7 +23,10 @@ const fechaHora = (d: string) => new Date(d).toLocaleString('es-ES', { weekday: 
 
 export default async function ProgramaAdminPage({ params: { locale } }: { params: { locale: string } }) {
   if (!(await isCurrentUserAdmin())) redirect(`/${locale}/dashboard`)
-  const r = await getProgramaResumen()
+  const [r, correos] = await Promise.all([getProgramaResumen(), todosLosCorreos()])
+  const correosPorInscripcion = porInscripcion(correos)
+  const delPrograma = correos.filter(c => c.tipo === 'programa' || c.tipo === 'seguimiento')
+  const tasa = tasaApertura(delPrograma)
 
   return (
     <main className="min-h-screen bg-[#FDFBF7] px-4 py-10">
@@ -37,6 +42,21 @@ export default async function ProgramaAdminPage({ params: { locale } }: { params
           <Stat value={r.leads} label="Han dejado su email" />
           <Stat value={r.activas} label="En el programa ahora" sub={`${r.esperandoTest} pendientes del test · ${r.pendientes} sin confirmar su plaza · ${r.porPagina} entraron por la página`} highlight />
           <Stat value={r.completadas} label="Han terminado" sub={`${r.repitieron} repitieron el test · ${r.bajas} bajas`} />
+        </section>
+
+        <section className="rounded-2xl border border-[#272727]/10 bg-white p-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="font-[family-name:var(--font-cormorant)] text-2xl text-[#272727]">¿Se abren los correos?</h2>
+            <p className="text-sm text-[#272727]/60">
+              {tasa.total === 0 ? 'Aún no hay correos del programa con datos.' : <><span className="font-[family-name:var(--font-cormorant)] text-3xl text-[#272727] tabular-nums">{tasa.pct}%</span> abiertos · {tasa.abiertos} de {tasa.total}</>}
+            </p>
+          </div>
+          {tasa.total > 0 && (
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#272727]/[0.07]">
+              <div className="h-full rounded-full bg-[#7a8b6f]" style={{ width: `${tasa.pct ?? 0}%` }} />
+            </div>
+          )}
+          <div className="mt-3"><LeyendaCorreos /></div>
         </section>
 
         <section>
@@ -68,7 +88,7 @@ export default async function ProgramaAdminPage({ params: { locale } }: { params
 
         <section>
           <h2 className="mb-4 font-[family-name:var(--font-cormorant)] text-2xl text-[#272727]">Personas</h2>
-          <p className="mb-3 text-xs text-[#272727]/55">Los envíos registrados fueron aceptados por el proveedor. No son confirmaciones de entrega ni de apertura. Las reservas de envío no se cuentan.</p>
+          <p className="mb-3 text-xs text-[#272727]/55">En «Correos», una pastilla por correo con su color: verde abierto, terracota con clic, gris entregado sin abrir. Pasa el ratón por encima para ver horas. Los correos anteriores al 4 dic 2026 solo cuentan como enviados.</p>
           <div className="overflow-x-auto rounded-xl border border-[#272727]/15 bg-white">
             <table className="w-full text-sm">
               <thead className="bg-[#272727] text-left text-[#FDFBF7]">
@@ -79,7 +99,7 @@ export default async function ProgramaAdminPage({ params: { locale } }: { params
                   <th className="px-4 py-3 font-medium">Va por</th>
                   {[1, 2, 3, 4].map(s => <th key={s} className="px-3 py-3 font-medium">Jueves {s}</th>)}
                   <th className="px-4 py-3 font-medium">Repitió</th>
-                  <th className="px-4 py-3 font-medium">Envíos registrados</th>
+                  <th className="px-4 py-3 font-medium">Correos</th>
                 </tr>
               </thead>
               <tbody>
@@ -107,7 +127,10 @@ export default async function ProgramaAdminPage({ params: { locale } }: { params
                       </td>
                     ))}
                     <td className="px-4 py-3">{f.repitio ? 'Sí' : <span className="text-[#272727]/25">—</span>}</td>
-                    <td className="px-4 py-3">{f.envios}{f.ultimoEnvio && <span className="block text-[11px] text-[#272727]/45">Último: {fechaHora(f.ultimoEnvio)}</span>}</td>
+                    <td className="min-w-[180px] px-4 py-3">
+                      <CorreosChips correos={correosPorInscripcion.get(f.id) || []} vacio="Sin datos de apertura" />
+                      <span className="mt-1 block text-[11px] text-[#272727]/45">{f.envios} enviados{f.ultimoEnvio && ` · último ${fechaHora(f.ultimoEnvio)}`}</span>
+                    </td>
                   </tr>
                 ))}
               </tbody>

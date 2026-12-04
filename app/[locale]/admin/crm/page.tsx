@@ -4,12 +4,15 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { isCurrentUserAdmin } from '@/lib/admin'
 import { CRM_LANGUAGES, listCrmContacts } from '@/lib/crm'
+import { todosLosCorreos, porDestinatario, tasaApertura } from '@/lib/email-eventos'
+import { CorreosChips, LeyendaCorreos } from '../CorreosChips'
 
 type Search = { q?: string; status?: string; source?: string; consent?: string }
 
 export default async function CrmPage({ params: { locale }, searchParams }: { params: { locale: string }; searchParams: Search }) {
   if (!(await isCurrentUserAdmin())) redirect(`/${locale}/dashboard`)
-  const contacts = await listCrmContacts(searchParams)
+  const [contacts, correos] = await Promise.all([listCrmContacts(searchParams), todosLosCorreos()])
+  const correosDe = porDestinatario(correos)
   const exportQuery = new URLSearchParams(Object.entries(searchParams).filter(([, v]) => v).map(([k, v]) => [k, v!])).toString()
 
   return (
@@ -43,9 +46,10 @@ export default async function CrmPage({ params: { locale }, searchParams }: { pa
           </div>
         </form>
 
+        <div className="mb-3"><LeyendaCorreos /></div>
         <div className="overflow-x-auto rounded-2xl border border-[#272727]/10 bg-white">
-          <table className="w-full min-w-[850px] text-left text-sm">
-            <thead className="bg-[#272727] text-[#FDFBF7]"><tr><th className="px-4 py-3">Contacto</th><th className="px-4 py-3">Origen</th><th className="px-4 py-3">Etiquetas</th><th className="px-4 py-3">Estado</th><th className="px-4 py-3">Comunicaciones</th><th className="px-4 py-3">Próxima acción</th></tr></thead>
+          <table className="w-full min-w-[1000px] text-left text-sm">
+            <thead className="bg-[#272727] text-[#FDFBF7]"><tr><th className="px-4 py-3">Contacto</th><th className="px-4 py-3">Origen</th><th className="px-4 py-3">Etiquetas</th><th className="px-4 py-3">Estado</th><th className="px-4 py-3">Comunicaciones</th><th className="px-4 py-3">Correos</th><th className="px-4 py-3">Próxima acción</th></tr></thead>
             <tbody>
               {contacts.map(c => (
                 <tr key={c.id} className="border-t border-[#272727]/10 align-top hover:bg-[#c2866b]/[0.035]">
@@ -54,10 +58,11 @@ export default async function CrmPage({ params: { locale }, searchParams }: { pa
                   <td className="px-4 py-4"><div className="flex flex-wrap gap-1">{c.tags.map(tag => <span key={tag.id} className="rounded-full px-2 py-1 text-[10px]" style={{ backgroundColor: `${tag.color}18`, color: tag.color }}>{tag.name}</span>)}</div></td>
                   <td className="px-4 py-4 capitalize text-[#272727]/70">{c.status}</td>
                   <td className="px-4 py-4 text-xs">{c.unsubscribed_at ? <span className="text-red-700">Baja</span> : c.marketing_consent ? <span className="text-[#7a8b6f]">Autorizadas</span> : <span className="text-[#272727]/45">Solo operativas</span>}</td>
+                  <td className="min-w-[160px] px-4 py-4">{(() => { const lista = c.email ? correosDe.get(c.email.toLowerCase()) || [] : []; const t = tasaApertura(lista); return <>{t.total > 0 && <div className="mb-1 text-[11px] text-[#272727]/55">{t.abiertos}/{t.total} abiertos</div>}<CorreosChips correos={lista.slice(-6)} vacio="—" /></> })()}</td>
                   <td className="px-4 py-4 text-xs text-[#272727]/60">{c.next_action || '—'}{c.next_action_at && <div className="mt-1 text-[#c2866b]">{new Date(c.next_action_at).toLocaleString('es-ES')}</div>}</td>
                 </tr>
               ))}
-              {contacts.length === 0 && <tr><td colSpan={6} className="px-4 py-10 text-center text-[#272727]/45">No hay contactos con estos filtros.</td></tr>}
+              {contacts.length === 0 && <tr><td colSpan={7} className="px-4 py-10 text-center text-[#272727]/45">No hay contactos con estos filtros.</td></tr>}
             </tbody>
           </table>
         </div>
