@@ -420,6 +420,7 @@ const ES: ProgramaTexts = {
       blocks: [
         { kind: 'p', text: 'Tercera semana: hacer distinto. Ya sabes qué frase decide por ti y de quién era la voz. Esta semana le llevas la contraria, en pequeño.' },
         umbral(ES, 'Lee en voz alta la frase de cierre que escribiste la semana pasada. Si no llegaste a escribirla, lee tu frase madre.'),
+        { kind: 'p', text: 'Lo contrario de una sentencia lo vi en mi hijo. Con trece años se presentó a La Voz Kids. Pasó los castings y llegamos a Madrid, a las audiciones a ciegas, con su Your Song preparada. No se giró ninguna silla. El disgusto fue de los grandes. Y esa misma tarde nos preguntó: ¿dónde puedo tocar esta noche? No hubo ningún «no valgo para esto». Su cabeza fue directa a buscar el siguiente escenario. Tu paso de esta semana es mucho más pequeño que un escenario.' },
         ej(ES, 'La conducta mínima', 11, [
           'Identifica la conducta que tu frase madre te pide siempre: quedarte, callarte, posponer, lo que sea en tu caso.',
           'Ahora diseña la conducta mínima opuesta: la acción real más pequeña que puedas hacer esta semana en la dirección contraria. No la ideal ni la definitiva. La mínima que de verdad vayas a hacer.',
@@ -453,6 +454,7 @@ const ES: ProgramaTexts = {
           'Míralos juntos y busca qué tienen en común. No en lo que había, sino en lo que no había: ¿qué prisa, qué papel, qué exigencia no estaba sonando?',
           'Termina con esta frase, a mano: «Cuando el ruido baja, yo soy…», y complétala con lo primero que venga.',
         ], true),
+        { kind: 'p', text: 'El mío es escribir. Cuando entro en el proceso creativo el ruido no baja: se muere. No es lo único, claro. Hay otras cosas que me hacen ese efecto, casi siempre más pequeñas y menos explicables.' },
         { kind: 'p', text: 'Y un gesto para quedarte con eso. Emiko es maestra; al terminar su jornada apaga las luces del aula y dice en voz baja «arigatou». Nadie la escucha. Elige tu gesto, pequeño y siempre igual, y hazlo cada noche mientras relees tu frase «Cuando el ruido baja, yo soy…».' },
         cita(ES, 'No te falta nada. Te sobra lo que no eres.', 'Capítulo 3', true),
         ...encuentrosBlock(ES, c),
@@ -755,6 +757,7 @@ const CA: ProgramaTexts = {
       blocks: [
         { kind: 'p', text: 'Tercera setmana: fer diferent. Ja saps quina frase decideix per tu i de qui era la veu. Aquesta setmana li portes la contrària, en petit.' },
         umbral(CA, 'Llegeix en veu alta la frase de tancament que vas escriure la setmana passada. Si no la vas arribar a escriure, llegeix la teva frase mare.'),
+        { kind: 'p', text: 'El contrari d’una sentència el vaig veure en el meu fill. Amb tretze anys es va presentar a La Voz Kids. Va passar els càstings i vam arribar a Madrid, a les audicions a cegues, amb la seva Your Song preparada. No es va girar cap cadira. El disgust va ser dels grossos. I aquella mateixa tarda ens va preguntar: on puc tocar aquesta nit? No hi va haver cap «no valc per a això». El seu cap va anar directe a buscar el següent escenari. El teu pas d’aquesta setmana és molt més petit que un escenari.' },
         ej(CA, 'La conducta mínima', 11, [
           'Identifica la conducta que la teva frase mare et demana sempre: quedar-te, callar, ajornar, el que sigui en el teu cas.',
           'Ara dissenya la conducta mínima oposada: l’acció real més petita que puguis fer aquesta setmana en la direcció contrària. No la ideal ni la definitiva. La mínima que de veritat faràs.',
@@ -788,6 +791,7 @@ const CA: ProgramaTexts = {
           'Mira’ls junts i busca què tenen en comú. No en el que hi havia, sinó en el que no hi havia: quina pressa, quin paper, quina exigència no sonava?',
           'Acaba amb aquesta frase, a mà: «Quan el soroll baixa, jo soc…», i completa-la amb el primer que et vingui.',
         ], true),
+        { kind: 'p', text: 'El meu és escriure. Quan entro en el procés creatiu el soroll no baixa: es mor. No és l’únic, és clar. Hi ha altres coses que em fan aquest efecte, gairebé sempre més petites i menys explicables.' },
         { kind: 'p', text: 'I un gest per quedar-te amb això. L’Emiko és mestra; en acabar la jornada apaga els llums de l’aula i diu en veu baixa «arigatou». Ningú no la sent. Tria el teu gest, petit i sempre igual, i fes-lo cada nit mentre rellegeixes la teva frase «Quan el soroll baixa, jo soc…».' },
         cita(CA, 'No et falta res. Et sobra el que no ets.', 'Capítol 3', true),
         ...encuentrosBlock(CA, c),
@@ -1090,6 +1094,7 @@ const EN: ProgramaTexts = {
       blocks: [
         { kind: 'p', text: 'Third week: doing it differently. You know which sentence decides for you and whose voice it was. This week you go against it, in a small way.' },
         umbral(EN, 'Read aloud the closing sentence you wrote last week. If you didn’t get to write it, read your mother sentence.'),
+        { kind: 'p', text: 'I saw the opposite of a verdict in my son. At thirteen he entered La Voz Kids, the Spanish edition of The Voice Kids. He got through the castings and we ended up in Madrid, at the blind auditions, with his Your Song ready. Not a single chair turned. The disappointment was a big one. And that same afternoon he asked us: where can I play tonight? There was no “I’m no good at this”. His head went straight to looking for the next stage. Your step this week is much smaller than a stage.' },
         ej(EN, 'The minimal behaviour', 11, [
           'Identify the behaviour your mother sentence always asks of you: staying put, keeping quiet, putting things off, whatever it is in your case.',
           'Now design the opposite minimal behaviour: the smallest real action you can take this week in the other direction. Not the ideal one, not the definitive one. The minimal one you will actually do.',
@@ -1123,6 +1128,7 @@ const EN: ProgramaTexts = {
           'Look at them together and find what they have in common. Not in what was there, but in what wasn’t: what hurry, what role, what demand wasn’t sounding?',
           'Finish with this sentence, by hand: “When the noise goes down, I am…”, and complete it with the first thing that comes.',
         ], true),
+        { kind: 'p', text: 'Mine is writing. When I get into the creative process the noise doesn’t go down: it dies. It isn’t the only thing, of course. Other things have that effect on me, nearly always smaller and harder to explain.' },
         { kind: 'p', text: 'And a gesture to hold on to it. Emiko is a teacher; at the end of her day she switches off the classroom lights and says “arigatou” under her breath. Nobody hears her. Choose your gesture, small and always the same, and do it every night while you reread your sentence “When the noise goes down, I am…”.' },
         cita(EN, 'You aren’t missing anything. You have too much of what you are not.', 'Chapter 3', true),
         ...encuentrosBlock(EN, c),

@@ -29,6 +29,8 @@ const seg = load('lib/inventario-seguimiento.ts', {
   '@/lib/email': { sendSeguimientoEmail: async () => { throw new Error('sin correo en pruebas') } },
   '@/lib/notify': { unsubUrl: () => 'https://example.invalid/baja' },
   '@/lib/inventario-seguimiento-content': textos,
+  // Calendario real del programa (fechas de Madrid); no tiene dependencias.
+  '@/lib/programa': load('lib/programa.ts'),
 })
 
 test('seguimiento: tests de hace entre 3 y 7 días, nunca antes de la puesta en marcha', () => {
