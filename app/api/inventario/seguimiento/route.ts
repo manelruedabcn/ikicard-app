@@ -45,13 +45,23 @@ function page(l: string, msg: string, autoPost: boolean, extra = '', confirm = '
   )
 }
 
-// Botón al programa para «sí» y «a medias», con ese mismo test como punto de
-// partida. Para «no», solo el agradecimiento y el correo para contarlo.
-async function extra(l: string, r: SeguimientoRespuesta, t: string): Promise<string> {
-  if (r === 'no') return ''
+// De qué seguimiento se trata: si es de alguien que ya está en el programa,
+// otras palabras y ningún botón al mes.
+async function fila(t: string): Promise<{ attempt_id: string | null; inscripcion_id: string | null } | null> {
   const admin = createAdminClient()
-  const { data } = await admin.from('inventario_seguimientos').select('attempt_id').eq('id', t).maybeSingle()
-  if (!data) return ''
+  const { data } = await admin.from('inventario_seguimientos').select('attempt_id, inscripcion_id').eq('id', t).maybeSingle()
+  return data
+}
+
+function mensaje(l: string, r: SeguimientoRespuesta, data: { inscripcion_id: string | null } | null): string {
+  const texts = getSeguimientoTexts(l)
+  return data?.inscripcion_id ? texts.programa.page[r] : texts.page[r]
+}
+
+// Botón al programa para «sí» y «a medias», con ese mismo test como punto de
+// partida. Para «no», o si ya está en el programa, solo el agradecimiento.
+function extra(l: string, r: SeguimientoRespuesta, data: { attempt_id: string | null; inscripcion_id: string | null } | null): string {
+  if (r === 'no' || !data || data.inscripcion_id) return ''
   const label = getProgramaTexts(l).captura.button
   return `<a href="${empezarUrl(l, data.attempt_id)}" style="display:inline-block;background:#272727;color:#FDFBF7;text-decoration:none;font-family:Arial,sans-serif;font-size:12px;letter-spacing:0.2em;padding:16px 32px;">${escapeHtml(label)}</a>`
 }
@@ -60,7 +70,8 @@ export async function GET(req: NextRequest) {
   const { t, r, l, valid } = params(req.nextUrl.searchParams)
   const texts = getSeguimientoTexts(l).page
   if (!valid) return page(l, texts.invalid, false)
-  return page(l, texts[r], true, await extra(l, r, t), texts.confirm)
+  const data = await fila(t)
+  return page(l, mensaje(l, r, data), true, extra(l, r, data), texts.confirm)
 }
 
 export async function POST(req: NextRequest) {
@@ -80,5 +91,6 @@ export async function POST(req: NextRequest) {
   }
   if (!data) return page(l, texts.invalid, false)
   // El formulario sin JavaScript también llega aquí: devolvemos la página.
-  return page(l, texts[r], false, await extra(l, r, t))
+  const datos = await fila(t)
+  return page(l, mensaje(l, r, datos), false, extra(l, r, datos))
 }

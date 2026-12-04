@@ -573,13 +573,15 @@ export async function sendSeguimientoEmail(
   links: Record<SeguimientoRespuesta, string>,
   unsubLink: string,
   idempotencyKey?: string,
+  enPrograma = false,
 ) {
   const s = getSeguimientoTexts(locale)
+  const intro = enPrograma ? s.programa.intro : s.intro
   const unsub = getInvCopy(locale).mail.unsubscribe(unsubLink)
   const option = (r: SeguimientoRespuesta) =>
     `<a href="${links[r]}" style="display:block;border:1px solid #c2866b;color:#272727;text-decoration:none;font-size:15px;padding:14px 18px;margin:0 0 10px;text-align:center;">${escapeHtml(s.labels[r])}</a>`
   const html = shell(`
-    <p style="font-size:15px;line-height:1.7;color:rgba(39,39,39,0.8);margin:0 0 18px;">${escapeHtml(s.intro)}</p>
+    <p style="font-size:15px;line-height:1.7;color:rgba(39,39,39,0.8);margin:0 0 18px;">${escapeHtml(intro)}</p>
     <p style="font-family:Georgia,serif;font-size:22px;line-height:1.4;margin:0 0 22px;">${escapeHtml(s.question)}</p>
     <div style="max-width:320px;margin:0 auto 18px;">${SEGUIMIENTO_RESPUESTAS.map(option).join('')}</div>
     <p style="font-size:14px;line-height:1.6;color:#8b8179;margin:0 0 6px;">${escapeHtml(s.note)}</p>
