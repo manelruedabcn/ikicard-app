@@ -573,13 +573,16 @@ export async function sendSeguimientoEmail(
   links: Record<SeguimientoRespuesta, string>,
   unsubLink: string,
   idempotencyKey?: string,
+  enPrograma = false,
+  tags?: EmailTag[],
 ) {
   const s = getSeguimientoTexts(locale)
+  const intro = enPrograma ? s.programa.intro : s.intro
   const unsub = getInvCopy(locale).mail.unsubscribe(unsubLink)
   const option = (r: SeguimientoRespuesta) =>
     `<a href="${links[r]}" style="display:block;border:1px solid #c2866b;color:#272727;text-decoration:none;font-size:15px;padding:14px 18px;margin:0 0 10px;text-align:center;">${escapeHtml(s.labels[r])}</a>`
   const html = shell(`
-    <p style="font-size:15px;line-height:1.7;color:rgba(39,39,39,0.8);margin:0 0 18px;">${escapeHtml(s.intro)}</p>
+    <p style="font-size:15px;line-height:1.7;color:rgba(39,39,39,0.8);margin:0 0 18px;">${escapeHtml(intro)}</p>
     <p style="font-family:Georgia,serif;font-size:22px;line-height:1.4;margin:0 0 22px;">${escapeHtml(s.question)}</p>
     <div style="max-width:320px;margin:0 auto 18px;">${SEGUIMIENTO_RESPUESTAS.map(option).join('')}</div>
     <p style="font-size:14px;line-height:1.6;color:#8b8179;margin:0 0 6px;">${escapeHtml(s.note)}</p>
@@ -587,7 +590,7 @@ export async function sendSeguimientoEmail(
     <p style="font-size:12px;color:rgba(39,39,39,0.4);text-align:center;margin-top:28px;">${unsub}</p>
   `)
   const delivery = await resend().emails.send(
-    { from: FROM, to, subject: s.subject, html },
+    { from: FROM, to, subject: s.subject, html, tags },
     idempotencyKey ? { idempotencyKey } : undefined,
   )
   if (delivery.error) throw new Error(delivery.error.message)
@@ -598,7 +601,12 @@ export async function sendSeguimientoEmail(
 // Cada correo del programa es una lista de bloques (lib/programa-content.ts):
 // párrafos, citas del libro, el ejercicio de la semana, botones y encuentros.
 // Siempre lleva enlace para dejar el programa.
-export async function sendProgramaEmail(to: string, locale: string, mail: ProgramaMail, unsubLink: string | null, idempotencyKey?: string) {
+// Etiquetas de Resend: vuelven en los eventos del webhook (entregado, abierto,
+// clic) y permiten saber de qué correo y de qué persona se trata. Solo letras,
+// números, guion y guion bajo.
+export interface EmailTag { name: string; value: string }
+
+export async function sendProgramaEmail(to: string, locale: string, mail: ProgramaMail, unsubLink: string | null, idempotencyKey?: string, tags?: EmailTag[]) {
   const t = getProgramaTexts(locale)
   const [qo, qc] = t.q
   const html = mail.blocks.map(b => {
@@ -635,6 +643,7 @@ export async function sendProgramaEmail(to: string, locale: string, mail: Progra
     from: FROM,
     to,
     subject: mail.subject,
+    tags,
     html: shell(`
       <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8b8179;text-align:center;margin:0 0 22px;">${escapeHtml(t.name)}</p>
       ${html}

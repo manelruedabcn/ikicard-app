@@ -112,6 +112,14 @@ lengua. Regla del proyecto: la lengua se llama **castellano**, nunca «español�
   test, y nunca para tests anteriores al 19-11-2026 ni de hace más de 7 días.
   Lo envía `/api/cron/inventario-seguimiento`, de 8:00 a 21:00 de Madrid, en el
   mismo flujo horario que el programa (`.github/workflows/programa.yml`).
+- **Seguimiento dentro del programa (04-12-2026).** Quien se apunta al mes a
+  partir de su test (inscripción activa con `first_attempt_id`) también recibe
+  la pregunta, el **día 4** de su programa (el 3 ya trae «A mitad de semana»
+  con sus botones). Mismo correo con otra entrada, baja = la del programa, y al
+  responder no ve el botón al mes, sino que en la semana 4 repetirá el test.
+  Uno por inscripción (`inventario_seguimientos.inscripcion_id`, migración
+  `inventario-seguimiento-programa.sql`); no se repite si ya lo recibió como
+  contacto del Inventario. Ventana: días 4 a 7, solo inscripciones desde el 04-12-2026 (no retroactivo).
 - **La respuesta** (`/api/inventario/seguimiento`): el GET no guarda nada
   (los gestores de correo abren enlaces solos); el navegador confirma con un
   POST. «Sí» y «A medias» ven el botón al programa con ese mismo test; «No»

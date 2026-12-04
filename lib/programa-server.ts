@@ -139,7 +139,7 @@ export async function enviarUnaVez(insc: Inscripcion, mensaje: string, mail: Pro
       .eq('inscripcion_id', insc.id).eq('mensaje', mensaje).maybeSingle()
     if (terminado.error) throw new Error(terminado.error.message)
     if (terminado.data) return false
-    await sendProgramaEmail(insc.email, insc.locale, mail, unsubUrl(`prog:${insc.id}`, insc.locale), `programa/${insc.id}/${mensaje}`)
+    await sendProgramaEmail(insc.email, insc.locale, mail, unsubUrl(`prog:${insc.id}`, insc.locale), `programa/${insc.id}/${mensaje}`, [{ name: 'tipo', value: 'programa' }, { name: 'mensaje', value: mensaje }, { name: 'inscripcion', value: insc.id }])
     const guardado = await admin.from('programa_envios')
       .upsert({ inscripcion_id: insc.id, mensaje, sent_at: new Date().toISOString() }, { onConflict: 'inscripcion_id,mensaje', ignoreDuplicates: true })
     if (guardado.error) throw new Error(guardado.error.message)

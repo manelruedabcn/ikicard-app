@@ -15,6 +15,9 @@ export interface SeguimientoTexts {
   note: string
   sign: string
   page: Record<SeguimientoRespuesta, string> & { invalid: string; confirm: string }
+  // Para quien ya está en «Un mes conociendo tu ikigai»: otra entrada en el
+  // correo y otras páginas de respuesta, sin ofrecerle el mes.
+  programa: { intro: string; page: Record<SeguimientoRespuesta, string> }
 }
 
 const ES: SeguimientoTexts = {
@@ -30,6 +33,14 @@ const ES: SeguimientoTexts = {
     no: 'Gracias por decírmelo con claridad. Si quieres contarme qué no encajó, escríbeme a hola@ikigaier.com. Lo leo yo.',
     invalid: 'Este enlace ya no es válido.',
     confirm: 'Confirmar',
+  },
+  programa: {
+    intro: 'Hace unos días hiciste el inventario honesto y, a partir de él, empezaste el mes. Antes de seguir, quiero preguntarte por el test.',
+    page: {
+      si: 'Gracias por contármelo. Seguimos con el mes. En la semana 4 repetirás el test y podrás ver qué se ha movido.',
+      medias: 'Gracias. Una foto de un solo día no lo recoge todo, y para eso están también estas semanas. En la semana 4 repetirás el test y podrás comparar.',
+      no: 'Gracias por decírmelo con claridad. Si quieres contarme qué no encajó, escríbeme a hola@ikigaier.com. Lo leo yo.',
+    },
   },
 }
 
@@ -47,6 +58,14 @@ const CA: SeguimientoTexts = {
     invalid: 'Aquest enllaç ja no és vàlid.',
     confirm: 'Confirmar',
   },
+  programa: {
+    intro: 'Fa uns dies vas fer l’inventari honest i, a partir d’aquí, vas començar el mes. Abans de continuar, et vull preguntar pel test.',
+    page: {
+      si: 'Gràcies per explicar-m’ho. Continuem amb el mes. A la setmana 4 repetiràs el test i podràs veure què s’ha mogut.',
+      medias: 'Gràcies. Una foto d’un sol dia no ho recull tot, i per a això també serveixen aquestes setmanes. A la setmana 4 repetiràs el test i podràs comparar.',
+      no: 'Gràcies per dir-m’ho clar. Si vols explicar-me què no va encaixar, escriu-me a hola@ikigaier.com. Ho llegeixo jo.',
+    },
+  },
 }
 
 const EN: SeguimientoTexts = {
@@ -62,6 +81,14 @@ const EN: SeguimientoTexts = {
     no: 'Thank you for being clear. If you would like to tell me what did not fit, write to me at hola@ikigaier.com. I read every message myself.',
     invalid: 'This link is no longer valid.',
     confirm: 'Confirm',
+  },
+  programa: {
+    intro: 'A few days ago you took the honest inventory and started the month from it. Before we go on, I would like to ask you about the test.',
+    page: {
+      si: 'Thank you for telling me. The month goes on. In week 4 you will take the test again and see what has moved.',
+      medias: 'Thank you. A snapshot of a single day cannot hold everything, and that is part of what these weeks are for. In week 4 you will take the test again and can compare.',
+      no: 'Thank you for being clear. If you would like to tell me what did not fit, write to me at hola@ikigaier.com. I read every message myself.',
+    },
   },
 }
 

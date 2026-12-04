@@ -199,3 +199,14 @@ traducciones al catalán y al inglés.
 No se han cambiado DNS, SMTP, claves ni tablas de Supabase. El seguimiento
 individual de entregas, rebotes, aperturas y clics sigue correspondiendo a
 Resend; no se ha activado seguimiento adicional de personas.
+
+## Aperturas y clics (04-12-2026)
+
+Cada correo del programa lleva etiquetas de Resend (`tipo=programa`,
+`mensaje=<semana1…>`, `inscripcion=<id>`); el seguimiento del test, `tipo=seguimiento`.
+Resend avisa de cada evento a `/api/resend/webhook` (firma con
+`RESEND_WEBHOOK_SECRET`) y se guarda en `email_eventos`; la vista `email_resumen`
+da una fila por correo (enviado, entregado, primera apertura, aperturas, clics,
+rebote). Ver `migrations/email-eventos.sql`. La apertura es orientativa (Apple
+Mail la marca sola; quien no carga imágenes no la registra); los botones de un
+clic (`programa_checkins`, `inventario_seguimientos`) son la señal fiable.
