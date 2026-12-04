@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import {
   PROGRAMA_LIBRETA,
+  PROGRAMA_LIBRETA_ANTERIOR,
   PROGRAMA_TEXTO_MAX,
   semanaDeJueves,
   type ProgramaCampo,
@@ -315,7 +316,9 @@ function Libreta({ locale, inscripcionId, respuestas, onBorrado }: { locale: str
   const supabase = useMemo(() => createClient(), [])
   const [borrado, setBorrado] = useState(false)
   const orden = (Object.keys(PROGRAMA_LIBRETA) as ProgramaSemanal[])
-  const escritos = orden.flatMap(k => PROGRAMA_LIBRETA[k].filter(c => respuestas[c]?.trim()).map(c => ({ k, c })))
+  // Incluye los campos de la versión anterior del programa, si se escribieron.
+  const escritos = orden.flatMap(k => [...PROGRAMA_LIBRETA[k], ...(PROGRAMA_LIBRETA_ANTERIOR[k] ?? [])]
+    .filter(c => respuestas[c]?.trim()).map(c => ({ k, c })))
 
   async function borrarTodo() {
     if (!window.confirm(t.libreta.borrarConfirm)) return

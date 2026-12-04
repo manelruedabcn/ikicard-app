@@ -16,6 +16,10 @@ function resend(): Resend {
 }
 
 const FROM = 'IKIGAIER <hola@ikigaier.com>'
+// Los correos del programa van firmados por Manel y salen a su nombre: las
+// respuestas («La leo yo») le llegan directamente. Se puede cambiar sin tocar
+// código con PROGRAMA_FROM.
+const FROM_PROGRAMA = process.env.PROGRAMA_FROM || 'Manel Rueda <manel@ikigaier.com>'
 const APP_URL = 'https://app.ikigaier.com'
 
 type Lang = 'es' | 'ca' | 'en'
@@ -640,7 +644,7 @@ export async function sendProgramaEmail(to: string, locale: string, mail: Progra
   }).join('')
 
   const delivery = await resend().emails.send({
-    from: FROM,
+    from: FROM_PROGRAMA,
     to,
     subject: mail.subject,
     tags,
