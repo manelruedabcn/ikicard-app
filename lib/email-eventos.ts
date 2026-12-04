@@ -23,13 +23,8 @@ export interface CorreoResumen {
   estado: EstadoCorreo
 }
 
-export const ESTADO_CORREO: Record<EstadoCorreo, { label: string; dot: string; chip: string }> = {
-  clic: { label: 'Clic', dot: 'bg-[#94563B]', chip: 'bg-[#c2866b]/20 text-[#94563B]' },
-  abierto: { label: 'Abierto', dot: 'bg-[#7a8b6f]', chip: 'bg-[#7a8b6f]/15 text-[#4f5d47]' },
-  entregado: { label: 'Entregado, sin abrir', dot: 'bg-[#272727]/25', chip: 'bg-[#272727]/[0.07] text-[#272727]/60' },
-  enviado: { label: 'Enviado', dot: 'bg-[#272727]/15', chip: 'bg-[#272727]/[0.05] text-[#272727]/50' },
-  problema: { label: 'Rebotado o marcado como spam', dot: 'bg-red-700', chip: 'bg-red-50 text-red-700' },
-}
+// Los colores de cada estado viven en app/[locale]/admin/CorreosChips.tsx
+// (Tailwind solo lee las clases que hay dentro de app/).
 
 // Etiqueta corta para los correos del programa y del seguimiento.
 export function etiquetaCorreo(c: Pick<CorreoResumen, 'tipo' | 'mensaje' | 'asunto'>): string {
