@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { isCurrentUserAdmin } from '@/lib/admin'
 import { CRM_LANGUAGES, listCrmContacts } from '@/lib/crm'
-import { todosLosCorreos, porDestinatario, tasaApertura } from '@/lib/email-eventos'
+import { todosLosCorreos, porDestinatario, tasaApertura, normalizarCorreo } from '@/lib/email-eventos'
 import { CorreosChips, LeyendaCorreos } from '../CorreosChips'
 
 type Search = { q?: string; status?: string; source?: string; consent?: string }
@@ -58,7 +58,7 @@ export default async function CrmPage({ params: { locale }, searchParams }: { pa
                   <td className="px-4 py-4"><div className="flex flex-wrap gap-1">{c.tags.map(tag => <span key={tag.id} className="rounded-full px-2 py-1 text-[10px]" style={{ backgroundColor: `${tag.color}18`, color: tag.color }}>{tag.name}</span>)}</div></td>
                   <td className="px-4 py-4 capitalize text-[#272727]/70">{c.status}</td>
                   <td className="px-4 py-4 text-xs">{c.unsubscribed_at ? <span className="text-red-700">Baja</span> : c.marketing_consent ? <span className="text-[#7a8b6f]">Autorizadas</span> : <span className="text-[#272727]/45">Solo operativas</span>}</td>
-                  <td className="min-w-[160px] px-4 py-4">{(() => { const lista = c.email ? correosDe.get(c.email.toLowerCase()) || [] : []; const t = tasaApertura(lista); return <>{t.total > 0 && <div className="mb-1 text-[11px] text-[#272727]/55">{t.abiertos}/{t.total} abiertos</div>}<CorreosChips correos={lista.slice(-6)} vacio="—" /></> })()}</td>
+                  <td className="min-w-[160px] px-4 py-4">{(() => { const lista = c.email ? correosDe.get(normalizarCorreo(c.email)) || [] : []; const t = tasaApertura(lista); return <>{t.total > 0 && <div className="mb-1 text-[11px] text-[#272727]/55">{t.abiertos}/{t.total} abiertos</div>}<CorreosChips correos={lista.slice(-6)} vacio="—" /></> })()}</td>
                   <td className="px-4 py-4 text-xs text-[#272727]/60">{c.next_action || '—'}{c.next_action_at && <div className="mt-1 text-[#c2866b]">{new Date(c.next_action_at).toLocaleString('es-ES')}</div>}</td>
                 </tr>
               ))}

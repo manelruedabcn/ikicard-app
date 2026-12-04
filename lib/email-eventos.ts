@@ -88,13 +88,25 @@ export async function todosLosCorreos(): Promise<CorreoResumen[]> {
     .sort((a, b) => (a.enviadoAt || a.entregadoAt || '').localeCompare(b.enviadoAt || b.entregadoAt || ''))
 }
 
+// Gmail ignora los puntos: manel.rueda@ y manelrueda@ son el mismo buzón. Se
+// quitan para que el CRM los junte. Lo que va tras «+» se mantiene: son
+// direcciones de prueba distintas y conviene verlas por separado.
+export function normalizarCorreo(email: string | null | undefined): string {
+  const e = (email || '').trim().toLowerCase()
+  const [local, dominio] = e.split('@')
+  if (!dominio) return e
+  if (dominio === 'gmail.com' || dominio === 'googlemail.com') return `${local.replace(/\./g, '')}@gmail.com`
+  return e
+}
+
 export function porDestinatario(correos: CorreoResumen[]): Map<string, CorreoResumen[]> {
   const m = new Map<string, CorreoResumen[]>()
   for (const c of correos) {
     if (!c.destinatario) continue
-    const lista = m.get(c.destinatario) || []
+    const clave = normalizarCorreo(c.destinatario)
+    const lista = m.get(clave) || []
     lista.push(c)
-    m.set(c.destinatario, lista)
+    m.set(clave, lista)
   }
   return m
 }
