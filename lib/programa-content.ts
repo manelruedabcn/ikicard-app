@@ -445,7 +445,7 @@ const ES: ProgramaTexts = {
     semana4: c => ({
       subject: 'Semana 4: volver a ti',
       blocks: [
-        { kind: 'p', text: 'Última semana: volver a ti. Toca volver al principio, con lo que has visto por el camino. Si la semana pasada fue la parte del hacer, esta es la del ser.' },
+        { kind: 'p', text: 'Última semana: volver a ti. Toca volver al principio, con lo que has visto por el camino. Si la semana pasada fue la parte del hacer, esta es la parte del ser de un ikigaier.' },
         { kind: 'p', text: 'Primero, repite el test. Al terminar verás tus respuestas de hace un mes al lado de las de hoy. No esperes un cambio grande: un mes es poco. Mira qué se ha movido y qué no.' },
         { kind: 'cta', href: c.links.repetir, label: 'REPETIR EL TEST' },
         { kind: 'p', text: 'Después, una tarde tranquila, relee tu libreta entera desde la primera página, seguida y sin corregir. Y escribe esto:' },
@@ -783,7 +783,7 @@ const CA: ProgramaTexts = {
     semana4: c => ({
       subject: 'Setmana 4: tornar a tu',
       blocks: [
-        { kind: 'p', text: 'Última setmana: tornar a tu. Toca tornar al principi, amb el que has vist pel camí. Si la setmana passada va ser la part del fer, aquesta és la del ser.' },
+        { kind: 'p', text: 'Última setmana: tornar a tu. Toca tornar al principi, amb el que has vist pel camí. Si la setmana passada va ser la part del fer, aquesta és la part del ser d’un ikigaier.' },
         { kind: 'p', text: 'Primer, repeteix el test. En acabar veuràs les teves respostes de fa un mes al costat de les d’avui. No esperis un gran canvi: un mes és poc. Mira què s’ha mogut i què no.' },
         { kind: 'cta', href: c.links.repetir, label: 'REPETIR EL TEST' },
         { kind: 'p', text: 'Després, una tarda tranquil·la, rellegeix la llibreta sencera des de la primera pàgina, seguida i sense corregir. I escriu això:' },
@@ -1121,7 +1121,7 @@ const EN: ProgramaTexts = {
     semana4: c => ({
       subject: 'Week 4: coming back to yourself',
       blocks: [
-        { kind: 'p', text: 'Last week: coming back to yourself. Time to go back to the beginning, with what you have seen along the way. If last week was the doing side, this one is the being side.' },
+        { kind: 'p', text: 'Last week: coming back to yourself. Time to go back to the beginning, with what you have seen along the way. If last week was the doing side, this one is the being side of an ikigaier.' },
         { kind: 'p', text: 'First, retake the test. When you finish you will see your answers from a month ago next to today’s. Don’t expect a big change: a month is not long. Look at what has moved and what hasn’t.' },
         { kind: 'cta', href: c.links.repetir, label: 'RETAKE THE TEST' },
         { kind: 'p', text: 'Then, one quiet afternoon, reread your whole notebook from the first page, in one go and without correcting anything. And write this:' },
