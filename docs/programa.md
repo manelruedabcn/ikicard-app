@@ -97,9 +97,9 @@ bisagra»; las galletas, de NOTODO).
 | 3 (mitad de semana) | Jueves 1 | ¿Qué has notado que no esperabas? + «¿lo has hecho?» | — |
 | 7 | Semana 2 · Lo que hay debajo | Historia de las galletas · La autopsia amable con dos intentos (frase madre) · Encontrar la voz (de quién, qué edad) · aviso «no soy terapeuta» | NOTODO caps. 2 y 7 |
 | 10 | Jueves 2 | Las tres preguntas (de quién es la voz, qué protegía, si protege hoy algo en peligro) + frase de cierre | NOTODO cap. 10 |
-| 14 | Semana 3 · Hacer distinto | Umbral: leer en voz alta la frase de cierre · La conducta mínima (un paso contra la frase madre) | NOTODO cap. 11 |
+| 14 | Semana 3 · Hacer distinto | Umbral: leer en voz alta la frase de cierre · su hijo en La Voz Kids · La conducta mínima (un paso contra la frase madre) | NOTODO cap. 11 |
 | 17 | Jueves 3 | Qué pasó de verdad · preguntas a la frase madre (¿siempre?, ¿según quién?, la excepción) | NOTODO cap. 11 |
-| 21 | Semana 4 · Volver a ti | Repetir el test y comparar · releer la libreta · Los momentos sin ruido («Cuando el ruido baja, yo soy…») · un gesto cada noche | NOTODO cap. 3 · IKIGAI cap. 4 (Emiko) |
+| 21 | Semana 4 · Volver a ti | Repetir el test y comparar · releer la libreta · Los momentos sin ruido («Cuando el ruido baja, yo soy…») y el suyo, escribir · un gesto cada noche | NOTODO cap. 3 · IKIGAI cap. 4 (Emiko) |
 | 24 | Jueves 4 | El gesto de cada noche, pegado a algo de siempre + invitación a responder con su frase | — |
 | 28 | Cierre | Lo que tiene ahora en la libreta · el gesto · curso (solo si `PROGRAMA_CURSO_URL`), libros, taller, PASO, responder | Epílogo |
 
@@ -108,9 +108,13 @@ semana 3 ya no lo usa. Los campos de la libreta de la versión anterior
 (`PROGRAMA_LIBRETA_ANTERIOR`) ya no se piden, pero se siguen mostrando a quien
 los escribió.
 
-**Pendiente de Manel:** una historia suya para la semana 3 (su hijo en La Voz
-Kids), su propia frase «Cuando el ruido baja, yo soy…» para la semana 4, y qué
-ofrece el cierre a quien responde «para llevarlo a decisiones concretas».
+Historias de Manel por semana, todas de sus libros: semana 1, los cuarenta y
+pocos (IKIGAI, «La bisagra»); semana 2, las galletas (NOTODO cap. 2); semana 3,
+su hijo en La Voz Kids, la sentencia que no llegó (NOTODO cap. 2); semana 4,
+escribir como su momento sin ruido (NOTODO, cierre).
+
+**Pendiente de Manel:** qué ofrece el cierre a quien responde «para llevarlo a
+decisiones concretas».
 
 - **«¿Has hecho el ejercicio de esta semana?»** (correos del jueves): un clic
   con «Sí · A medias · Esta semana no». **No bloquea nada**: el correo de la semana siguiente
