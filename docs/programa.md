@@ -113,8 +113,10 @@ pocos (IKIGAI, «La bisagra»); semana 2, las galletas (NOTODO cap. 2); semana 3
 su hijo en La Voz Kids, la sentencia que no llegó (NOTODO cap. 2); semana 4,
 escribir como su momento sin ruido (NOTODO, cierre).
 
-**Pendiente de Manel:** qué ofrece el cierre a quien responde «para llevarlo a
-decisiones concretas».
+**Cierre, decidido el 04-12-2026:** quien al releer la libreta encuentra una
+decisión aplazada puede contársela a Manel respondiendo o con el botón
+«Cuéntamelo» (abre un correo a manel@ikigaier.com con el asunto escrito). Manel
+lee y contesta.
 
 - **«¿Has hecho el ejercicio de esta semana?»** (correos del jueves): un clic
   con «Sí · A medias · Esta semana no». **No bloquea nada**: el correo de la semana siguiente

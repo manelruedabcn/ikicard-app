@@ -492,7 +492,8 @@ const ES: ProgramaTexts = {
           ? 'Y si te apetece otra mirada, PASO es un test breve sobre cómo te mueves en el mundo. El resultado queda guardado en tu cuenta.'
           : 'Y si te apetece otra mirada, PASO es un test breve y gratuito sobre cómo te mueves en el mundo.', muted: true },
         { kind: 'cta', href: c.links.paso, label: 'HACER PASO' },
-        { kind: 'p', text: 'Y si quieres llevar esto a decisiones concretas, puedes responder a este correo.', muted: true },
+        { kind: 'p', text: 'Si al releer tu libreta aparece una decisión que llevas tiempo aplazando, respóndeme a este correo y cuéntamela. La leo yo y te contesto.' },
+        { kind: 'cta', href: 'mailto:manel@ikigaier.com?subject=Una%20decisi%C3%B3n%20que%20llevo%20tiempo%20aplazando', label: 'CUÉNTAMELO' },
         cita(ES, 'Sigue caminando. Pero hazlo sin alejarte de ti.', 'Epílogo'),
         { kind: 'sign', text: 'Manel' },
       ],
@@ -829,7 +830,8 @@ const CA: ProgramaTexts = {
           ? 'I si et ve de gust una altra mirada, PASO és un test breu sobre com et mous pel món. El resultat queda guardat al teu compte.'
           : 'I si et ve de gust una altra mirada, PASO és un test breu i gratuït sobre com et mous pel món.', muted: true },
         { kind: 'cta', href: c.links.paso, label: 'FER PASO' },
-        { kind: 'p', text: 'I si vols portar tot això a decisions concretes, pots respondre aquest correu.', muted: true },
+        { kind: 'p', text: 'Si en rellegir la llibreta apareix una decisió que fa temps que ajornes, respon aquest correu i explica-me-la. La llegeixo jo i et contesto.' },
+        { kind: 'cta', href: 'mailto:manel@ikigaier.com?subject=Una%20decisi%C3%B3%20que%20fa%20temps%20que%20ajorno', label: 'EXPLICA-M’HO' },
         cita(CA, 'Continua caminant. Però fes-ho sense allunyar-te de tu.', 'Epíleg'),
         { kind: 'sign', text: 'Manel' },
       ],
@@ -1166,7 +1168,8 @@ const EN: ProgramaTexts = {
           ? 'And if you’d like one more look, PASO is a short test about how you move through the world. The result is saved in your account.'
           : 'And if you’d like one more look, PASO is a short, free test about how you move through the world.', muted: true },
         { kind: 'cta', href: c.links.paso, label: 'TAKE PASO' },
-        { kind: 'p', text: 'And if you want to take this into concrete decisions, you can reply to this email.', muted: true },
+        { kind: 'p', text: 'If, rereading your notebook, a decision you have been putting off comes up, reply to this email and tell me about it. I read them myself and I will answer.' },
+        { kind: 'cta', href: 'mailto:manel@ikigaier.com?subject=A%20decision%20I%20keep%20putting%20off', label: 'TELL ME' },
         cita(EN, 'Keep walking. But do it without moving away from yourself.', 'Epilogue'),
         { kind: 'sign', text: 'Manel' },
       ],
