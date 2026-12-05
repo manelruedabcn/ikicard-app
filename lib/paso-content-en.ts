@@ -4,10 +4,10 @@ import type { Grupo, Patron } from './paso-content'
 // the Spanish dataset so language never changes scoring or the final profile.
 const GROUP_ROWS: [string, string, string, string][] = [
   ['I decide and move forward', 'I connect with people', 'I take my time', 'I look before I step'],
-  ['I stand by what I think', 'I treat people warmly', 'I wait patiently', 'I think it through calmly'],
+  ['I defend my position', 'I treat people warmly', 'I wait patiently', 'I think before I answer'],
   ['I am direct', 'I open up to others', 'I keep a steady pace', 'I pay attention to detail'],
   ['I take on difficult things', 'I connect easily', 'I remain steady', 'I notice everything'],
-  ['I push through to the end', 'I express myself well', 'I am loyal to my people', 'I work rigorously'],
+  ['I push through to the end', 'I easily share what I am going through', 'I am loyal to my people', 'I work rigorously'],
   ['I do not give up', 'I look on the bright side', 'I stay calm', 'I proceed cautiously'],
   ['I demand a lot of myself', 'I know how to persuade', 'I remain composed', 'I review things before approving them'],
   ['I can rely on myself', 'I get enthusiastic', 'I keep a low profile', 'I keep something back'],
@@ -23,8 +23,8 @@ const GROUP_ROWS: [string, string, string, string][] = [
   ['I am effective', 'I am pleasant to be around', 'I take my time', 'I reflect on it'],
   ['I take the lead', 'My feelings are contagious', 'People know what to expect from me', 'I calculate it'],
   ['I lead', 'I get along with everyone', 'I avoid going too far', 'I leave no mistakes'],
-  ['I speak plainly', 'I express myself warmly', 'I move with confidence', 'I treat everyone equally'],
-  ['I take the initiative', 'I inspire trust', 'I keep a regular pace', 'I am conscientious'],
+  ['I speak plainly', 'I express myself warmly', 'I trust people', 'I treat everyone equally'],
+  ['I take the initiative', 'I inspire trust', 'I keep a regular pace', 'I follow the rules to the letter'],
   ['I move with determination', 'I win people over', 'I stay humble', 'I proceed carefully'],
   ['I do not shrink back', 'I build rapport easily', 'I do not rush', 'I keep my own counsel'],
   ['I speak frankly', 'I treat people kindly', 'I lend a hand', 'I look inward'],
