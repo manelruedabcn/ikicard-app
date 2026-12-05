@@ -5,10 +5,10 @@ import type { Grupo, Patron } from './paso-content'
 // la puntuación ni el perfil final.
 const GROUP_ROWS: [string, string, string, string][] = [
   ['Prenc decisions amb facilitat', 'Connecto fàcilment amb la gent', 'Em prenc les coses amb calma', 'Actuo amb precaució'],
-  ['Sostinc el que penso', 'Tracto els altres amb proximitat', 'Espero sense impacientar-me', "M'ho penso amb calma"],
+  ['Defenso la meva postura', 'Tracto els altres amb proximitat', 'Espero sense impacientar-me', 'Ho penso abans de respondre'],
   ['Vaig de front', "M'obro als altres", 'Mantinc un ritme constant', 'Cuido el detall'],
   ["M'atreveixo amb el que és difícil", 'Connecto amb facilitat', 'Mantinc la calma davant dels canvis', 'Presto atenció als detalls'],
-  ['Porto les coses fins al final', 'Expresso obertament el que penso', 'Em quedo al costat de qui compta amb mi', 'Faig les coses amb rigor'],
+  ['Porto les coses fins al final', 'Comparteixo amb facilitat el que em passa', 'Em quedo al costat de qui compta amb mi', 'Faig les coses amb rigor'],
   ['No em rendeixo', 'Miro el costat bo', 'Mantinc la calma', 'Vaig amb prudència'],
   ["M'exigeixo per assolir els meus objectius", 'Sovint convenço els altres', "No m'altero fàcilment", 'Ho reviso abans de donar-ho per bo'],
   ['Me les arreglo pel meu compte', "M'entusiasmo amb facilitat", 'Actuo amb discreció', "Prefereixo observar abans d'obrir-me"],
@@ -24,8 +24,8 @@ const GROUP_ROWS: [string, string, string, string][] = [
   ['Em centro a aconseguir resultats', 'Genero un ambient agradable', 'Em dono temps per fer les coses', 'Reflexiono abans de decidir'],
   ['Prenc la iniciativa', 'Deixo veure el que sento', "Mantinc una manera estable d'actuar", "Calculo abans d'actuar"],
   ['Prenc el comandament quan cal', 'Connecto amb persones diferents', 'Busco un punt mitjà', 'Ho reviso per evitar errors'],
-  ['Dic les coses amb claredat', "M'expresso amb proximitat", 'Actuo amb confiança', 'Aplico el mateix criteri a tothom'],
-  ['Faig el primer pas', 'Faig que els altres se sentin en confiança', 'Mantinc un ritme estable', 'Respecto els acords i les normes'],
+  ['Dic les coses amb claredat', "M'expresso amb proximitat", 'Confio en la gent', 'Aplico el mateix criteri a tothom'],
+  ['Faig el primer pas', 'Faig que els altres se sentin en confiança', 'Mantinc un ritme estable', 'Segueixo les normes al peu de la lletra'],
   ['Actuo amb determinació', 'Em guanyo la confiança de la gent', 'Actuo amb humilitat', 'Faig les coses amb compte'],
   ['No em deixo intimidar', 'Faig bona lliga amb facilitat', 'Mantinc la calma sota pressió', 'Em reservo els meus assumptes personals'],
   ['Expresso el que penso amb franquesa', 'Tracto els altres amb amabilitat', 'Ajudo quan cal', 'Reflexiono sobre el que sento'],

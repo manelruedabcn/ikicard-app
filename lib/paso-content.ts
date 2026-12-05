@@ -58,10 +58,10 @@ export const PASO_GRUPOS: Grupo[] = [
   },
   {
     "grupo": 2,
-    "P": "Sostengo lo que pienso",
+    "P": "Defiendo mi postura",
     "A": "Trato a los demás con cercanía",
     "S": "Espero sin impacientarme",
-    "O": "Me lo pienso con calma"
+    "O": "Lo pienso antes de responder"
   },
   {
     "grupo": 3,
@@ -80,7 +80,7 @@ export const PASO_GRUPOS: Grupo[] = [
   {
     "grupo": 5,
     "P": "Llevo las cosas hasta el final",
-    "A": "Expreso abiertamente lo que pienso",
+    "A": "Comparto con facilidad lo que me pasa",
     "S": "Permanezco al lado de quien cuenta conmigo",
     "O": "Hago las cosas con rigor"
   },
@@ -193,7 +193,7 @@ export const PASO_GRUPOS: Grupo[] = [
     "grupo": 21,
     "P": "Digo las cosas con claridad",
     "A": "Me expreso con cercanía",
-    "S": "Actúo con confianza",
+    "S": "Confío en la gente",
     "O": "Aplico el mismo criterio a todos"
   },
   {
@@ -201,7 +201,7 @@ export const PASO_GRUPOS: Grupo[] = [
     "P": "Doy el primer paso",
     "A": "Hago que los demás se sientan en confianza",
     "S": "Mantengo un ritmo estable",
-    "O": "Respeto los acuerdos y las normas"
+    "O": "Sigo las normas al pie de la letra"
   },
   {
     "grupo": 23,
