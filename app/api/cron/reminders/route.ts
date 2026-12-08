@@ -3,10 +3,8 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { sendReminderEmail } from '@/lib/email'
 import { unsubUrl } from '@/lib/notify'
 import { verifyCronSecret } from '@/lib/secrets'
-import { computeCurrentDay } from '@/lib/journey'
+import { elapsedDay, isReminderDay, isReminderHour } from '@/lib/journey'
 
-// Hora local (0-23) a la que se envía el recordatorio.
-const SEND_HOUR = 8
 const DEFAULT_TZ = 'Europe/Madrid'
 
 // Devuelve { date: 'YYYY-MM-DD', hour: number } en la zona horaria dada.
@@ -72,11 +70,11 @@ export async function POST(req: NextRequest) {
     const tz = profile?.timezone || DEFAULT_TZ
     const { date, hour } = localParts(tz)
 
-    if (hour !== SEND_HOUR) continue
+    if (!isReminderHour(hour)) continue
     if (s.last_reminder_on === date) continue
 
-    const day = computeCurrentDay(s.started_at)
-    if (day > 20) continue
+    const day = elapsedDay(s.started_at)
+    if (!isReminderDay(day)) continue
 
     const { data: userData } = await admin.auth.admin.getUserById(s.user_id)
     const email = userData?.user?.email

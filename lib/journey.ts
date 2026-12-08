@@ -79,14 +79,30 @@ export function buildAssignment(): Assignment[] {
   return result
 }
 
-// current_day = días transcurridos desde started_at + 1 (máx 20)
-export function computeCurrentDay(startedAt: string): number {
+// Días reales transcurridos desde started_at + 1, sin tope: 21 o más = el viaje
+// ya pasó de su último día.
+export function elapsedDay(startedAt: string, now: Date = new Date()): number {
   const start = new Date(startedAt)
   const startMidnight = new Date(start.getFullYear(), start.getMonth(), start.getDate())
-  const now = new Date()
   const nowMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate())
-  const diffDays = Math.floor((nowMidnight.getTime() - startMidnight.getTime()) / 86400000)
-  return Math.min(20, Math.max(1, diffDays + 1))
+  return Math.round((nowMidnight.getTime() - startMidnight.getTime()) / 86400000) + 1
+}
+
+// current_day = día del viaje que se muestra (1-20)
+export function computeCurrentDay(startedAt: string): number {
+  return Math.min(20, Math.max(1, elapsedDay(startedAt)))
+}
+
+// ¿Toca recordatorio por día? Del 2 al 20: el día 1 ya recibe la bienvenida y,
+// pasado el 20, no se insiste aunque el viaje siga abierto.
+export function isReminderDay(day: number): boolean {
+  return day >= 2 && day <= 20
+}
+
+// ¿Es buena hora local? GitHub Actions se salta horas, así que cualquier
+// ejecución entre las 8:00 y las 21:59 recupera el recordatorio del día.
+export function isReminderHour(hour: number): boolean {
+  return hour >= 8 && hour < 22
 }
 
 // ¿Está desbloqueado este slot en el día actual? (por hora local)

@@ -1,11 +1,18 @@
 name: Viaje reminders
 
-# Se ejecuta cada hora en punto. El endpoint decide a quién enviar según la
-# hora local (8:00) de la zona horaria de cada persona.
+# Programado cada hora (GitHub se salta muchas). El endpoint envía como mucho un
+# recordatorio al día, entre las 8:00 y las 21:59 locales de cada persona.
 on:
   schedule:
     - cron: '0 * * * *'
   workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: viaje-reminders
+  cancel-in-progress: false
 
 jobs:
   send:
