@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation'
 import { isCurrentUserAdmin } from '@/lib/admin'
 import { getProgramaResumen, type ProgramaEncuentro } from '@/lib/programa-admin'
 import { crearEncuentro, borrarEncuentro } from './actions'
-import { todosLosCorreos, porInscripcion, tasaApertura } from '@/lib/email-eventos'
+import { todosLosCorreos, porInscripcion, tasaApertura, ultimaSenal } from '@/lib/email-eventos'
 import { CorreosChips, LeyendaCorreos } from '../CorreosChips'
 
 // Panel del programa «Un mes conociendo tu ikigai»: el embudo (Inventario →
@@ -46,7 +46,7 @@ export default async function ProgramaAdminPage({ params: { locale } }: { params
 
         <section className="rounded-2xl border border-[#272727]/10 bg-white p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 className="font-[family-name:var(--font-cormorant)] text-2xl text-[#272727]">¿Se abren los correos?</h2>
+            <h2 className="font-[family-name:var(--font-cormorant)] text-2xl text-[#272727]">¿Se leen los correos?</h2>
             <p className="text-sm text-[#272727]/60">
               {tasa.total === 0 ? 'Aún no hay correos del programa con datos.' : <><span className="font-[family-name:var(--font-cormorant)] text-3xl text-[#272727] tabular-nums">{tasa.pct}%</span> abiertos · {tasa.abiertos} de {tasa.total}</>}
             </p>
@@ -88,7 +88,7 @@ export default async function ProgramaAdminPage({ params: { locale } }: { params
 
         <section>
           <h2 className="mb-4 font-[family-name:var(--font-cormorant)] text-2xl text-[#272727]">Personas</h2>
-          <p className="mb-3 text-xs text-[#272727]/55">En «Correos», una pastilla por correo con su color: verde abierto, terracota con clic, gris entregado sin abrir. Pasa el ratón por encima para ver horas. Los correos anteriores al 4 dic 2026 solo cuentan como enviados.</p>
+          <p className="mb-3 text-xs text-[#272727]/55">En «Correos», una pastilla por correo con su color: verde leído, terracota con clic, gris sin leer (o solo abierto por Gmail al llegar). Pasa el ratón por encima para ver horas. Los correos anteriores al 4 dic 2026 solo cuentan como enviados.</p>
           <div className="overflow-x-auto rounded-xl border border-[#272727]/15 bg-white">
             <table className="w-full text-sm">
               <thead className="bg-[#272727] text-left text-[#FDFBF7]">
@@ -130,6 +130,7 @@ export default async function ProgramaAdminPage({ params: { locale } }: { params
                     <td className="min-w-[180px] px-4 py-3">
                       <CorreosChips correos={correosPorInscripcion.get(f.id) || []} vacio="Sin datos de apertura" />
                       <span className="mt-1 block text-[11px] text-[#272727]/45">{f.envios} enviados{f.ultimoEnvio && ` · último ${fechaHora(f.ultimoEnvio)}`}</span>
+                      <UltimaSenal correos={correosPorInscripcion.get(f.id) || []} />
                     </td>
                   </tr>
                 ))}
@@ -139,6 +140,19 @@ export default async function ProgramaAdminPage({ params: { locale } }: { params
         </section>
       </div>
     </main>
+  )
+}
+
+// La última vez que leyó un correo o pulsó algo en él: lo primero que mirar
+// para saber si sigue ahí.
+function UltimaSenal({ correos }: { correos: Parameters<typeof ultimaSenal>[0] }) {
+  const u = ultimaSenal(correos)
+  if (!correos.length) return null
+  if (!u) return <span className="mt-0.5 block text-[11px] text-[#272727]/45">Aún no ha leído ninguno</span>
+  return (
+    <span className="mt-0.5 block text-[11px] text-[#4f5d47]" title={u.asunto}>
+      {u.clic ? 'Último clic' : 'Última lectura'}: {fechaHora(u.at)}
+    </span>
   )
 }
 

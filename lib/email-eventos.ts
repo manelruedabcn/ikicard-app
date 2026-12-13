@@ -6,7 +6,10 @@ import { createAdminClient } from '@/lib/supabase/admin'
 // /api/resend/webhook en email_eventos; la vista email_resumen da una fila por
 // correo. Solo hay datos desde el 04-12-2026.
 
-export type EstadoCorreo = 'problema' | 'clic' | 'abierto' | 'entregado' | 'enviado'
+// 'abierto' = leído por la persona (apertura más de un minuto después de la
+// entrega). 'precargado' = solo la apertura automática de Gmail al entregarlo:
+// no dice nada de si lo ha leído. Ver migrations/email-eventos.sql.
+export type EstadoCorreo = 'problema' | 'clic' | 'abierto' | 'precargado' | 'entregado' | 'enviado'
 
 export interface CorreoResumen {
   emailId: string
@@ -19,7 +22,11 @@ export interface CorreoResumen {
   entregadoAt: string | null
   aperturaAt: string | null
   aperturas: number
+  lecturas: number
+  primeraLecturaAt: string | null
+  ultimaLecturaAt: string | null
   clics: number
+  ultimoClicAt: string | null
   estado: EstadoCorreo
 }
 
@@ -52,12 +59,21 @@ interface FilaVista {
   aperturas: number | null
   clics: number | null
   problema: boolean | null
+  lecturas: number | null
+  primera_lectura_at: string | null
+  ultima_lectura_at: string | null
+  ultimo_clic_at: string | null
 }
 
 function aResumen(f: FilaVista): CorreoResumen {
   const aperturas = Number(f.aperturas || 0)
   const clics = Number(f.clics || 0)
-  const estado: EstadoCorreo = f.problema ? 'problema' : clics > 0 ? 'clic' : aperturas > 0 ? 'abierto' : f.entregado_at ? 'entregado' : 'enviado'
+  const lecturas = Number(f.lecturas || 0)
+  const estado: EstadoCorreo = f.problema ? 'problema'
+    : clics > 0 ? 'clic'
+    : lecturas > 0 ? 'abierto'
+    : aperturas > 0 ? 'precargado'
+    : f.entregado_at ? 'entregado' : 'enviado'
   return {
     emailId: f.email_id,
     destinatario: (f.destinatario || '').toLowerCase(),
@@ -69,7 +85,11 @@ function aResumen(f: FilaVista): CorreoResumen {
     entregadoAt: f.entregado_at,
     aperturaAt: f.primera_apertura_at,
     aperturas,
+    lecturas,
+    primeraLecturaAt: f.primera_lectura_at,
+    ultimaLecturaAt: f.ultima_lectura_at,
     clics,
+    ultimoClicAt: f.ultimo_clic_at,
     estado,
   }
 }
@@ -122,9 +142,22 @@ export function porInscripcion(correos: CorreoResumen[]): Map<string, CorreoResu
   return m
 }
 
-// Cuántos de estos correos se abrieron (o se pulsó algo en ellos).
+// Cuántos de estos correos se leyeron (o se pulsó algo en ellos). La
+// apertura automática de Gmail no cuenta.
 export function tasaApertura(correos: CorreoResumen[]): { total: number; abiertos: number; pct: number | null } {
   const validos = correos.filter(c => c.estado !== 'problema')
   const abiertos = validos.filter(c => c.estado === 'abierto' || c.estado === 'clic').length
   return { total: correos.length, abiertos, pct: validos.length ? Math.round((abiertos / validos.length) * 100) : null }
+}
+
+// Última señal de que la persona ha estado con sus correos: la lectura o el
+// clic más reciente. null si aún no hay ninguna.
+export function ultimaSenal(correos: CorreoResumen[]): { at: string; asunto: string; clic: boolean } | null {
+  let mejor: { at: string; asunto: string; clic: boolean } | null = null
+  for (const c of correos) {
+    for (const [at, clic] of [[c.ultimaLecturaAt, false], [c.ultimoClicAt, true]] as const) {
+      if (at && (!mejor || at > mejor.at)) mejor = { at, asunto: c.asunto, clic }
+    }
+  }
+  return mejor
 }

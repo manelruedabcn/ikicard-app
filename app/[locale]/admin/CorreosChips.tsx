@@ -6,7 +6,8 @@ import { etiquetaCorreo, type CorreoResumen, type EstadoCorreo } from '@/lib/ema
 
 export const ESTADO_CORREO: Record<EstadoCorreo, { label: string; dot: string; chip: string }> = {
   clic: { label: 'Clic', dot: 'bg-[#94563B]', chip: 'bg-[#c2866b]/20 text-[#94563B]' },
-  abierto: { label: 'Abierto', dot: 'bg-[#7a8b6f]', chip: 'bg-[#7a8b6f]/15 text-[#4f5d47]' },
+  abierto: { label: 'Leído', dot: 'bg-[#7a8b6f]', chip: 'bg-[#7a8b6f]/15 text-[#4f5d47]' },
+  precargado: { label: 'Solo abierto por Gmail al llegar', dot: 'bg-[#272727]/25', chip: 'bg-[#272727]/[0.07] text-[#272727]/60' },
   entregado: { label: 'Entregado, sin abrir', dot: 'bg-[#272727]/25', chip: 'bg-[#272727]/[0.07] text-[#272727]/60' },
   enviado: { label: 'Enviado', dot: 'bg-[#272727]/15', chip: 'bg-[#272727]/[0.05] text-[#272727]/50' },
   problema: { label: 'Rebotado o marcado como spam', dot: 'bg-red-700', chip: 'bg-red-50 text-red-700' },
@@ -21,8 +22,10 @@ export function detalleCorreo(c: CorreoResumen): string {
     c.asunto,
     `Enviado: ${hora(c.enviadoAt)}`,
     `Entregado: ${hora(c.entregadoAt)}`,
-    c.aperturaAt ? `Abierto: ${hora(c.aperturaAt)} (${c.aperturas} ${c.aperturas === 1 ? 'vez' : 'veces'})` : 'Sin abrir',
-    c.clics ? `Clics: ${c.clics}` : '',
+    c.lecturas
+      ? `Leído: ${hora(c.primeraLecturaAt)}${c.lecturas > 1 ? ` · última vez ${hora(c.ultimaLecturaAt)} (${c.lecturas} veces)` : ''}`
+      : c.aperturas ? 'Sin leer (solo la apertura automática de Gmail al llegar)' : 'Sin abrir',
+    c.clics ? `Clics: ${c.clics} · último ${hora(c.ultimoClicAt)}` : '',
   ].filter(Boolean).join('\n')
 }
 
@@ -46,7 +49,7 @@ export function LeyendaCorreos() {
       {(['abierto', 'clic', 'entregado', 'problema'] as const).map(e => (
         <span key={e} className="inline-flex items-center gap-1.5"><span className={`h-2 w-2 rounded-full ${ESTADO_CORREO[e].dot}`} />{ESTADO_CORREO[e].label}</span>
       ))}
-      <span className="text-[#272727]/40">· Datos desde el 4 dic 2026. La apertura es orientativa; los clics son fiables.</span>
+      <span className="text-[#272727]/40">· Datos desde el 4 dic 2026. «Leído» es una apertura más de un minuto después de llegar; la que hace Gmail al entregarlo no cuenta. Los clics son fiables.</span>
     </div>
   )
 }

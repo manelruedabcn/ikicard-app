@@ -57,13 +57,13 @@ export default async function ContactPage({ params: { locale, id } }: { params: 
             ) : (
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="text-xs text-[#272727]/45"><tr><th className="py-2 pr-3 font-normal">Correo</th><th className="py-2 pr-3 font-normal">Enviado</th><th className="py-2 pr-3 font-normal">Estado</th><th className="py-2 pr-3 font-normal">Abierto</th><th className="py-2 font-normal">Clics</th></tr></thead>
+                  <thead className="text-xs text-[#272727]/45"><tr><th className="py-2 pr-3 font-normal">Correo</th><th className="py-2 pr-3 font-normal">Enviado</th><th className="py-2 pr-3 font-normal">Estado</th><th className="py-2 pr-3 font-normal">Leído</th><th className="py-2 font-normal">Clics</th></tr></thead>
                   <tbody>{correos.map(c => (
                     <tr key={c.emailId} className="border-t border-[#272727]/10">
                       <td className="py-2.5 pr-3"><span className="mr-2 rounded bg-[#272727]/[0.06] px-1.5 py-0.5 text-[10px] text-[#272727]/60">{etiquetaCorreo(c)}</span>{c.asunto}</td>
                       <td className="py-2.5 pr-3 text-xs text-[#272727]/60">{hora(c.enviadoAt)}</td>
                       <td className="py-2.5 pr-3"><span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] ${ESTADO_CORREO[c.estado].chip}`}><span className={`h-1.5 w-1.5 rounded-full ${ESTADO_CORREO[c.estado].dot}`} />{ESTADO_CORREO[c.estado].label}</span></td>
-                      <td className="py-2.5 pr-3 text-xs text-[#272727]/60">{c.aperturaAt ? `${hora(c.aperturaAt)}${c.aperturas > 1 ? ` · ${c.aperturas} veces` : ''}` : '—'}</td>
+                      <td className="py-2.5 pr-3 text-xs text-[#272727]/60">{c.primeraLecturaAt ? `${hora(c.primeraLecturaAt)}${c.lecturas > 1 ? ` · ${c.lecturas} veces` : ''}` : '—'}</td>
                       <td className="py-2.5 text-xs text-[#272727]/60">{c.clics || '—'}</td>
                     </tr>
                   ))}</tbody>
