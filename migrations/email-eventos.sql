@@ -36,19 +36,37 @@ ALTER TABLE email_eventos ENABLE ROW LEVEL SECURITY;
 
 -- Una fila por correo: cuándo salió, si llegó, cuándo se abrió por
 -- primera vez, cuántas veces y si se pulsó algo.
+--
+-- Lecturas (13-12-2026): Gmail abre cada correo por su cuenta al
+-- entregarlo (para descargar las imágenes) y eso cuenta como apertura
+-- a los 2-3 segundos. Una «lectura» es una apertura que llega más de
+-- un minuto después de la entrega: esas sí las hace la persona. Las
+-- columnas nuevas van al final para que CREATE OR REPLACE funcione.
 CREATE OR REPLACE VIEW email_resumen WITH (security_invoker = on) AS
+WITH base AS (
+  SELECT email_id,
+    coalesce(min(ocurrido_at) FILTER (WHERE tipo = 'delivered'),
+             min(ocurrido_at) FILTER (WHERE tipo = 'sent')) AS llegada_at
+  FROM email_eventos
+  GROUP BY email_id
+)
 SELECT
-  email_id,
-  max(destinatario) AS destinatario,
-  max(asunto) AS asunto,
-  max(etiquetas ->> 'tipo') AS tipo,
-  max(etiquetas ->> 'mensaje') AS mensaje,
-  max(etiquetas ->> 'inscripcion') AS inscripcion_id,
-  min(ocurrido_at) FILTER (WHERE tipo = 'sent') AS enviado_at,
-  min(ocurrido_at) FILTER (WHERE tipo = 'delivered') AS entregado_at,
-  min(ocurrido_at) FILTER (WHERE tipo = 'opened') AS primera_apertura_at,
-  count(*) FILTER (WHERE tipo = 'opened') AS aperturas,
-  count(*) FILTER (WHERE tipo = 'clicked') AS clics,
-  bool_or(tipo IN ('bounced', 'complained')) AS problema
-FROM email_eventos
-GROUP BY email_id;
+  e.email_id,
+  max(e.destinatario) AS destinatario,
+  max(e.asunto) AS asunto,
+  max(e.etiquetas ->> 'tipo') AS tipo,
+  max(e.etiquetas ->> 'mensaje') AS mensaje,
+  max(e.etiquetas ->> 'inscripcion') AS inscripcion_id,
+  min(e.ocurrido_at) FILTER (WHERE e.tipo = 'sent') AS enviado_at,
+  min(e.ocurrido_at) FILTER (WHERE e.tipo = 'delivered') AS entregado_at,
+  min(e.ocurrido_at) FILTER (WHERE e.tipo = 'opened') AS primera_apertura_at,
+  count(*) FILTER (WHERE e.tipo = 'opened') AS aperturas,
+  count(*) FILTER (WHERE e.tipo = 'clicked') AS clics,
+  bool_or(e.tipo IN ('bounced', 'complained')) AS problema,
+  count(*) FILTER (WHERE e.tipo = 'opened' AND e.ocurrido_at > b.llegada_at + interval '60 seconds') AS lecturas,
+  min(e.ocurrido_at) FILTER (WHERE e.tipo = 'opened' AND e.ocurrido_at > b.llegada_at + interval '60 seconds') AS primera_lectura_at,
+  max(e.ocurrido_at) FILTER (WHERE e.tipo = 'opened' AND e.ocurrido_at > b.llegada_at + interval '60 seconds') AS ultima_lectura_at,
+  max(e.ocurrido_at) FILTER (WHERE e.tipo = 'clicked') AS ultimo_clic_at
+FROM email_eventos e
+JOIN base b USING (email_id)
+GROUP BY e.email_id;
