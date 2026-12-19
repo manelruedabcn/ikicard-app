@@ -106,6 +106,7 @@ Cada herramienta = una migración `migrations/<tool>.sql` + carpeta
 | **Máscaras** | `/mascaras` | qué te frena hoy (el espejo) | Bilingüe |
 | **IKIBOARD** | `/ikiboard` | **PROYECTO FINAL** — ver abajo | Bilingüe |
 | **La herida dominante** | `/heridas` | de qué te proteges, antes de Máscaras (cruza con su resultado) | Bilingüe (EN = ES por ahora) |
+| **¿De quién es tu miedo?** | `/miedo` | qué miedo te mueve, de dónde crees que viene y si hoy te protege o te gobierna (cruza con Máscaras). Ver `docs/miedo.md` | ES/CA/EN · copy en borrador |
 | **Un mes conociendo tu ikigai** | `/mes` (panel) + correos + `/programa` | programa gratuito de 4 semanas **con cuenta**: calendario, contenido semanal y libreta (`programa_respuestas`, RLS); tarea programada `/api/cron/programa`. Ver `docs/programa.md` | ES/CA/EN |
 | **Inventario honesto** | `/inventario` | test de ikigai de entrada, **sin cuenta**: Activo × Consciente, reglas fijas (cero IA). Ver `docs/inventario.md` | ES/CA/EN |
 | **Test FOCO** | `/foco` | del especialista al multipotencial, **sin cuenta** (con sesión guarda en `foco_results`). Ver `docs/foco.md` | ES/CA/EN |
