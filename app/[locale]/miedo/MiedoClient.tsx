@@ -417,8 +417,8 @@ function FearPortrait({ fear, locale }: { fear: FearMeta; locale: string }) {
   )
 }
 
-// «Dónde estás hoy»: un punto en un cuadro de cuatro zonas. El eje X sale de
-// Máscaras y el Y de este test; ninguno decide el otro.
+// «Dónde estás hoy»: un punto en un cuadro de cuatro zonas iguales. El eje X
+// sale de Máscaras y el Y de este test; ninguno decide el otro.
 function MapChart({
   point,
   maskName,
@@ -432,50 +432,74 @@ function MapChart({
 }) {
   const c = getMapCopy(locale)
   // Área del gráfico en coordenadas del SVG.
-  const L = 44, T = 12, W = 300, H = 230
-  const px = (v: number) => L + ((v - 1) / 4) * W
-  const py = (v: number) => T + H - ((v - 1) / 4) * H
-  const cx = px(MAP_CUT), cy = py(MAP_CUT)
-  const zonas: { z: MapZone; x: number; y: number; w: number; h: number; lx: number; ly: number; anchor: 'start' | 'end' }[] = [
-    { z: 'vista', x: L, y: T, w: cx - L, h: cy - T, lx: L + 8, ly: T + 16, anchor: 'start' },
-    { z: 'doble', x: cx, y: T, w: L + W - cx, h: cy - T, lx: L + W - 8, ly: T + 16, anchor: 'end' },
-    { z: 'ligero', x: L, y: cy, w: cx - L, h: T + H - cy, lx: L + 8, ly: T + H - 8, anchor: 'start' },
-    { z: 'costumbre', x: cx, y: cy, w: L + W - cx, h: T + H - cy, lx: L + W - 8, ly: T + H - 8, anchor: 'end' },
+  const L = 52, T = 8, W = 290, H = 220
+  // Escala en dos tramos para que el corte (3,5) quede en el centro y las
+  // cuatro zonas tengan el mismo tamaño: 1→0, 3,5→0,5, 5→1.
+  const t = (v: number) => (v <= MAP_CUT ? ((v - 1) / (MAP_CUT - 1)) * 0.5 : 0.5 + ((v - MAP_CUT) / (5 - MAP_CUT)) * 0.5)
+  const px = (v: number) => L + t(v) * W
+  const py = (v: number) => T + H - t(v) * H
+  const cx = L + W / 2, cy = T + H / 2
+  const zonas: { z: MapZone; x: number; y: number; lx: number; ly: number; anchor: 'start' | 'end' }[] = [
+    { z: 'vista', x: L, y: T, lx: L + 7, ly: T + 14, anchor: 'start' },
+    { z: 'doble', x: cx, y: T, lx: L + W - 7, ly: T + 14, anchor: 'end' },
+    { z: 'ligero', x: L, y: cy, lx: L + 7, ly: T + H - 7, anchor: 'start' },
+    { z: 'costumbre', x: cx, y: cy, lx: L + W - 7, ly: T + H - 7, anchor: 'end' },
   ]
   const dx = px(point.x), dy = py(point.y)
   const zona = c.zones[point.zone]
+  const otras = (['doble', 'vista', 'costumbre', 'ligero'] as MapZone[]).filter(z => z !== point.zone)
+  const labelLeft = dx > L + W - 60
   return (
     <div className="mb-10 miedo-avoid-break">
       <p className="text-center text-xs tracking-[0.3em] uppercase text-[#c2866b] mb-2">{c.kicker}</p>
-      <h3 className="text-center font-[family-name:var(--font-cormorant)] text-2xl text-[#272727] mb-4">{c.title}</h3>
-      <svg viewBox="0 0 360 290" className="w-full" role="img" aria-label={`${c.title}: ${zona.name}`}>
-        {zonas.map(q => (
-          <g key={q.z}>
-            <rect x={q.x} y={q.y} width={q.w} height={q.h} fill={q.z === point.zone ? '#c2866b' : '#272727'} fillOpacity={q.z === point.zone ? 0.12 : 0.025} />
-            <text x={q.lx} y={q.ly} textAnchor={q.anchor} fontSize="7.5" letterSpacing="1" fill={q.z === point.zone ? '#c2866b' : '#272727'} fillOpacity={q.z === point.zone ? 1 : 0.45}>
-              {c.zones[q.z].name.toUpperCase()}
-            </text>
-          </g>
-        ))}
+      <h3 className="text-center font-[family-name:var(--font-cormorant)] text-2xl text-[#272727] mb-3">{c.title}</h3>
+      <p className="text-center text-sm leading-relaxed text-[#272727]/70 mb-5">{c.intro}</p>
+      <svg viewBox="0 0 360 285" className="w-full" role="img" aria-label={`${c.title}: ${zona.name}`}>
+        {zonas.map(q => {
+          const activa = q.z === point.zone
+          return (
+            <g key={q.z}>
+              <rect x={q.x} y={q.y} width={W / 2} height={H / 2} fill={activa ? '#c2866b' : '#272727'} fillOpacity={activa ? 0.13 : 0.025} />
+              <text x={q.lx} y={q.ly} textAnchor={q.anchor} fontSize="6.8" letterSpacing="0.6" fill={activa ? '#c2866b' : '#272727'} fillOpacity={activa ? 1 : 0.45}>
+                {c.zones[q.z].name.toUpperCase()}
+              </text>
+            </g>
+          )
+        })}
         <line x1={cx} y1={T} x2={cx} y2={T + H} stroke="#272727" strokeOpacity="0.2" strokeDasharray="3 4" />
         <line x1={L} y1={cy} x2={L + W} y2={cy} stroke="#272727" strokeOpacity="0.2" strokeDasharray="3 4" />
         <line x1={L} y1={T + H} x2={L + W} y2={T + H} stroke="#272727" strokeOpacity="0.35" />
         <line x1={L} y1={T} x2={L} y2={T + H} stroke="#272727" strokeOpacity="0.35" />
-        <text x={L + W / 2} y={T + H + 20} textAnchor="middle" fontSize="9" fill="#272727" fillOpacity="0.7">{c.axisX} →</text>
-        <text x={L + W / 2} y={T + H + 32} textAnchor="middle" fontSize="7.5" fill="#272727" fillOpacity="0.45">{c.axisXSource}</text>
-        <g transform={`translate(${L - 24}, ${T + H / 2}) rotate(-90)`}>
-          <text textAnchor="middle" fontSize="9" fill="#272727" fillOpacity="0.7">{c.axisY} →</text>
-          <text y="12" textAnchor="middle" fontSize="7.5" fill="#272727" fillOpacity="0.45">{c.axisYSource}</text>
+        {/* Extremos de los ejes */}
+        <text x={L} y={T + H + 11} fontSize="7" fill="#272727" fillOpacity="0.45">{c.little}</text>
+        <text x={L + W} y={T + H + 11} textAnchor="end" fontSize="7" fill="#272727" fillOpacity="0.45">{c.lot}</text>
+        <text x={L - 5} y={T + H} textAnchor="end" fontSize="7" fill="#272727" fillOpacity="0.45">{c.little}</text>
+        <text x={L - 5} y={T + 7} textAnchor="end" fontSize="7" fill="#272727" fillOpacity="0.45">{c.lot}</text>
+        {/* Nombres de los ejes, con lo tuyo debajo */}
+        <text x={L + W / 2} y={T + H + 24} textAnchor="middle" fontSize="9.5" fill="#272727" fillOpacity="0.8">{c.axisX} →</text>
+        <text x={L + W / 2} y={T + H + 37} textAnchor="middle" fontSize="8" fill="#c2866b">{c.axisXYours(maskName)}</text>
+        <g transform={`translate(${L - 32}, ${T + H / 2}) rotate(-90)`}>
+          <text textAnchor="middle" fontSize="9.5" fill="#272727" fillOpacity="0.8">{c.axisY} →</text>
+          <text y="12" textAnchor="middle" fontSize="8" fill="#c2866b">{c.axisYYours(fearName)}</text>
         </g>
         <circle cx={dx} cy={dy} r="7" fill="#c2866b" />
-        <text x={dx > L + W - 90 ? dx - 11 : dx + 11} y={dy + 3} textAnchor={dx > L + W - 90 ? 'end' : 'start'} fontSize="11" fill="#272727" style={{ fontFamily: 'var(--font-cormorant), serif' }}>
+        <text x={labelLeft ? dx - 11 : dx + 11} y={dy + 4} textAnchor={labelLeft ? 'end' : 'start'} fontSize="12" fill="#272727" style={{ fontFamily: 'var(--font-cormorant), serif' }}>
           {c.you}
         </text>
       </svg>
-      <p className="mt-3 text-xs leading-relaxed text-[#272727]/50 text-center">{maskName} · {fearName}</p>
-      <div className="mt-5 rounded-xl border border-[#c2866b]/30 bg-[#c2866b]/5 px-5 py-5">
+      <div className="mt-4 rounded-xl border border-[#c2866b]/30 bg-[#c2866b]/5 px-5 py-5">
         <p className="text-xs tracking-widest uppercase text-[#c2866b] mb-2">{zona.name}</p>
         <p className="text-sm leading-relaxed text-[#272727]/80">{zona.text}</p>
+      </div>
+      <div className="mt-4 px-1">
+        <p className="text-xs tracking-widest uppercase text-[#272727]/40 mb-2">{c.othersLabel}</p>
+        <ul className="flex flex-col gap-1.5">
+          {otras.map(z => (
+            <li key={z} className="text-xs leading-relaxed text-[#272727]/60">
+              <span className="text-[#272727]/80">{c.zones[z].name}:</span> {c.zones[z].short}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   )

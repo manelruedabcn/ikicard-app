@@ -652,94 +652,124 @@ export function computeMapPoint(maskScores: Record<string, number>, maskDominant
 export interface MapCopy {
   kicker: string
   title: string
+  intro: string
   axisX: string
-  axisXSource: string
+  axisXYours: (mask: string) => string
   axisY: string
-  axisYSource: string
+  axisYYours: (fear: string) => string
+  little: string
+  lot: string
   you: string
-  zones: Record<MapZone, { name: string; text: string }>
+  othersLabel: string
+  zones: Record<MapZone, { name: string; text: string; short: string }>
 }
 
+// Lenguaje para que lo entienda un niño despierto de ocho años: el miedo
+// «te manda»; la máscara es «detrás de la que te escondes».
 const MAP_ES: MapCopy = {
-  kicker: 'Tu máscara y tu miedo',
+  kicker: 'Tu miedo y tu máscara',
   title: 'Dónde estás hoy',
-  axisX: 'Cuánto te tapas',
-  axisXSource: 'test de las máscaras',
-  axisY: 'Cuánto te gobierna el miedo',
-  axisYSource: 'test del miedo',
-  you: 'Hoy',
+  intro: 'Dos preguntas: ¿cuánto te manda tu miedo? ¿Cuánto te escondes detrás de tu máscara? El punto eres tú, hoy.',
+  axisX: 'Cuánto te escondes',
+  axisXYours: mask => `detrás de tu máscara: ${mask}`,
+  axisY: 'Cuánto te manda el miedo',
+  axisYYours: fear => `tu miedo: ${fear}`,
+  little: 'poco',
+  lot: 'mucho',
+  you: 'Tú',
+  othersLabel: 'Las otras zonas',
   zones: {
     doble: {
-      name: 'Doble carga',
-      text: 'Te tapas bastante y el miedo todavía decide cosas por ti. Es mucho peso para llevarlo a la vez. No hace falta soltarlo todo: basta con notar cuándo te pones la máscara.',
+      name: 'Te manda y te escondes',
+      text: 'Tu miedo decide muchas cosas por ti y, además, te escondes detrás de tu máscara. Llevas dos pesos a la vez. Para empezar basta con una cosa: darte cuenta de cuándo te la pones.',
+      short: 'el miedo decide por ti y además te escondes.',
     },
     vista: {
-      name: 'Miedo a la vista',
-      text: 'El miedo decide cosas por ti, pero no lo disimulas: se te nota. A veces incomoda, y también tiene algo bueno: lo que se ve se puede nombrar y se puede pedir ayuda.',
+      name: 'Te manda, pero se ve',
+      text: 'Tu miedo decide muchas cosas por ti, pero no lo escondes: los demás lo ven. Eso tiene algo bueno. Lo que se ve se puede hablar, y se puede pedir ayuda.',
+      short: 'el miedo decide por ti, pero no lo escondes.',
     },
     costumbre: {
-      name: 'Máscara por costumbre',
-      text: 'Sigues tapándote aunque el miedo ya no decide tanto. Puede que la máscara proteja algo que ya no está. Prueba a dejarla en casa alguna vez y mira qué pasa.',
+      name: 'Te escondes por costumbre',
+      text: 'Tu miedo ya no te manda tanto, pero sigues escondiéndote detrás de la máscara. Quizá es una costumbre de cuando sí la necesitabas. Prueba a quitártela un rato y mira qué pasa.',
+      short: 'el miedo manda poco, pero sigues escondiéndote.',
     },
     ligero: {
-      name: 'Más ligero',
-      text: 'Hoy ni la máscara ni el miedo pesan mucho. Disfrútalo sin dar por hecho que siempre será así: el miedo suele volver con los cambios, y no pasa nada.',
+      name: 'Vas con poco peso',
+      text: 'Hoy tu miedo no te manda mucho y casi no te escondes. Disfrútalo. Si un día el miedo vuelve, no pasa nada: es normal, y ya sabes dónde mirar.',
+      short: 'el miedo manda poco y casi no te escondes.',
     },
   },
 }
 
 const MAP_CA: MapCopy = {
-  kicker: 'La teva màscara i la teva por',
+  kicker: 'La teva por i la teva màscara',
   title: 'On ets avui',
-  axisX: 'Quant et tapes',
-  axisXSource: 'test de les màscares',
-  axisY: 'Quant et governa la por',
-  axisYSource: 'test de la por',
-  you: 'Avui',
+  intro: 'Dues preguntes: quant et mana la teva por? Quant t’amagues darrere la teva màscara? El punt ets tu, avui.',
+  axisX: 'Quant t’amagues',
+  axisXYours: mask => `darrere la teva màscara: ${mask}`,
+  axisY: 'Quant et mana la por',
+  axisYYours: fear => `la teva por: ${fear}`,
+  little: 'poc',
+  lot: 'molt',
+  you: 'Tu',
+  othersLabel: 'Les altres zones',
   zones: {
     doble: {
-      name: 'Doble càrrega',
-      text: 'Et tapes força i la por encara decideix coses per tu. És molt pes per portar-lo alhora. No cal deixar-ho tot: n’hi ha prou amb adonar-te de quan et poses la màscara.',
+      name: 'Et mana i t’amagues',
+      text: 'La teva por decideix moltes coses per tu i, a més, t’amagues darrere la teva màscara. Portes dos pesos alhora. Per començar n’hi ha prou amb una cosa: adonar-te de quan te la poses.',
+      short: 'la por decideix per tu i a més t’amagues.',
     },
     vista: {
-      name: 'Por a la vista',
-      text: 'La por decideix coses per tu, però no la dissimules: se’t nota. De vegades incomoda, i també té una cosa bona: el que es veu es pot anomenar i es pot demanar ajuda.',
+      name: 'Et mana, però es veu',
+      text: 'La teva por decideix moltes coses per tu, però no l’amagues: els altres la veuen. Això té una cosa bona. El que es veu se’n pot parlar, i es pot demanar ajuda.',
+      short: 'la por decideix per tu, però no l’amagues.',
     },
     costumbre: {
-      name: 'Màscara per costum',
-      text: 'Continues tapant-te encara que la por ja no decideix tant. Potser la màscara protegeix una cosa que ja no hi és. Prova de deixar-la a casa alguna vegada i mira què passa.',
+      name: 'T’amagues per costum',
+      text: 'La teva por ja no et mana tant, però continues amagant-te darrere la màscara. Potser és un costum de quan sí que la necessitaves. Prova de treure-te-la una estona i mira què passa.',
+      short: 'la por mana poc, però continues amagant-te.',
     },
     ligero: {
-      name: 'Més lleuger',
-      text: 'Avui ni la màscara ni la por pesen gaire. Gaudeix-ho sense donar per fet que sempre serà així: la por sol tornar amb els canvis, i no passa res.',
+      name: 'Vas amb poc pes',
+      text: 'Avui la teva por no et mana gaire i gairebé no t’amagues. Gaudeix-ho. Si un dia la por torna, no passa res: és normal, i ja saps on mirar.',
+      short: 'la por mana poc i gairebé no t’amagues.',
     },
   },
 }
 
 const MAP_EN: MapCopy = {
-  kicker: 'Your mask and your fear',
+  kicker: 'Your fear and your mask',
   title: 'Where you are today',
-  axisX: 'How much you cover up',
-  axisXSource: 'masks test',
-  axisY: 'How much fear rules you',
-  axisYSource: 'fear test',
-  you: 'Today',
+  intro: 'Two questions: how much does your fear boss you around? How much do you hide behind your mask? The dot is you, today.',
+  axisX: 'How much you hide',
+  axisXYours: mask => `behind your mask: ${mask}`,
+  axisY: 'How much fear bosses you',
+  axisYYours: fear => `your fear: ${fear}`,
+  little: 'a little',
+  lot: 'a lot',
+  you: 'You',
+  othersLabel: 'The other zones',
   zones: {
     doble: {
-      name: 'A double load',
-      text: 'You cover up quite a lot and fear still decides things for you. That is a lot to carry at once. You do not need to drop it all: just notice when you put the mask on.',
+      name: 'It bosses you and you hide',
+      text: 'Your fear decides many things for you and, on top of that, you hide behind your mask. You carry two weights at once. To begin, one thing is enough: notice when you put it on.',
+      short: 'fear decides for you and you hide as well.',
     },
     vista: {
-      name: 'Fear in plain sight',
-      text: 'Fear decides things for you, but you do not hide it: it shows. Sometimes that is uncomfortable, and it also has a good side: what can be seen can be named, and you can ask for help.',
+      name: 'It bosses you, but it shows',
+      text: 'Your fear decides many things for you, but you do not hide it: others can see it. That has a good side. What can be seen can be talked about, and you can ask for help.',
+      short: 'fear decides for you, but you do not hide it.',
     },
     costumbre: {
-      name: 'A mask out of habit',
-      text: 'You keep covering up even though fear no longer decides as much. The mask may be protecting something that is no longer there. Try leaving it at home now and then and see what happens.',
+      name: 'Hiding out of habit',
+      text: 'Your fear no longer bosses you so much, but you keep hiding behind the mask. Maybe it is a habit from when you really needed it. Try taking it off for a while and see what happens.',
+      short: 'fear has little say, but you keep hiding.',
     },
     ligero: {
-      name: 'Lighter',
-      text: 'Today neither the mask nor the fear weighs much. Enjoy it without assuming it will always be so: fear tends to come back with change, and that is all right.',
+      name: 'Travelling light',
+      text: 'Today your fear does not boss you much and you hardly hide. Enjoy it. If fear comes back one day, that is fine: it is normal, and you know where to look.',
+      short: 'fear has little say and you hardly hide.',
     },
   },
 }
