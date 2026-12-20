@@ -39,6 +39,6 @@ de esa figura, pregunta familiar, un paso pequeño, cruce con Máscaras
   («suele ir con»). Hay copy para coincidencia, no coincidencia y sin máscara.
 - Se mantienen cinco miedos y no se crean máscaras nuevas. El Buscador no
   suele tener máscara: se esconde en estar siempre ocupado.
-- Gráfica combinada propuesta (pendiente): eje X «cuánto te tapas» (Máscaras),
-  eje Y «cuánto te gobierna el miedo» (vigencia de este test), un punto por
+- Gráfica «Dónde estás hoy» (montada 2026-12-20, `computeMapPoint`): eje X «cuánto te tapas» (Máscaras),
+  eje Y «cuánto te gobierna el miedo» (vigencia de este test), corte en 3,5, un punto por
   persona y su recorrido al repetir.

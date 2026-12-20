@@ -632,6 +632,118 @@ const CROSS_INVITE_CA =
 const CROSS_INVITE_EN =
   'Your fear shows on the outside as a mask: the way you protect yourself in front of others. The masks test helps you see it.'
 
+// Gráfica «Dónde estás hoy»: un punto por persona. Cada test pone un eje y
+// ninguno decide el otro (no hay tabla máscara → miedo detrás).
+//   x = cuánto te tapas: puntuación 1-5 de tu máscara dominante (Máscaras).
+//   y = cuánto te gobierna el miedo: media de vig_renuncia y vig_distinto.
+// Corte en 3,5 en los dos ejes (el «dominante» de Máscaras empieza en 4).
+export type MapZone = 'doble' | 'vista' | 'costumbre' | 'ligero'
+export const MAP_CUT = 3.5
+
+export function computeMapPoint(maskScores: Record<string, number>, maskDominant: string | null, vig: Record<string, number>) {
+  const x = maskDominant && maskScores[maskDominant] ? maskScores[maskDominant] : null
+  if (x == null) return null
+  const y = ((vig.vig_renuncia ?? 3) + (vig.vig_distinto ?? 3)) / 2
+  const alto = (v: number) => v >= MAP_CUT
+  const zone: MapZone = alto(x) ? (alto(y) ? 'doble' : 'costumbre') : alto(y) ? 'vista' : 'ligero'
+  return { x, y, zone }
+}
+
+export interface MapCopy {
+  kicker: string
+  title: string
+  axisX: string
+  axisXSource: string
+  axisY: string
+  axisYSource: string
+  you: string
+  zones: Record<MapZone, { name: string; text: string }>
+}
+
+const MAP_ES: MapCopy = {
+  kicker: 'Tu máscara y tu miedo',
+  title: 'Dónde estás hoy',
+  axisX: 'Cuánto te tapas',
+  axisXSource: 'test de las máscaras',
+  axisY: 'Cuánto te gobierna el miedo',
+  axisYSource: 'test del miedo',
+  you: 'Hoy',
+  zones: {
+    doble: {
+      name: 'Doble carga',
+      text: 'Te tapas bastante y el miedo todavía decide cosas por ti. Es mucho peso para llevarlo a la vez. No hace falta soltarlo todo: basta con notar cuándo te pones la máscara.',
+    },
+    vista: {
+      name: 'Miedo a la vista',
+      text: 'El miedo decide cosas por ti, pero no lo disimulas: se te nota. A veces incomoda, y también tiene algo bueno: lo que se ve se puede nombrar y se puede pedir ayuda.',
+    },
+    costumbre: {
+      name: 'Máscara por costumbre',
+      text: 'Sigues tapándote aunque el miedo ya no decide tanto. Puede que la máscara proteja algo que ya no está. Prueba a dejarla en casa alguna vez y mira qué pasa.',
+    },
+    ligero: {
+      name: 'Más ligero',
+      text: 'Hoy ni la máscara ni el miedo pesan mucho. Disfrútalo sin dar por hecho que siempre será así: el miedo suele volver con los cambios, y no pasa nada.',
+    },
+  },
+}
+
+const MAP_CA: MapCopy = {
+  kicker: 'La teva màscara i la teva por',
+  title: 'On ets avui',
+  axisX: 'Quant et tapes',
+  axisXSource: 'test de les màscares',
+  axisY: 'Quant et governa la por',
+  axisYSource: 'test de la por',
+  you: 'Avui',
+  zones: {
+    doble: {
+      name: 'Doble càrrega',
+      text: 'Et tapes força i la por encara decideix coses per tu. És molt pes per portar-lo alhora. No cal deixar-ho tot: n’hi ha prou amb adonar-te de quan et poses la màscara.',
+    },
+    vista: {
+      name: 'Por a la vista',
+      text: 'La por decideix coses per tu, però no la dissimules: se’t nota. De vegades incomoda, i també té una cosa bona: el que es veu es pot anomenar i es pot demanar ajuda.',
+    },
+    costumbre: {
+      name: 'Màscara per costum',
+      text: 'Continues tapant-te encara que la por ja no decideix tant. Potser la màscara protegeix una cosa que ja no hi és. Prova de deixar-la a casa alguna vegada i mira què passa.',
+    },
+    ligero: {
+      name: 'Més lleuger',
+      text: 'Avui ni la màscara ni la por pesen gaire. Gaudeix-ho sense donar per fet que sempre serà així: la por sol tornar amb els canvis, i no passa res.',
+    },
+  },
+}
+
+const MAP_EN: MapCopy = {
+  kicker: 'Your mask and your fear',
+  title: 'Where you are today',
+  axisX: 'How much you cover up',
+  axisXSource: 'masks test',
+  axisY: 'How much fear rules you',
+  axisYSource: 'fear test',
+  you: 'Today',
+  zones: {
+    doble: {
+      name: 'A double load',
+      text: 'You cover up quite a lot and fear still decides things for you. That is a lot to carry at once. You do not need to drop it all: just notice when you put the mask on.',
+    },
+    vista: {
+      name: 'Fear in plain sight',
+      text: 'Fear decides things for you, but you do not hide it: it shows. Sometimes that is uncomfortable, and it also has a good side: what can be seen can be named, and you can ask for help.',
+    },
+    costumbre: {
+      name: 'A mask out of habit',
+      text: 'You keep covering up even though fear no longer decides as much. The mask may be protecting something that is no longer there. Try leaving it at home now and then and see what happens.',
+    },
+    ligero: {
+      name: 'Lighter',
+      text: 'Today neither the mask nor the fear weighs much. Enjoy it without assuming it will always be so: fear tends to come back with change, and that is all right.',
+    },
+  },
+}
+
 // Ejercicio de cierre (mismo patrón que Máscaras y Heridas).
 export interface FearReflection {
   id: string
@@ -681,6 +793,7 @@ export const getMiedoResultCopy = (locale: string) => pick(locale, RESULT_ES, RE
 export const getMiedoClosing = (locale: string) => pick(locale, CLOSING_ES, CLOSING_CA, CLOSING_EN)
 export const getMiedoDisclaimer = (locale: string) => pick(locale, DISCLAIMER_ES, DISCLAIMER_CA, DISCLAIMER_EN)
 export const getMiedoCrossInvite = (locale: string) => pick(locale, CROSS_INVITE_ES, CROSS_INVITE_CA, CROSS_INVITE_EN)
+export const getMapCopy = (locale: string) => pick(locale, MAP_ES, MAP_CA, MAP_EN)
 export const getBuscadorNote = (locale: string) => pick(locale, BUSCADOR_NOTE_ES, BUSCADOR_NOTE_CA, BUSCADOR_NOTE_EN)
 export const miedoCrossOther = (maskName: string, locale: string) =>
   pick(locale, crossOtherEs, crossOtherCa, crossOtherEn)(maskName)

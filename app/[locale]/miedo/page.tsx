@@ -33,7 +33,7 @@ export default async function MiedoPage({
   // (la máscara es lo que se ve, el miedo lo que la mueve), nunca cerrado.
   const { data: mask } = await supabase
     .from('mask_results')
-    .select('dominant')
+    .select('dominant, scores')
     .eq('user_id', user.id)
     .maybeSingle()
 
@@ -48,6 +48,7 @@ export default async function MiedoPage({
       locale={locale}
       volver={volver}
       maskDominant={mask?.dominant ?? null}
+      maskScores={(mask?.scores as Record<string, number>) ?? {}}
       initial={{
         scores: (result?.scores as Record<string, number>) ?? {},
         dominant: result?.dominant ?? null,
