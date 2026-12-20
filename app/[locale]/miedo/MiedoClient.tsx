@@ -8,6 +8,7 @@ import { trackEvent } from '@/lib/analytics'
 import { SaveError } from '@/components/SaveError'
 import { generarMiedoPdf } from '@/lib/miedo-pdf'
 import {
+  type FearMeta,
   getFearStatements,
   getFears,
   getMiedoIntro,
@@ -361,6 +362,26 @@ function ScaleStep({
 
 // ---------- Paso 2: de dónde crees que viene ----------
 
+// Describe la figura con palabras de todos los días y tres situaciones
+// concretas, para que cada cual pueda reconocerse (o no) sin adivinar.
+function FearPortrait({ fear, locale }: { fear: FearMeta; locale: string }) {
+  const en = contentLang(locale) === 'en'
+  const ca = contentLang(locale) === 'ca'
+  return (
+    <div className="text-left">
+      <p className="text-sm leading-relaxed text-[#272727]/75 mb-4">{fear.description}</p>
+      <p className="text-xs tracking-[0.2em] uppercase text-[#272727]/45 mb-2">
+        {en ? 'It shows, for example, when…' : ca ? 'Es nota, per exemple, quan…' : 'Se nota, por ejemplo, cuando…'}
+      </p>
+      <ul className="flex flex-col gap-2">
+        {fear.examples.map(x => (
+          <li key={x} className="text-sm leading-relaxed text-[#272727]/70 pl-4 border-l border-[#c2866b]/40">{x}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function OriginStep({
   dominant,
   scores,
@@ -396,6 +417,9 @@ function OriginStep({
       </p>
       <h2 className="text-center font-[family-name:var(--font-cormorant)] text-3xl text-[#272727] mb-1">{fear.name}</h2>
       <p className="text-center font-[family-name:var(--font-cormorant)] text-lg italic text-[#c2866b] mb-4">{fear.fear}</p>
+      <div className="rounded-xl bg-[#272727]/[0.03] px-5 py-5 mb-6">
+        <FearPortrait fear={fear} locale={locale} />
+      </div>
       {scenario !== 'single' && (
         <p className="text-xs leading-relaxed text-[#272727]/55 mb-4">
           {scenario === 'allLow'
@@ -550,7 +574,7 @@ function Result({
           </p>
           <h2 className="font-[family-name:var(--font-cormorant)] text-4xl text-[#272727] mb-1">{fear.name}</h2>
           <p className="font-[family-name:var(--font-cormorant)] text-xl italic text-[#c2866b] mb-5">{fear.fear}</p>
-          <p className="text-sm leading-relaxed text-[#272727]/75 text-left">{fear.description}</p>
+          <FearPortrait fear={fear} locale={locale} />
         </div>
 
         {/* Mapa de los cinco miedos: no es un ranking de valor. */}

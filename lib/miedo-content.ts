@@ -98,6 +98,8 @@ export interface FearMeta {
   description: string
   gift: string
   familyQuestion: string
+  /** Situaciones cotidianas para que cada cual se reconozca (o no). */
+  examples: string[]
   step: string
 }
 
@@ -111,6 +113,11 @@ const FEARS_ES: FearMeta[] = [
     gift: 'Te ha enseñado a cuidar lo que importa y a no tirar por la borda lo que costó conseguir.',
     familyQuestion: '¿Qué perdió tu familia alguna vez que nunca dejó de temer perder otra vez?',
     step: 'Elige una cosa pequeña que guardas «por si acaso» y suéltala esta semana.',
+    examples: [
+      'Sigues en un trabajo que ya no te llena porque «al menos es seguro».',
+      'Guardas cosas, dinero o relaciones «por si acaso», aunque te pesen.',
+      'Te cuesta celebrar algo bueno porque enseguida piensas en que se puede acabar.',
+    ],
   },
   {
     code: 'adaptador',
@@ -121,6 +128,11 @@ const FEARS_ES: FearMeta[] = [
     gift: 'Te ha dado una gran sensibilidad para leer a los demás y cuidar la convivencia.',
     familyQuestion: '¿Qué pasaba en tu casa cuando alguien decía lo que pensaba?',
     step: 'Di un «no» pequeño esta semana, sin dar más explicaciones de las necesarias.',
+    examples: [
+      'Dices que sí cuando querías decir que no, y luego te enfadas contigo.',
+      'Antes de opinar en una reunión o en una cena, miras qué piensan los demás.',
+      'Si alguien está serio contigo, das vueltas a qué habrás hecho mal.',
+    ],
   },
   {
     code: 'buscador',
@@ -131,6 +143,11 @@ const FEARS_ES: FearMeta[] = [
     gift: 'Te ha dado curiosidad, ganas de aprender y la capacidad de empezar de nuevo.',
     familyQuestion: '¿Alguien en tu familia sintió que su vida no fue la que quería vivir?',
     step: 'Regálate diez minutos al día sin hacer nada y observa qué aparece.',
+    examples: [
+      'Terminas un proyecto y, antes de disfrutarlo, ya estás pensando en el siguiente.',
+      'Un domingo sin planes te inquieta, como si estuvieras perdiendo el tiempo.',
+      'Cambias de curso, de libro o de afición cuando lo nuevo deja de emocionarte.',
+    ],
   },
   {
     code: 'controlador',
@@ -141,6 +158,11 @@ const FEARS_ES: FearMeta[] = [
     gift: 'Te ha hecho una persona previsora, responsable y capaz de sostener mucho.',
     familyQuestion: '¿Qué sorpresa mala vivió tu familia que le enseñó a no fiarse de lo imprevisto?',
     step: 'Deja una decisión pequeña en manos de otra persona y no la revises.',
+    examples: [
+      'Repasas mentalmente lo que puede salir mal antes de un viaje o una reunión.',
+      'Te cuesta delegar: prefieres hacerlo tú para que salga como debe.',
+      'Un cambio de planes de última hora te descoloca más de lo que querrías admitir.',
+    ],
   },
   {
     code: 'demostrador',
@@ -151,6 +173,11 @@ const FEARS_ES: FearMeta[] = [
     gift: 'Te ha dado exigencia, capacidad de esfuerzo y ganas de hacer las cosas bien.',
     familyQuestion: '¿Qué tenías que hacer de pequeño para que en casa estuvieran orgullosos de ti?',
     step: 'Haz algo esta semana solo porque te gusta, sin contárselo a nadie.',
+    examples: [
+      'Un comentario crítico te dura días, aunque te hayan dicho muchas cosas buenas.',
+      'Descansar te hace sentir culpable si no te lo has «ganado» antes.',
+      'Revisas un trabajo una y otra vez antes de enseñarlo, por si no está a la altura.',
+    ],
   },
 ]
 
@@ -164,6 +191,11 @@ const FEARS_CA: FearMeta[] = [
     gift: 'T’ha ensenyat a cuidar el que importa i a no llençar el que va costar aconseguir.',
     familyQuestion: 'Què va perdre la teva família alguna vegada que mai no va deixar de témer tornar a perdre?',
     step: 'Tria una cosa petita que guardes «per si de cas» i deixa-la anar aquesta setmana.',
+    examples: [
+      'Continues en una feina que ja no t’omple perquè «almenys és segura».',
+      'Guardes coses, diners o relacions «per si de cas», encara que et pesin.',
+      'Et costa celebrar una cosa bona perquè de seguida penses que es pot acabar.',
+    ],
   },
   {
     code: 'adaptador',
@@ -174,6 +206,11 @@ const FEARS_CA: FearMeta[] = [
     gift: 'T’ha donat una gran sensibilitat per llegir els altres i cuidar la convivència.',
     familyQuestion: 'Què passava a casa teva quan algú deia el que pensava?',
     step: 'Digues un «no» petit aquesta setmana, sense donar més explicacions de les necessàries.',
+    examples: [
+      'Dius que sí quan volies dir que no, i després t’enfades amb tu.',
+      'Abans d’opinar en una reunió o en un sopar, mires què pensen els altres.',
+      'Si algú està seriós amb tu, dones voltes a què deus haver fet malament.',
+    ],
   },
   {
     code: 'buscador',
@@ -184,6 +221,11 @@ const FEARS_CA: FearMeta[] = [
     gift: 'T’ha donat curiositat, ganes d’aprendre i la capacitat de tornar a començar.',
     familyQuestion: 'Algú de la teva família va sentir que la seva vida no va ser la que volia viure?',
     step: 'Regala’t deu minuts al dia sense fer res i observa què apareix.',
+    examples: [
+      'Acabes un projecte i, abans de gaudir-lo, ja penses en el següent.',
+      'Un diumenge sense plans et neguiteja, com si perdessis el temps.',
+      'Canvies de curs, de llibre o d’afició quan el que és nou deixa d’emocionar-te.',
+    ],
   },
   {
     code: 'controlador',
@@ -194,6 +236,11 @@ const FEARS_CA: FearMeta[] = [
     gift: 'T’ha fet una persona previsora, responsable i capaç de sostenir molt.',
     familyQuestion: 'Quina sorpresa dolenta va viure la teva família que li va ensenyar a no refiar-se de l’imprevist?',
     step: 'Deixa una decisió petita en mans d’una altra persona i no la revisis.',
+    examples: [
+      'Repasses mentalment què pot sortir malament abans d’un viatge o d’una reunió.',
+      'Et costa delegar: prefereixes fer-ho tu perquè surti com cal.',
+      'Un canvi de plans d’última hora et descol·loca més del que voldries admetre.',
+    ],
   },
   {
     code: 'demostrador',
@@ -204,6 +251,11 @@ const FEARS_CA: FearMeta[] = [
     gift: 'T’ha donat exigència, capacitat d’esforç i ganes de fer les coses bé.',
     familyQuestion: 'Què havies de fer de petit perquè a casa estiguessin orgullosos de tu?',
     step: 'Fes alguna cosa aquesta setmana només perquè t’agrada, sense explicar-ho a ningú.',
+    examples: [
+      'Un comentari crític et dura dies, encara que t’hagin dit moltes coses bones.',
+      'Descansar et fa sentir culpable si no t’ho has «guanyat» abans.',
+      'Revises una feina una vegada i una altra abans d’ensenyar-la, per si no està a l’altura.',
+    ],
   },
 ]
 
@@ -217,6 +269,11 @@ const FEARS_EN: FearMeta[] = [
     gift: 'It has taught you to look after what matters and not to throw away what was hard to build.',
     familyQuestion: 'What did your family once lose that it never stopped fearing losing again?',
     step: 'Choose one small thing you keep “just in case” and let it go this week.',
+    examples: [
+      'You stay in a job that no longer fulfils you because \"at least it’s safe\".',
+      'You keep things, money or relationships \"just in case\", even when they weigh on you.',
+      'It’s hard to enjoy something good because you immediately think it could end.',
+    ],
   },
   {
     code: 'adaptador',
@@ -227,6 +284,11 @@ const FEARS_EN: FearMeta[] = [
     gift: 'It has given you a fine sensitivity for reading others and caring for those around you.',
     familyQuestion: 'What happened in your home when someone said what they really thought?',
     step: 'Say one small “no” this week, without more explanation than you need.',
+    examples: [
+      'You say yes when you meant no, and then feel annoyed with yourself.',
+      'Before giving your opinion at a meeting or a dinner, you check what others think.',
+      'If someone seems cold with you, you keep wondering what you did wrong.',
+    ],
   },
   {
     code: 'buscador',
@@ -237,6 +299,11 @@ const FEARS_EN: FearMeta[] = [
     gift: 'It has given you curiosity, a love of learning and the ability to begin again.',
     familyQuestion: 'Did anyone in your family feel their life was not the one they wanted to live?',
     step: 'Give yourself ten minutes a day of doing nothing, and notice what turns up.',
+    examples: [
+      'You finish a project and, before enjoying it, you’re already thinking about the next one.',
+      'A Sunday with no plans leaves you restless, as if you were wasting time.',
+      'You switch courses, books or hobbies once the new thing stops exciting you.',
+    ],
   },
   {
     code: 'controlador',
@@ -247,6 +314,11 @@ const FEARS_EN: FearMeta[] = [
     gift: 'It has made you foresighted, responsible and able to carry a great deal.',
     familyQuestion: 'What bad surprise did your family live through that taught it not to trust the unexpected?',
     step: 'Leave one small decision in someone else’s hands, and don’t check it.',
+    examples: [
+      'Before a trip or a meeting, you go over everything that could go wrong.',
+      'You find it hard to delegate: you’d rather do it yourself so it comes out right.',
+      'A last-minute change of plans unsettles you more than you’d like to admit.',
+    ],
   },
   {
     code: 'demostrador',
@@ -257,6 +329,11 @@ const FEARS_EN: FearMeta[] = [
     gift: 'It has given you high standards, stamina and the wish to do things well.',
     familyQuestion: 'What did you have to do as a child for your family to be proud of you?',
     step: 'Do something this week only because you enjoy it, and tell no one.',
+    examples: [
+      'One critical comment stays with you for days, even after plenty of praise.',
+      'Resting makes you feel guilty unless you’ve \"earned\" it first.',
+      'You check your work again and again before showing it, in case it isn’t good enough.',
+    ],
   },
 ]
 
