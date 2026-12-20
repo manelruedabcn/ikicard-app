@@ -580,18 +580,18 @@ function Result({
         {/* Mapa de los cinco miedos: no es un ranking de valor. */}
         <div className="mb-10 rounded-xl bg-[#272727]/[0.03] px-5 py-5 miedo-avoid-break">
           <p className={sectionLabel}>{en ? 'The five fears' : ca ? 'Les cinc pors' : 'Los cinco miedos'}</p>
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col gap-4">
             {ordered.map(code => {
               const activo = code === dominant
               const band = fearBand(sums[code])
               return (
-                <li key={code}>
-                  <div className="flex items-baseline justify-between mb-1">
+                <li key={code} className="miedo-avoid-break">
+                  <div className="miedo-bar-label flex items-center justify-between gap-3 mb-2 leading-5">
                     <span className={`text-sm ${activo ? 'text-[#272727] font-medium' : 'text-[#272727]/55'}`}>
-                      {activo && <span className="text-[#c2866b] mr-1.5">●</span>}
+                      {activo && <span className="miedo-dot mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[#c2866b] align-middle" />}
                       {meta(code).name} <span className="text-[#272727]/40">· {meta(code).fear}</span>
                     </span>
-                    <span className="text-xs text-[#272727]/35 ml-3 shrink-0">{sums[code]}</span>
+                    <span className="text-xs text-[#272727]/35 shrink-0">{sums[code]}</span>
                   </div>
                   <div className="h-1 w-full overflow-hidden rounded-full bg-[#272727]/10">
                     <div
@@ -609,11 +609,11 @@ function Result({
         <div className="mb-10 miedo-avoid-break">
           <p className={sectionLabel}>{en ? 'Where you think it comes from' : ca ? 'D’on creus que ve' : 'De dónde crees que viene'}</p>
           {origins.length > 0 ? (
-            <ul className="flex flex-col gap-2 mb-3">
+            <ul className="flex flex-col gap-3 mb-4">
               {origins.map(o => (
-                <li key={o.code} className="text-sm leading-relaxed text-[#272727]/75">
-                  <span className="text-[#c2866b] mr-1.5">●</span>
-                  {o.reading}
+                <li key={o.code} className="flex gap-3 text-sm leading-relaxed text-[#272727]/75">
+                  <span className="miedo-dot mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-[#c2866b]" />
+                  <span>{o.reading}</span>
                 </li>
               ))}
             </ul>
