@@ -143,3 +143,11 @@ Ejecutar `migrations/email-eventos.sql` **antes** de desplegar. Crea
 Resend: crear el webhook a `https://app.ikigaier.com/api/resend/webhook` con
 todos los eventos de correo, copiar su «signing secret» a la variable
 `RESEND_WEBHOOK_SECRET` de Vercel, y activar Open/Click tracking en el dominio.
+
+## Test del miedo (19-12-2026)
+
+Ejecutar `migrations/miedo.sql` en el SQL editor de Supabase **antes** de
+desplegar el código de `/miedo`. Registra la herramienta `miedo` en `tools` y
+crea `miedo_results` (RLS, política "own miedo result"). Después, dar el
+permiso `miedo` a quien deba verlo desde `/admin`. Comprobar: abrir `/miedo`,
+completar el test y confirmar que el resultado persiste al recargar.
