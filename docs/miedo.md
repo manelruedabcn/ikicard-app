@@ -10,7 +10,7 @@ desarrollo). Misma estructura que Heridas y Máscaras.
 ## Flujo
 
 1. **Figura** — 15 frases (5 figuras × 3), escala 1-5. Suma por figura (3-15).
-   Bandas: presente ≥ 8, dominante ≥ 12; empate si la diferencia ≤ 1.
+   Bandas: presente ≥ 8, dominante ≥ 12; empate si dos o más figuras sacan la misma suma más alta: entonces la persona elige cuál mirar (se guarda como `dominant`).
    Figuras: protector, adaptador, buscador, controlador, demostrador.
 2. **Origen percibido** — 4 preguntas (familia, vivido, entorno, de serie),
    sí / no / no lo sé. Es lo que la persona cree, no un diagnóstico.

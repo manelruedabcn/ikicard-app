@@ -534,24 +534,47 @@ const VERDICT_EN: Record<Verdict, { title: string; text: string }> = {
   },
 }
 
-// Resultado del paso 1 cuando no hay un miedo claro o hay dos.
+// Resultado del paso 1 cuando no hay un miedo claro o cuando empatan dos o
+// más. En empate no decidimos nosotros: la persona elige cuál quiere mirar.
 const RESULT_ES = {
-  tie: (a: string, b: string) =>
-    `Hoy no hay un solo miedo hablando más fuerte: ${a} y ${b} empujan a la vez. Seguimos con el primero; puedes repetir el test pensando en el otro.`,
+  tieTitle: 'Han empatado',
+  tie: (names: string) =>
+    `${names} han sacado la misma puntuación. Hoy no hay un solo miedo hablando más fuerte. Lee los tres ejemplos de cada uno y elige el que más reconoces en ti; los demás también te mueven, y puedes volver al test para mirarlos.`,
+  tieChoose: 'Este es el que más reconozco',
+  tieChange: 'Elegir otro',
+  tieResult: (names: string, chosen: string) =>
+    `Empataron ${names}. Elegiste mirar ${chosen}. Los otros también te mueven: puedes repetir el test y elegir otro.`,
   allLow:
     'Ninguno de los cinco miedos parece mandar mucho ahora mismo. Seguimos con el que más ha puntuado, aunque sea bajo: a veces el miedo que menos se nota es el que mejor se esconde.',
 }
 const RESULT_CA = {
-  tie: (a: string, b: string) =>
-    `Avui no hi ha una sola por parlant més fort: ${a} i ${b} empenyen alhora. Continuem amb la primera; pots repetir el test pensant en l’altra.`,
+  tieTitle: 'Han empatat',
+  tie: (names: string) =>
+    `${names} han tret la mateixa puntuació. Avui no hi ha una sola por parlant més fort. Llegeix els tres exemples de cadascuna i tria la que més reconeixes en tu; les altres també et mouen, i pots tornar al test per mirar-les.`,
+  tieChoose: 'Aquesta és la que més reconec',
+  tieChange: 'Triar-ne una altra',
+  tieResult: (names: string, chosen: string) =>
+    `Van empatar ${names}. Vas triar mirar ${chosen}. Les altres també et mouen: pots repetir el test i triar-ne una altra.`,
   allLow:
     'Cap de les cinc pors no sembla manar gaire ara mateix. Continuem amb la que ha puntuat més, encara que sigui baixa: de vegades la por que menys es nota és la que millor s’amaga.',
 }
 const RESULT_EN = {
-  tie: (a: string, b: string) =>
-    `Today no single fear is speaking loudest: ${a} and ${b} are pushing at the same time. We will carry on with the first; you can repeat the test with the other in mind.`,
+  tieTitle: 'A tie',
+  tie: (names: string) =>
+    `${names} got the same score. Today no single fear is speaking loudest. Read the three examples for each and choose the one you recognise most in yourself; the others move you too, and you can come back to the test to look at them.`,
+  tieChoose: 'This is the one I recognise most',
+  tieChange: 'Choose another',
+  tieResult: (names: string, chosen: string) =>
+    `${names} were tied. You chose to look at ${chosen}. The others move you too: you can repeat the test and choose another.`,
   allLow:
     'None of the five fears seems to be in charge right now. We will carry on with the highest score, even if it is low: sometimes the fear we notice least is the one that hides best.',
+}
+
+// Une nombres: «A, B y C» / «A, B i C» / «A, B and C».
+export function joinNames(names: string[], locale: string): string {
+  const y = locale === 'en' ? 'and' : locale === 'ca' ? 'i' : 'y'
+  if (names.length <= 1) return names.join('')
+  return `${names.slice(0, -1).join(', ')} ${y} ${names[names.length - 1]}`
 }
 
 // Cierre sin culpa (regla del libro: nadie sale culpable).
@@ -658,7 +681,7 @@ export const MIEDO_THRESHOLDS = {
   present: 8,
   dominant: 12,
   // Distancia máxima entre los dos primeros para considerarlo empate.
-  tieGap: 1,
+  tieGap: 0,
 }
 
 export type FearBand = 'baja' | 'presente' | 'dominante'
@@ -685,21 +708,22 @@ export interface MiedoResult {
   sums: Record<FearCode, number>
 }
 
-// Precedencia: allLow → tie → single. En empate se sigue con el primero
-// (orden estable de FEAR_CODES si las sumas son iguales).
+// Precedencia: allLow → tie → single. Empate = misma suma que el primero
+// (tieGap 0). En empate, `tied` lleva TODOS los empatados y la persona elige
+// cuál mirar; `dominant` es solo el primero en orden estable de FEAR_CODES.
 export function computeMiedoResult(scores: Record<string, number>): MiedoResult {
   const sums = computeFearSums(scores)
   const ordered = [...FEAR_CODES].sort((a, b) => sums[b] - sums[a])
   const dominant = ordered[0]
   const allLow = ordered.every(c => fearBand(sums[c]) === 'baja')
-  const isTie = sums[ordered[0]] - sums[ordered[1]] <= MIEDO_THRESHOLDS.tieGap
+  const top = ordered.filter(c => sums[ordered[0]] - sums[c] <= MIEDO_THRESHOLDS.tieGap)
 
   let scenario: FearScenario = 'single'
   let tied: FearCode[] = []
   if (allLow) scenario = 'allLow'
-  else if (isTie) {
+  else if (top.length > 1) {
     scenario = 'tie'
-    tied = [ordered[0], ordered[1]]
+    tied = top
   }
   return { ordered, dominant, scenario, tied, sums }
 }

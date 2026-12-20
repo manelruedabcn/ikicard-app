@@ -18,6 +18,7 @@ import {
   getVigencia,
   getVerdictCopy,
   getMiedoResultCopy,
+  joinNames,
   getMiedoClosing,
   getMiedoDisclaimer,
   getMiedoCrossInvite,
@@ -65,6 +66,9 @@ export default function MiedoClient({ userId, locale, volver, maskDominant, init
   const [origin, setOrigin] = useState<Record<string, string>>(initial.origin)
   const [vig, setVig] = useState<Record<string, number>>(initial.vigencia)
   const [vigStep, setVigStep] = useState(0)
+  // En empate, la persona elige qué miedo mirar. Si ya había resultado
+  // guardado, el elegido es el que se guardó.
+  const [chosen, setChosen] = useState<FearCode | null>((initial.dominant as FearCode) ?? null)
 
   const [saveFailed, setSaveFailed] = useState(false)
   const [retrying, setRetrying] = useState(false)
@@ -118,6 +122,12 @@ export default function MiedoClient({ userId, locale, volver, maskDominant, init
     }
   }
 
+  // El miedo que se mira: el elegido si hubo empate (y sigue empatado), si
+  // no, el que más puntuó.
+  function efectivo(r: ReturnType<typeof computeMiedoResult>): FearCode {
+    return r.scenario === 'tie' && chosen && r.tied.includes(chosen) ? chosen : r.dominant
+  }
+
   async function persist(finalVig: Record<string, number>) {
     const r = computeMiedoResult(scores)
     const { error } = await supabase
@@ -127,7 +137,7 @@ export default function MiedoClient({ userId, locale, volver, maskDominant, init
           user_id: userId,
           scores,
           sums: r.sums,
-          dominant: r.dominant,
+          dominant: efectivo(r),
           origin,
           vigencia: finalVig,
           verdict: computeVerdict(finalVig),
@@ -145,7 +155,7 @@ export default function MiedoClient({ userId, locale, volver, maskDominant, init
     window.scrollTo({ top: 0 })
     trackEvent('miedo_result', {
       tool: 'miedo',
-      dominant: r.dominant,
+      dominant: efectivo(r),
       scenario: r.scenario,
       verdict: computeVerdict(finalVig),
     })
@@ -174,6 +184,7 @@ export default function MiedoClient({ userId, locale, volver, maskDominant, init
     setScores({})
     setOrigin({})
     setVig({})
+    setChosen(null)
     setStep(0)
     setVigStep(0)
     setPhase('test')
@@ -181,7 +192,11 @@ export default function MiedoClient({ userId, locale, volver, maskDominant, init
   }
 
   const hasScores = Object.keys(scores).length > 0
-  const dominant = hasScores ? computeMiedoResult(scores).dominant : null
+  const resultado = hasScores ? computeMiedoResult(scores) : null
+  const dominant = resultado ? efectivo(resultado) : null
+  // En empate sin elección hecha, el paso 2 empieza pidiendo elegir.
+  const pendienteElegir =
+    !!resultado && resultado.scenario === 'tie' && !(chosen && resultado.tied.includes(chosen))
 
   return (
     <Shell locale={locale} tn={tn}>
@@ -205,6 +220,16 @@ export default function MiedoClient({ userId, locale, volver, maskDominant, init
         {phase === 'origen' && dominant && (
           <OriginStep
             dominant={dominant}
+            tied={resultado!.scenario === 'tie' ? resultado!.tied : []}
+            mustChoose={pendienteElegir}
+            onChoose={c => {
+              setChosen(c)
+              window.scrollTo({ top: 0 })
+            }}
+            onChangeChoice={() => {
+              setChosen(null)
+              window.scrollTo({ top: 0 })
+            }}
             scores={scores}
             origin={origin}
             onAnswer={(code, a) => setOrigin(o => ({ ...o, [code]: a }))}
@@ -234,6 +259,8 @@ export default function MiedoClient({ userId, locale, volver, maskDominant, init
         )}
         {phase === 'result' && hasScores && (
           <Result
+            dominant={dominant!}
+            tied={resultado!.scenario === 'tie' ? resultado!.tied : []}
             scores={scores}
             origin={origin}
             vig={vig}
@@ -384,6 +411,10 @@ function FearPortrait({ fear, locale }: { fear: FearMeta; locale: string }) {
 
 function OriginStep({
   dominant,
+  tied,
+  mustChoose,
+  onChoose,
+  onChangeChoice,
   scores,
   origin,
   onAnswer,
@@ -391,6 +422,10 @@ function OriginStep({
   locale,
 }: {
   dominant: FearCode
+  tied: FearCode[]
+  mustChoose: boolean
+  onChoose: (c: FearCode) => void
+  onChangeChoice: () => void
   scores: Record<string, number>
   origin: Record<string, string>
   onAnswer: (code: string, a: OriginAnswer) => void
@@ -409,26 +444,63 @@ function OriginStep({
     { a: 'ns', label: en ? 'I don’t know' : ca ? 'No ho sé' : 'No lo sé' },
   ]
 
+  const copy = getMiedoResultCopy(locale)
+  const fears = getFears(locale)
+  const tiedNames = joinNames(tied.map(c => fears.find(f => f.code === c)!.name), locale)
+
+  // Empate: antes de preguntar de dónde viene, la persona elige cuál mirar.
+  if (mustChoose) {
+    return (
+      <div>
+        <p className="text-center text-xs tracking-[0.3em] uppercase text-[#c2866b] mb-6">{stepLabel(2, locale)}</p>
+        <h2 className="text-center font-[family-name:var(--font-cormorant)] text-3xl text-[#272727] mb-4">{copy.tieTitle}</h2>
+        <p className="text-sm leading-relaxed text-[#272727]/70 mb-8">{copy.tie(tiedNames)}</p>
+        <div className="flex flex-col gap-6 mb-4">
+          {tied.map(code => {
+            const f = fears.find(x => x.code === code)!
+            return (
+              <div key={code} className="rounded-xl bg-[#272727]/[0.03] px-5 py-6">
+                <h3 className="text-center font-[family-name:var(--font-cormorant)] text-2xl text-[#272727] mb-1">{f.name}</h3>
+                <p className="text-center font-[family-name:var(--font-cormorant)] text-lg italic text-[#c2866b] mb-4">{f.fear}</p>
+                <FearPortrait fear={f} locale={locale} />
+                <div className="mt-6 text-center">
+                  <button
+                    onClick={() => onChoose(code)}
+                    className="rounded-full border border-[#c2866b] px-6 py-2.5 text-xs tracking-widest uppercase text-[#c2866b] transition-colors hover:bg-[#c2866b] hover:text-[#FDFBF7]"
+                  >
+                    {copy.tieChoose}
+                  </button>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div>
       <p className="text-center text-xs tracking-[0.3em] uppercase text-[#c2866b] mb-6">{stepLabel(2, locale)}</p>
       <p className="text-center text-sm text-[#272727]/60 mb-2">
-        {en ? 'The fear that scored highest:' : ca ? 'La por que ha puntuat més:' : 'El miedo que más ha puntuado:'}
+        {tied.length > 1
+          ? en ? 'The fear you chose to look at:' : ca ? 'La por que has triat mirar:' : 'El miedo que has elegido mirar:'
+          : en ? 'The fear that scored highest:' : ca ? 'La por que ha puntuat més:' : 'El miedo que más ha puntuado:'}
       </p>
       <h2 className="text-center font-[family-name:var(--font-cormorant)] text-3xl text-[#272727] mb-1">{fear.name}</h2>
       <p className="text-center font-[family-name:var(--font-cormorant)] text-lg italic text-[#c2866b] mb-4">{fear.fear}</p>
       <div className="rounded-xl bg-[#272727]/[0.03] px-5 py-5 mb-6">
         <FearPortrait fear={fear} locale={locale} />
       </div>
-      {scenario !== 'single' && (
-        <p className="text-xs leading-relaxed text-[#272727]/55 mb-4">
-          {scenario === 'allLow'
-            ? getMiedoResultCopy(locale).allLow
-            : getMiedoResultCopy(locale).tie(
-                getFears(locale).find(f => f.code === computeMiedoResult(scores).tied[0])!.fear,
-                getFears(locale).find(f => f.code === computeMiedoResult(scores).tied[1])!.fear
-              )}
+      {tied.length > 1 && (
+        <p className="text-center mb-6">
+          <button onClick={onChangeChoice} className="text-xs tracking-widest uppercase text-[#c2866b] underline-offset-4 hover:underline">
+            {copy.tieChange}
+          </button>
         </p>
+      )}
+      {scenario === 'allLow' && (
+        <p className="text-xs leading-relaxed text-[#272727]/55 mb-4">{copy.allLow}</p>
       )}
       <p className="text-sm leading-relaxed text-[#272727]/70 mb-8">
         {en
@@ -475,6 +547,8 @@ function OriginStep({
 // ---------- Resultado + ejercicio de cierre ----------
 
 function Result({
+  dominant,
+  tied,
   scores,
   origin,
   vig,
@@ -485,6 +559,8 @@ function Result({
   maskDominant,
   locale,
 }: {
+  dominant: FearCode
+  tied: FearCode[]
   scores: Record<string, number>
   origin: Record<string, string>
   vig: Record<string, number>
@@ -503,8 +579,14 @@ function Result({
 
   const fears = getFears(locale)
   const meta = (code: FearCode) => fears.find(f => f.code === code)!
-  const { ordered, dominant, sums } = computeMiedoResult(scores)
+  const { ordered: porPuntos, sums } = computeMiedoResult(scores)
+  // El elegido va primero; el resto, por puntuación.
+  const ordered = [dominant, ...porPuntos.filter(c => c !== dominant)]
   const fear = meta(dominant)
+  const tieLine =
+    tied.length > 1
+      ? getMiedoResultCopy(locale).tieResult(joinNames(tied.map(c => meta(c).name), locale), fear.name)
+      : null
 
   const originQs = getOrigin(locale)
   const origins = originQs.filter(q => origin[q.code] === 'si')
@@ -575,6 +657,7 @@ function Result({
           <h2 className="font-[family-name:var(--font-cormorant)] text-4xl text-[#272727] mb-1">{fear.name}</h2>
           <p className="font-[family-name:var(--font-cormorant)] text-xl italic text-[#c2866b] mb-5">{fear.fear}</p>
           <FearPortrait fear={fear} locale={locale} />
+          {tieLine && <p className="mt-5 text-xs leading-relaxed text-[#272727]/55 text-left">{tieLine}</p>}
         </div>
 
         {/* Mapa de los cinco miedos: no es un ranking de valor. */}
@@ -583,11 +666,12 @@ function Result({
           <ul className="flex flex-col gap-4">
             {ordered.map(code => {
               const activo = code === dominant
+              const empatado = tied.includes(code)
               const band = fearBand(sums[code])
               return (
                 <li key={code} className="miedo-avoid-break">
                   <div className="miedo-bar-label flex items-center justify-between gap-3 mb-2 leading-5">
-                    <span className={`text-sm ${activo ? 'text-[#272727] font-medium' : 'text-[#272727]/55'}`}>
+                    <span className={`text-sm ${activo ? 'text-[#272727] font-medium' : empatado ? 'text-[#272727]/80' : 'text-[#272727]/55'}`}>
                       {activo && <span className="miedo-dot mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[#c2866b] align-middle" />}
                       {meta(code).name} <span className="text-[#272727]/40">· {meta(code).fear}</span>
                     </span>
