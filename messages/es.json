@@ -1,6 +1,7 @@
 {
   "nav": {
     "title": "IKIGAIER",
+    "platform": "Inicio",
     "tagline": "Busca tu propósito",
     "logout": "Salir"
   },
