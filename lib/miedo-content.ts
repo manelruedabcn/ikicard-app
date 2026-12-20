@@ -152,7 +152,7 @@ const FEARS_ES: FearMeta[] = [
   {
     code: 'controlador',
     name: 'El Controlador',
-    fear: 'el miedo a no saber qué pasará',
+    fear: 'el miedo a perder el control',
     description:
       'Anticipa, planifica y lo sujeta todo para que nada le sorprenda. Le cuesta confiar en lo que no depende de él.',
     gift: 'Te ha hecho una persona previsora, responsable y capaz de sostener mucho.',
@@ -167,7 +167,7 @@ const FEARS_ES: FearMeta[] = [
   {
     code: 'demostrador',
     name: 'El Demostrador',
-    fear: 'el miedo a no valer',
+    fear: 'el miedo a no estar a la altura',
     description:
       'Necesita demostrar una y otra vez que merece su lugar. Un error le pesa más que muchos aciertos.',
     gift: 'Te ha dado exigencia, capacidad de esfuerzo y ganas de hacer las cosas bien.',
@@ -230,7 +230,7 @@ const FEARS_CA: FearMeta[] = [
   {
     code: 'controlador',
     name: 'El Controlador',
-    fear: 'la por de no saber què passarà',
+    fear: 'la por de perdre el control',
     description:
       'Anticipa, planifica i ho subjecta tot perquè res no el sorprengui. Li costa confiar en el que no depèn d’ell.',
     gift: 'T’ha fet una persona previsora, responsable i capaç de sostenir molt.',
@@ -245,7 +245,7 @@ const FEARS_CA: FearMeta[] = [
   {
     code: 'demostrador',
     name: 'El Demostrador',
-    fear: 'la por de no valer',
+    fear: 'la por de no estar a l’altura',
     description:
       'Necessita demostrar una vegada i una altra que mereix el seu lloc. Un error li pesa més que molts encerts.',
     gift: 'T’ha donat exigència, capacitat d’esforç i ganes de fer les coses bé.',
@@ -308,7 +308,7 @@ const FEARS_EN: FearMeta[] = [
   {
     code: 'controlador',
     name: 'The Controller',
-    fear: 'the fear of not knowing what will happen',
+    fear: 'the fear of losing control',
     description:
       'Anticipates, plans and holds everything tight so nothing comes as a surprise. Finds it hard to trust what does not depend on it.',
     gift: 'It has made you foresighted, responsible and able to carry a great deal.',
@@ -323,7 +323,7 @@ const FEARS_EN: FearMeta[] = [
   {
     code: 'demostrador',
     name: 'The Prover',
-    fear: 'the fear of not being enough',
+    fear: 'the fear of not measuring up',
     description:
       'Needs to prove again and again that it deserves its place. One mistake weighs more than many things done right.',
     gift: 'It has given you high standards, stamina and the wish to do things well.',
@@ -604,12 +604,26 @@ export const MASK_TO_FEAR: Record<MaskCode, FearCode[]> = {
   manipuladora: ['adaptador', 'controlador'],
 }
 
+// Máscaras y miedos comparten nombres, pero una máscara no decide el miedo:
+// solo «suele ir con». Por eso hay texto para cuando coinciden y para cuando no.
 const crossConnectionEs = (maskName: string) =>
-  `Tu máscara es lo que los demás ven: ${maskName}. Tu miedo es lo que la mueve. Tiene sentido que vayan juntos.`
+  `Tu máscara es lo que los demás ven: ${maskName}. Suele ir con este miedo, y en tu caso parece que es así.`
 const crossConnectionCa = (maskName: string) =>
-  `La teva màscara és el que els altres veuen: ${maskName}. La teva por és el que la mou. Té sentit que vagin juntes.`
+  `La teva màscara és el que els altres veuen: ${maskName}. Sol anar amb aquesta por, i en el teu cas sembla que és així.`
 const crossConnectionEn = (maskName: string) =>
-  `Your mask is what others see: ${maskName}. Your fear is what moves it. It makes sense that they go together.`
+  `Your mask is what others see: ${maskName}. It often goes with this fear, and in your case it seems to.`
+
+const crossOtherEs = (maskName: string) =>
+  `Tu máscara es ${maskName}, que no suele ir con este miedo. No es un error: una misma máscara puede tapar miedos distintos. Quizá valga la pena mirar qué protege la tuya.`
+const crossOtherCa = (maskName: string) =>
+  `La teva màscara és ${maskName}, que no sol anar amb aquesta por. No és un error: una mateixa màscara pot tapar pors diferents. Potser val la pena mirar què protegeix la teva.`
+const crossOtherEn = (maskName: string) =>
+  `Your mask is ${maskName}, which does not usually go with this fear. That is not a mistake: the same mask can cover different fears. It may be worth looking at what yours protects.`
+
+// El Buscador no suele verse en una máscara: se esconde en el movimiento.
+const BUSCADOR_NOTE_ES = 'Este miedo rara vez se ve en una máscara: se esconde en estar siempre ocupado.'
+const BUSCADOR_NOTE_CA = 'Aquesta por poques vegades es veu en una màscara: s’amaga a estar sempre ocupat.'
+const BUSCADOR_NOTE_EN = 'This fear rarely shows as a mask: it hides in always being busy.'
 
 const CROSS_INVITE_ES =
   'Tu miedo se nota por fuera en una máscara: la forma en que te proteges delante de los demás. El test de las máscaras te ayuda a verla.'
@@ -667,6 +681,9 @@ export const getMiedoResultCopy = (locale: string) => pick(locale, RESULT_ES, RE
 export const getMiedoClosing = (locale: string) => pick(locale, CLOSING_ES, CLOSING_CA, CLOSING_EN)
 export const getMiedoDisclaimer = (locale: string) => pick(locale, DISCLAIMER_ES, DISCLAIMER_CA, DISCLAIMER_EN)
 export const getMiedoCrossInvite = (locale: string) => pick(locale, CROSS_INVITE_ES, CROSS_INVITE_CA, CROSS_INVITE_EN)
+export const getBuscadorNote = (locale: string) => pick(locale, BUSCADOR_NOTE_ES, BUSCADOR_NOTE_CA, BUSCADOR_NOTE_EN)
+export const miedoCrossOther = (maskName: string, locale: string) =>
+  pick(locale, crossOtherEs, crossOtherCa, crossOtherEn)(maskName)
 export const miedoCrossConnection = (maskName: string, locale: string) =>
   pick(locale, crossConnectionEs, crossConnectionCa, crossConnectionEn)(maskName)
 export const getMiedoReflection = (locale: string) => pick(locale, REFLECTION_ES, REFLECTION_CA, REFLECTION_EN)

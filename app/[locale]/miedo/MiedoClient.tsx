@@ -23,6 +23,8 @@ import {
   getMiedoDisclaimer,
   getMiedoCrossInvite,
   miedoCrossConnection,
+  miedoCrossOther,
+  getBuscadorNote,
   getMiedoReflection,
   computeMiedoResult,
   computeVerdict,
@@ -595,8 +597,10 @@ function Result({
   const reflectionFields = getMiedoReflection(locale)
 
   // Cruce con máscaras: si la máscara dominante suele ir con este miedo, se
-  // nombra la conexión; si no hay máscara, se invita al test. Nunca cerrado.
+  // nombra la conexión; si no suele ir, se dice sin tratarlo como error; si
+  // no hay máscara, se invita al test. Nunca cerrado.
   const masks = getMasks(locale)
+  const maskDone = maskDominant ? masks.find(m => m.code === maskDominant) ?? null : null
   const maskMatch =
     maskDominant && (MASK_TO_FEAR[maskDominant as MaskCode] ?? []).includes(dominant)
       ? masks.find(m => m.code === maskDominant) ?? null
@@ -733,6 +737,8 @@ function Result({
         <div className="mb-10 rounded-xl bg-[#272727]/[0.03] px-5 py-5 miedo-avoid-break">
           {maskMatch ? (
             <p className="text-sm leading-relaxed text-[#272727]/80">{miedoCrossConnection(maskMatch.name, locale)}</p>
+          ) : maskDone ? (
+            <p className="text-sm leading-relaxed text-[#272727]/80">{miedoCrossOther(maskDone.name, locale)}</p>
           ) : (
             <>
               <p className="text-sm leading-relaxed text-[#272727]/80 mb-4">{getMiedoCrossInvite(locale)}</p>
@@ -743,6 +749,9 @@ function Result({
                 {en ? 'Take the masks test →' : ca ? 'Fer el test de les màscares →' : 'Hacer el test de las máscaras →'}
               </Link>
             </>
+          )}
+          {dominant === 'buscador' && (
+            <p className="mt-3 text-xs leading-relaxed text-[#272727]/55">{getBuscadorNote(locale)}</p>
           )}
         </div>
 

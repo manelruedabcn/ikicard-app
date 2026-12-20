@@ -28,3 +28,17 @@ de esa figura, pregunta familiar, un paso pequeño, cruce con Máscaras
 - La estructura simbólica de fondo no se nombra nunca en el producto.
 - **Copy en borrador**: Manel reescribe las frases y textos con su voz antes
   de abrirlo a nadie. La quinta figura (demostrador) está pendiente de validar.
+
+## Relación con Máscaras (decidido con Manel, 2026-12-20)
+
+- Máscaras está validado y **no se toca**. El test del miedo se adapta a él.
+- Los nombres de los miedos coinciden con los de Máscaras donde se solapan:
+  Controlador = «miedo a perder el control», Demostrador = «miedo a no estar
+  a la altura», Adaptador = «miedo al rechazo».
+- Una máscara **no determina** el miedo: `MASK_TO_FEAR` es solo tendencia
+  («suele ir con»). Hay copy para coincidencia, no coincidencia y sin máscara.
+- Se mantienen cinco miedos y no se crean máscaras nuevas. El Buscador no
+  suele tener máscara: se esconde en estar siempre ocupado.
+- Gráfica combinada propuesta (pendiente): eje X «cuánto te tapas» (Máscaras),
+  eje Y «cuánto te gobierna el miedo» (vigencia de este test), un punto por
+  persona y su recorrido al repetir.
