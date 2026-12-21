@@ -15,5 +15,5 @@ export default function LoginPage({
   params: { locale: string }
   searchParams: { next?: string; error?: string; modo?: string }
 }) {
-  return <LoginForm locale={locale} next={safeNext(searchParams.next)} linkError={searchParams.error === 'link'} registro={searchParams.modo === 'registro'} />
+  return <LoginForm locale={locale} next={safeNext(searchParams.next)} linkError={searchParams.error === 'link'} oauthError={searchParams.error === 'oauth'} registro={searchParams.modo === 'registro'} />
 }

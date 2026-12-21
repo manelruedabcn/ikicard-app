@@ -7,7 +7,7 @@ import { createClient } from '@/lib/supabase/client'
 import { trackEvent } from '@/lib/analytics'
 
 // registro: se abre en «Crear cuenta» (p. ej. al empezar el programa de un mes).
-export default function LoginForm({ locale, next = null, linkError = false, registro = false }: { locale: string; next?: string | null; linkError?: boolean; registro?: boolean }) {
+export default function LoginForm({ locale, next = null, linkError = false, oauthError = false, registro = false }: { locale: string; next?: string | null; linkError?: boolean; oauthError?: boolean; registro?: boolean }) {
   const router = useRouter()
   const pathname = usePathname()
   const supabase = createClient()
@@ -16,7 +16,7 @@ export default function LoginForm({ locale, next = null, linkError = false, regi
   const [mode, setMode] = useState<'login' | 'register' | 'forgot'>(registro ? 'register' : 'login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [error, setError] = useState(linkError ? t('link_error') : '')
+  const [error, setError] = useState(linkError ? t('link_error') : oauthError ? t('generic_error') : '')
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -31,6 +31,16 @@ export default function LoginForm({ locale, next = null, linkError = false, regi
   function showError(err: { message?: string } | null) {
     const msg = err?.message?.trim()
     setError(!msg || msg === '{}' ? t('generic_error') : msg)
+  }
+
+  // Cambiar de idioma conserva adónde iba (`next`), con el idioma nuevo: quien
+  // venía a empezar el programa no pierde el camino.
+  function switchLanguage(code: string) {
+    const query = new URLSearchParams()
+    if (next) query.set('next', next.replace(/^\/(es|ca|en)(?=[/?]|$)/, `/${code}`))
+    if (mode === 'register') query.set('modo', 'registro')
+    const qs = query.toString()
+    router.push(`/${code}${pathname.replace(/^\/[a-z]{2}/, '')}${qs ? `?${qs}` : ''}`)
   }
 
   function switchMode(next: 'login' | 'register' | 'forgot') {
@@ -99,7 +109,7 @@ export default function LoginForm({ locale, next = null, linkError = false, regi
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-6 bg-[#FDFBF7]">
+    <div className="min-h-screen flex flex-col items-center justify-center px-6 py-10 bg-[#FDFBF7]">
       <h1 className="font-[family-name:var(--font-cormorant)] text-5xl font-light tracking-widest text-[#272727] mb-2">
         {tn('title')}
       </h1>
@@ -108,6 +118,9 @@ export default function LoginForm({ locale, next = null, linkError = false, regi
       </p>
 
       <div className="w-full max-w-sm">
+        {mode !== 'forgot' && next && /^\/[a-z]{2}\/programa\/empezar(\?|$)/.test(next) && (
+          <p className="mb-8 text-center text-sm leading-relaxed text-[#272727]/75">{t('programa_intro')}</p>
+        )}
         {mode === 'forgot' ? (
           <div className="mb-8">
             <p className="font-[family-name:var(--font-cormorant)] text-2xl text-[#272727]">{t('forgot_title')}</p>
@@ -220,7 +233,7 @@ export default function LoginForm({ locale, next = null, linkError = false, regi
           {languages.map(lang => (
             <button
               key={lang.code}
-              onClick={() => router.push(`/${lang.code}${pathname.replace(/^\/[a-z]{2}/, '')}`)}
+              onClick={() => switchLanguage(lang.code)}
               className={`text-xs tracking-wider transition-colors ${
                 lang.code === locale ? 'text-[#c2866b]' : 'text-[#272727]/40 hover:text-[#c2866b]'
               }`}

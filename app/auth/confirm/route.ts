@@ -65,5 +65,7 @@ export async function GET(request: Request) {
   if (ok) return NextResponse.redirect(`${origin}${destino}`)
   // Enlace caducado, ya usado o abierto en otro navegador (formato code):
   // al login con un aviso. Si la cuenta ya quedó confirmada, puede entrar.
-  return NextResponse.redirect(`${origin}/${locale}/login?error=link`)
+  // Se conserva adónde iba (salvo al restablecer la contraseña).
+  const vuelta = type !== 'recovery' && next && next !== '/' ? `&next=${encodeURIComponent(next)}` : ''
+  return NextResponse.redirect(`${origin}/${locale}/login?error=link${vuelta}`)
 }
