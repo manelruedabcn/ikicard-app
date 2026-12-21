@@ -11,7 +11,7 @@ export interface ProgramaFila {
   locale: string
   start_date: string
   status: string
-  // Por dónde entró: el test o la página del programa.
+  // Por dónde entró: el test, la página del programa o la plantilla de la web.
   origen: string
   created_at: string
   // 0 = aún no ha empezado · 1-4 = semana en curso · 5 = cierre enviado o pasado

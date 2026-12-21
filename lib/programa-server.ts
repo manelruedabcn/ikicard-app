@@ -35,9 +35,10 @@ export interface Inscripcion {
   first_answers: unknown
   first_exercise: string | null
   user_id: string | null
+  origen: string
 }
 
-const INSCRIPCION_COLS = 'id, email, locale, start_date, status, token, lead_id, first_attempt_id, first_answers, first_exercise, user_id, confirmed_at, created_at'
+const INSCRIPCION_COLS = 'id, email, locale, start_date, status, token, lead_id, first_attempt_id, first_answers, first_exercise, user_id, confirmed_at, created_at, origen'
 
 function lang(locale: string): 'es' | 'ca' | 'en' {
   return locale === 'en' ? 'en' : locale === 'ca' ? 'ca' : 'es'
@@ -221,7 +222,7 @@ export async function prepararInscripcion(input: {
   attemptId: string | null
   // null: entra por la página del programa y aún no ha hecho el test.
   answers: InvAnswers | null
-  origen: 'test' | 'programa'
+  origen: 'test' | 'programa' | 'plantilla'
 }): Promise<{ inscripcion: Inscripcion; estado: PreparadaEstado }> {
   const admin = createAdminClient()
   const { data: activa } = await admin
@@ -381,6 +382,7 @@ export async function confirmarInscripcion(token: string): Promise<{ estado: Con
     email: inscripcion.email,
     marketingConsent,
     sourceType: 'programa',
+    extraSourceType: inscripcion.origen === 'plantilla' ? 'plantilla' : undefined,
     sourceId: inscripcion.id,
     sourceDetail: { start_date: inscripcion.start_date, locale: inscripcion.locale },
   }).catch(err => console.error('[programa] crm sync error:', err))
@@ -415,6 +417,8 @@ export async function inscribirConCuenta(input: {
   // Test hecho antes de entrar (desde el final del test): sus respuestas
   // son el punto de partida y su devolución se le envía al correo.
   attemptId: string | null
+  // Llega desde la plantilla ikigai de la web (?src=plantilla).
+  plantilla?: boolean
 }): Promise<{ inscripcion: Inscripcion; nueva: boolean }> {
   const admin = createAdminClient()
   const email = input.email.trim().toLowerCase()
@@ -446,7 +450,7 @@ export async function inscribirConCuenta(input: {
 
   const { inscripcion } = await prepararInscripcion({
     email, locale: input.locale, leadId: null, userId: input.userId,
-    attemptId: answers ? input.attemptId : null, answers, origen: answers ? 'test' : 'programa',
+    attemptId: answers ? input.attemptId : null, answers, origen: input.plantilla ? 'plantilla' : answers ? 'test' : 'programa',
   })
   const r = await confirmarInscripcion(inscripcion.token)
   const final = r.inscripcion ?? inscripcion

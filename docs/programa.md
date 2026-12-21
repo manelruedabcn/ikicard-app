@@ -173,7 +173,10 @@ el servidor.
 
 Baja: cada correo lleva un enlace firmado `prog:<id>` que pasa la inscripción
 a `baja` (no toca el consentimiento de marketing, que es aparte). CRM: origen
-`programa`, etiqueta «Un mes conociendo tu ikigai».
+`programa`, etiqueta «Un mes conociendo tu ikigai». Quien empieza desde la
+plantilla ikigai de la web (`/programa/empezar?src=plantilla`) queda con
+`origen = plantilla` en la inscripción y suma el origen `plantilla` en el CRM.
+Cualquier otro `src` se ignora en esa ruta.
 
 ## Dónde está cada cosa
 
