@@ -27,6 +27,8 @@ export async function GET(request: Request) {
     }
   }
 
-  // Sin código o con error: de vuelta al login (idioma por defecto).
-  return NextResponse.redirect(`${origin}/en/login?error=oauth`)
+  // Sin código o con error (p. ej. cancela en Google): de vuelta al login, en su
+  // idioma y sin perder adónde iba.
+  const locale = /^\/(es|ca|en)(?=[/?]|$)/.exec(next)?.[1] ?? 'es'
+  return NextResponse.redirect(`${origin}/${locale}/login?error=oauth&next=${encodeURIComponent(next)}`)
 }
