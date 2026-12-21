@@ -8,6 +8,11 @@ type SyncInput = {
   email?: string | null
   phone?: string | null
   sourceType: 'registro' | 'paso' | 'taller' | 'inventario' | 'programa' | 'web'
+  // Origen que se suma al principal (p. ej. entra al programa desde la
+  // plantilla de la web): el contacto sale en los dos filtros del CRM. Va en la
+  // misma llamada porque Next memoriza las lecturas repetidas de una página y
+  // una segunda no vería el contacto recién creado.
+  extraSourceType?: 'plantilla'
   sourceId?: string | null
   sourceDetail?: Record<string, unknown>
   sourceCreatedAt?: string
@@ -77,13 +82,14 @@ export async function syncCrmContact(input: SyncInput): Promise<string | undefin
     .limit(1)
     .maybeSingle()
 
-  await admin.from('crm_contact_sources').upsert({
+  const sourceTypes = input.extraSourceType ? [input.sourceType, input.extraSourceType] : [input.sourceType]
+  await admin.from('crm_contact_sources').upsert(sourceTypes.map(source_type => ({
     contact_id: contactId,
-    source_type: input.sourceType,
+    source_type,
     source_id: input.sourceId || '',
     detail: input.sourceDetail || {},
     created_at: input.sourceCreatedAt || now,
-  }, { onConflict: 'contact_id,source_type,source_id' })
+  })), { onConflict: 'contact_id,source_type,source_id' })
 
   const tagData = TAGS[input.sourceType]
   const { data: foundTag } = await admin.from('crm_tags').select('id').ilike('name', tagData.name).maybeSingle()

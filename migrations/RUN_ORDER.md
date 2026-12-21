@@ -143,3 +143,9 @@ Ejecutar `migrations/email-eventos.sql` **antes** de desplegar. Crea
 Resend: crear el webhook a `https://app.ikigaier.com/api/resend/webhook` con
 todos los eventos de correo, copiar su «signing secret» a la variable
 `RESEND_WEBHOOK_SECRET` de Vercel, y activar Open/Click tracking en el dominio.
+
+## Origen «plantilla» en el programa (21-12-2026)
+
+Ejecutar `migrations/programa-origen-plantilla.sql` **antes** de desplegar el
+código. Amplía los valores admitidos en `programa_inscripciones.origen`; no
+cambia ninguna fila.

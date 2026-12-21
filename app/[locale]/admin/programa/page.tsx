@@ -109,7 +109,7 @@ export default async function ProgramaAdminPage({ params: { locale } }: { params
                   <tr key={f.id} className="border-t border-[#272727]/10">
                     <td className="px-4 py-3">
                       {f.email}
-                      <span className="block text-[11px] text-[#272727]/45">{f.origen === 'programa' ? 'Página del programa' : 'Test'}</span>
+                      <span className="block text-[11px] text-[#272727]/45">{f.origen === 'plantilla' ? 'Plantilla' : f.origen === 'programa' ? 'Página del programa' : 'Test'}</span>
                     </td>
                     <td className="px-4 py-3 uppercase text-[#272727]/60">{f.locale}</td>
                     <td className="px-4 py-3 text-[#272727]/60">{f.esperandoTest ? 'Tras el test' : fecha(f.start_date)}</td>
